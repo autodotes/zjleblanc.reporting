@@ -16,7 +16,7 @@ At most five top-level content folders. New reports go under one of these; do no
 | `domains/` | Technology domains: `cloud/`, `linux/`, `networking/`, `windows/` |
 | `platforms/` | Platform reports (e.g. `aap/` health checks) |
 | `roles/` | Collection and tool examples: `zjleblanc.reporting/`, `zjleblanc.utils/`, `butler/` |
-| `use-cases/` | End-to-end workflows (e.g. `patching-workflow/`) |
+| `use-cases/` | End-to-end workflows (e.g. `config-mgmt/`, `security/`) |
 
 Folder descriptions live in `catalog.yml` and are rendered into every generated index. Update that file whenever directories are added, renamed, or removed.
 

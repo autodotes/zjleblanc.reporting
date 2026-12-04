@@ -37,12 +37,17 @@ entries:
       zjleblanc.utils:
         description: Sample JSON from related utils work.
   use-cases:
-    description: End-to-end workflow report examples.
+    description: Use case specific reporting output.
     entries:
-      patching-workflow:
-        description: Patching change-record workflow reports.
+      config-mgmt:
+        description: Configuration management workflow reports.
         entries:
-          jobs:
-            description: CSV job data for patching workflow reports.
-          js:
-            description: JavaScript helpers for patching workflow reports.
+          change-requests:
+            description: Patching change-request job status reports.
+            entries:
+              jobs:
+                description: CSV job data for change-request reports.
+              js:
+                description: JavaScript helpers for change-request reports.
+      security:
+        description: Security and cryptography readiness reports.

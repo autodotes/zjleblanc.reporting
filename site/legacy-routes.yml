@@ -18,9 +18,9 @@ networking/css: domains/networking/css/
 networking/csv: domains/networking/csv/
 networking/demo: domains/networking/demo/
 networking/js: domains/networking/js/
-workflows/patching: use-cases/patching-workflow/
-workflows/patching/jobs: use-cases/patching-workflow/jobs/
-workflows/patching/js: use-cases/patching-workflow/js/
+workflows/patching: use-cases/config-mgmt/
+workflows/patching/jobs: use-cases/config-mgmt/change-requests/jobs/
+workflows/patching/js: use-cases/config-mgmt/change-requests/js/
 
 # Roles collection examples (old flat roles/ -> zjleblanc.reporting/)
 roles/cisco_facts.devnet.html: roles/zjleblanc.reporting/cisco_facts.devnet.html
@@ -73,22 +73,22 @@ zjleblanc.utils/ansible_lsof_parsed.json: roles/zjleblanc.utils/ansible_lsof_par
 zjleblanc.utils/ansible_top_parsed.json: roles/zjleblanc.utils/ansible_top_parsed.json
 
 # Patching workflow
-workflows/patching/chg0030273.html: use-cases/patching-workflow/chg0030273.html
-workflows/patching/chg0030274.html: use-cases/patching-workflow/chg0030274.html
-workflows/patching/chg0030275.html: use-cases/patching-workflow/chg0030275.html
-workflows/patching/chg0030276.html: use-cases/patching-workflow/chg0030276.html
-workflows/patching/chg0030277.html: use-cases/patching-workflow/chg0030277.html
-workflows/patching/chg0030278.html: use-cases/patching-workflow/chg0030278.html
-workflows/patching/chg0030279.html: use-cases/patching-workflow/chg0030279.html
-workflows/patching/chg01234.html: use-cases/patching-workflow/chg01234.html
-workflows/patching/chgexample.html: use-cases/patching-workflow/chgexample.html
-workflows/patching/js/papaparse.min.js: use-cases/patching-workflow/js/papaparse.min.js
-workflows/patching/jobs/CHG0030273.csv: use-cases/patching-workflow/jobs/CHG0030273.csv
-workflows/patching/jobs/CHG0030274.csv: use-cases/patching-workflow/jobs/CHG0030274.csv
-workflows/patching/jobs/CHG0030275.csv: use-cases/patching-workflow/jobs/CHG0030275.csv
-workflows/patching/jobs/CHG0030276.csv: use-cases/patching-workflow/jobs/CHG0030276.csv
-workflows/patching/jobs/CHG0030277.csv: use-cases/patching-workflow/jobs/CHG0030277.csv
-workflows/patching/jobs/CHG0030278.csv: use-cases/patching-workflow/jobs/CHG0030278.csv
-workflows/patching/jobs/CHG0030279.csv: use-cases/patching-workflow/jobs/CHG0030279.csv
-workflows/patching/jobs/CHG01234.csv: use-cases/patching-workflow/jobs/CHG01234.csv
-workflows/patching/jobs/CHGexample.csv: use-cases/patching-workflow/jobs/CHGexample.csv
+workflows/patching/chg0030273.html: use-cases/config-mgmt/change-requests/chg0030273.html
+workflows/patching/chg0030274.html: use-cases/config-mgmt/change-requests/chg0030274.html
+workflows/patching/chg0030275.html: use-cases/config-mgmt/change-requests/chg0030275.html
+workflows/patching/chg0030276.html: use-cases/config-mgmt/change-requests/chg0030276.html
+workflows/patching/chg0030277.html: use-cases/config-mgmt/change-requests/chg0030277.html
+workflows/patching/chg0030278.html: use-cases/config-mgmt/change-requests/chg0030278.html
+workflows/patching/chg0030279.html: use-cases/config-mgmt/change-requests/chg0030279.html
+workflows/patching/chg01234.html: use-cases/config-mgmt/change-requests/chg01234.html
+workflows/patching/chgexample.html: use-cases/config-mgmt/patching-workflow.html
+workflows/patching/js/papaparse.min.js: use-cases/config-mgmt/change-requests/js/papaparse.min.js
+workflows/patching/jobs/CHG0030273.csv: use-cases/config-mgmt/change-requests/jobs/CHG0030273.csv
+workflows/patching/jobs/CHG0030274.csv: use-cases/config-mgmt/change-requests/jobs/CHG0030274.csv
+workflows/patching/jobs/CHG0030275.csv: use-cases/config-mgmt/change-requests/jobs/CHG0030275.csv
+workflows/patching/jobs/CHG0030276.csv: use-cases/config-mgmt/change-requests/jobs/CHG0030276.csv
+workflows/patching/jobs/CHG0030277.csv: use-cases/config-mgmt/change-requests/jobs/CHG0030277.csv
+workflows/patching/jobs/CHG0030278.csv: use-cases/config-mgmt/change-requests/jobs/CHG0030278.csv
+workflows/patching/jobs/CHG0030279.csv: use-cases/config-mgmt/change-requests/jobs/CHG0030279.csv
+workflows/patching/jobs/CHG01234.csv: use-cases/config-mgmt/change-requests/jobs/CHG01234.csv
+workflows/patching/jobs/CHGexample.csv: use-cases/config-mgmt/change-requests/jobs/CHGexample.csv

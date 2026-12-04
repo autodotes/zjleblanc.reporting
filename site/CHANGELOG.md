@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- Post-quantum readiness demo under `use-cases/security/` with Stranger Things–themed host names.
 - Cursor rule requiring every `site/**/*.html` file to include a populated `<title>` and meta description; authored reports missing those tags were backfilled.
 - Reports gallery under `site/`, mirrored from [reports.autodotes.com](https://reports.autodotes.com), with `generate_index.py` for Red Hat-styled directory listings and a `site/README.md` for layout and contribution steps.
 - GitHub Pages workflow (`.github/workflows/pages.yml`) that builds indexes, minifies HTML/CSS/JS in the deploy artifact, and publishes on `site/**` or workflow changes.
@@ -20,6 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- Patching workflow lives under `use-cases/config-mgmt/` as `patching-workflow.html`, with change-request reports in `change-requests/`; catalog and legacy routes follow the new paths.
 - Generated `404.html` shows old path → new report with a 3-second countdown and a playbook-style lookup animation before redirecting; unmatched paths keep the checking message and a return-to-dashboard link, without Light/Dark/System controls.
 - Gallery file rows show HTML `<title>` and meta description when present; search also matches those fields.
 - Dashboard accents add Red Hat teal and purple secondary swatches (HTML badges teal, JSON badges purple) alongside brand red.
