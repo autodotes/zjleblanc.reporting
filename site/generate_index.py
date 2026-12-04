@@ -22,6 +22,7 @@ SKIP_NAMES = frozenset(
         "generate_index.py",
         "preview.py",
         "README.md",
+        "CHANGELOG.md",
         "catalog.yml",
         "legacy-routes.yml",
         "404.html",

@@ -40,7 +40,8 @@ jobs:
           mkdir -p _site
           cp -a site/. _site/
           rm -f _site/generate_index.py _site/preview.py _site/.DS_Store \
-            _site/README.md _site/catalog.yml _site/legacy-routes.yml
+            _site/README.md _site/CHANGELOG.md _site/catalog.yml \
+            _site/legacy-routes.yml
           find _site -type d -name __pycache__ -exec rm -rf {} +
 
       - name: Set up Node

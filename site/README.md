@@ -23,6 +23,7 @@ Folder descriptions live in `catalog.yml` and are rendered into every generated 
 Also at the root:
 
 - `favicon.ico` — site favicon
+- `CHANGELOG.md` — site-specific changelog (not published to Pages)
 - `catalog.yml` — folder descriptions (not published to Pages)
 - `legacy-routes.yml` — frozen map of pre-reorganization URLs (not published)
 - `generate_index.py` — builds directory listings and `404.html` (not published)
@@ -40,9 +41,9 @@ Directory indexes are generated; they are not committed.
 4. Sidebar search loosely matches folder and file names plus folder descriptions from `catalog.yml` (substring, letter-order, and small typo tolerance).
 5. Light, dark, and system color modes are available from the sidebar; the choice is stored in `localStorage` under `reports-theme`. Individual report pages keep their own styling.
 6. Folder sizes are the sum of child contents, shown as KB or MB.
-7. Listings skip generator/metadata files (`generate_index.py`, `preview.py`, `README.md`, `catalog.yml`, `legacy-routes.yml`, `404.html`, `index.html`), `__pycache__/`, and dotfiles.
+7. Listings skip generator/metadata files (`generate_index.py`, `preview.py`, `README.md`, `CHANGELOG.md`, `catalog.yml`, `legacy-routes.yml`, `404.html`, `index.html`), `__pycache__/`, and dotfiles.
 8. `legacy-routes.yml` is validated and baked into a generated `404.html` so previous report URLs still resolve.
-9. CI copies `site/` into a Pages artifact and drops generator/metadata files (`generate_index.py`, `preview.py`, `README.md`, `catalog.yml`, `legacy-routes.yml`).
+9. CI copies `site/` into a Pages artifact and drops generator/metadata files (`generate_index.py`, `preview.py`, `README.md`, `CHANGELOG.md`, `catalog.yml`, `legacy-routes.yml`).
 10. CI minifies the artifact only (committed sources stay readable):
    - `.html` — whitespace/comments collapsed; inline CSS minified; inline JS left alone (avoids breaking report scripts)
    - `.css` / `.js` — minified with clean-css and terser
