@@ -21,6 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- PQC readiness report hero credits data collection (`pqc.ansible`) and visualization (`pb_pqc_discovery.yml`), with last scan right-aligned beside the title instead of duplicate host/risk counts.
 - Patching workflow lives under `use-cases/config-mgmt/` as `patching-workflow.html`, with change-request reports in `change-requests/`; catalog and legacy routes follow the new paths.
 - Generated `404.html` shows old path → new report with a 3-second countdown and a playbook-style lookup animation before redirecting; unmatched paths keep the checking message and a return-to-dashboard link, without Light/Dark/System controls.
 - Gallery file rows show HTML `<title>` and meta description when present; search also matches those fields.
