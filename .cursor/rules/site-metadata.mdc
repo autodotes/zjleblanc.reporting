@@ -13,3 +13,13 @@ When files under `site/` are added, moved, or removed:
 - Do not add entries to `site/legacy-routes.yml`. That map is frozen for pre-reorganization URLs only.
 - Re-run `python3 site/generate_index.py` after structural or catalog changes so listings and `404.html` stay current.
 - Prefer relative links for report assets so paths stay valid under the GitHub Pages base URL.
+
+# Knowledge-base dashboard
+
+Generated indexes from `site/generate_index.py` are a knowledge-base browser, not flat directory tables.
+
+- Show folders plus `.html` and `.json` in the UI. Omit other file types (CSS, JS, CSV, YAML, images, and so on) and omit directories that contain none of the visible types.
+- Folder clicks update the dashboard in place; only HTML and JSON links navigate to a document.
+- Sidebar search must loosely match folder/file names and folder `description` values from `catalog.yml`.
+- Keep Light / Dark / System theming on the dashboard chrome (and 404). Do not restyle authored report HTML.
+- Change listing UX in `generate_index.py`, not by hand-editing generated `index.html` files.

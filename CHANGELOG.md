@@ -19,7 +19,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
-- Reports gallery reorganized into at most five top-level folders (`domains/`, `platforms/`, `roles/`, `use-cases/`). The root index uses a one-level accordion; deeper indexes stay flat. Folder sizes are summed child totals shown as KB/MB.
+- Reports gallery indexes are a knowledge-base browser: sidebar folder tree with fuzzy search over names and `catalog.yml` descriptions, folder cards, and an HTML/JSON file table. Folder selection stays on the dashboard; only HTML and JSON links open a document. Asset-only files and folders are hidden from the UI. Light, dark, and system themes are available. The site-metadata Cursor rule and `site/README.md` document the same conventions.
+- Reports gallery reorganized into at most five top-level folders (`domains/`, `platforms/`, `roles/`, `use-cases/`). Folder sizes are summed child totals shown as KB/MB.
 - Pages workflow installs PyYAML for the index generator and omits catalog, legacy-route, and preview sources from the deploy artifact. Generated `404.html` is gitignored with the indexes.
 - Collection content now lives at the repository root. The publish workflow builds from `.` and writes the release version into `galaxy.yml`.
 - `galaxy.yml` uses `0.0.0-semantic-version` so the version is valid semantic versioning. The publish workflow replaces that full placeholder.

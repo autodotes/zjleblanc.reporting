@@ -35,15 +35,18 @@ HTML reports use a `.html` suffix so GitHub Pages serves them as pages. Supporti
 Directory indexes are generated; they are not committed.
 
 1. `generate_index.py` loads `catalog.yml`, walks every directory under `site/`, and writes an `index.html` in each one (Red Hat Display / Text / Mono styling).
-2. The root index uses a one-level accordion so top-level folders expand to their immediate children. Deeper indexes are flat tables.
-3. Folder sizes are the sum of child contents, shown as KB or MB.
-4. Listings skip generator/metadata files (`generate_index.py`, `preview.py`, `README.md`, `catalog.yml`, `legacy-routes.yml`, `404.html`, `index.html`) and dotfiles.
-5. `legacy-routes.yml` is validated and baked into a generated `404.html` so previous report URLs still resolve.
-6. CI copies `site/` into a Pages artifact and drops generator/metadata files (`generate_index.py`, `preview.py`, `README.md`, `catalog.yml`, `legacy-routes.yml`).
-7. CI minifies the artifact only (committed sources stay readable):
+2. Every index is a knowledge-base browser: sidebar folder tree, folder cards, and a files table. Folder clicks update the dashboard in place; only HTML and JSON entries navigate to a document.
+3. The dashboard lists folders plus `.html` and `.json` files. Asset-only files and folders (CSS, JS, CSV, images, YAML, and directories that contain none of the visible types) stay on disk but are omitted from the UI.
+4. Sidebar search loosely matches folder and file names plus folder descriptions from `catalog.yml` (substring, letter-order, and small typo tolerance).
+5. Light, dark, and system color modes are available from the sidebar; the choice is stored in `localStorage` under `reports-theme`. Individual report pages keep their own styling.
+6. Folder sizes are the sum of child contents, shown as KB or MB.
+7. Listings skip generator/metadata files (`generate_index.py`, `preview.py`, `README.md`, `catalog.yml`, `legacy-routes.yml`, `404.html`, `index.html`), `__pycache__/`, and dotfiles.
+8. `legacy-routes.yml` is validated and baked into a generated `404.html` so previous report URLs still resolve.
+9. CI copies `site/` into a Pages artifact and drops generator/metadata files (`generate_index.py`, `preview.py`, `README.md`, `catalog.yml`, `legacy-routes.yml`).
+10. CI minifies the artifact only (committed sources stay readable):
    - `.html` — whitespace/comments collapsed; inline CSS minified; inline JS left alone (avoids breaking report scripts)
    - `.css` / `.js` — minified with clean-css and terser
-8. The artifact is uploaded and deployed to GitHub Pages.
+11. The artifact is uploaded and deployed to GitHub Pages.
 
 Workflow: [`.github/workflows/pages.yml`](../.github/workflows/pages.yml)
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Red Hat-styled directory index.html files under site/."""
+"""Generate Red Hat-styled knowledge-base indexes under site/."""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ SITE_ROOT = Path(__file__).resolve().parent
 CATALOG_PATH = SITE_ROOT / "catalog.yml"
 LEGACY_ROUTES_PATH = SITE_ROOT / "legacy-routes.yml"
 MAX_TOP_LEVEL = 5
+VISIBLE_FILE_SUFFIXES = frozenset({".html", ".json"})
 SKIP_NAMES = frozenset(
     {
         "generate_index.py",
@@ -28,28 +29,260 @@ SKIP_NAMES = frozenset(
     }
 )
 
+THEME_BOOT_JS = """\
+(function () {
+  try {
+    var saved = localStorage.getItem("reports-theme");
+    if (saved === "light" || saved === "dark" || saved === "system") {
+      document.documentElement.setAttribute("data-theme", saved);
+    } else {
+      document.documentElement.setAttribute("data-theme", "system");
+    }
+  } catch (e) {
+    document.documentElement.setAttribute("data-theme", "system");
+  }
+})();
+"""
+
 CSS = """\
-:root {
-  --rh-white: #ffffff;
-  --rh-ux-black: #151515;
-  --rh-gray-10: #f2f2f2;
-  --rh-gray-20: #e0e0e0;
-  --rh-gray-60: #4d4d4d;
-  --rh-red-50: #ee0000;
-  --rh-interaction-blue: #0066cc;
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --page-bg: #ffffff;
+  --sidebar-bg: #f2f2f2;
+  --card-bg: #ffffff;
+  --text: #151515;
+  --muted: #4d4d4d;
+  --border: #e0e0e0;
+  --hover: #f2f2f2;
+  --active: #e7f1fa;
+  --accent: #ee0000;
+  --link: #0066cc;
+  --badge-html-bg: #fce3e3;
+  --badge-html-fg: #a30000;
+  --badge-json-bg: #e7f1fa;
+  --badge-json-fg: #002952;
+  --input-bg: #ffffff;
+  --shadow: 0 1px 2px rgba(21, 21, 21, 0.08);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page-bg: #151515;
+  --sidebar-bg: #212427;
+  --card-bg: #212427;
+  --text: #e0e0e0;
+  --muted: #b8bbbe;
+  --border: #6a6e73;
+  --hover: #2a2e33;
+  --active: #003366;
+  --accent: #ee0000;
+  --link: #73bcf7;
+  --badge-html-bg: #3d0000;
+  --badge-html-fg: #f9a8a8;
+  --badge-json-bg: #002952;
+  --badge-json-fg: #bee1f4;
+  --input-bg: #151515;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] {
+    color-scheme: dark;
+    --page-bg: #151515;
+    --sidebar-bg: #212427;
+    --card-bg: #212427;
+    --text: #e0e0e0;
+    --muted: #b8bbbe;
+    --border: #6a6e73;
+    --hover: #2a2e33;
+    --active: #003366;
+    --accent: #ee0000;
+    --link: #73bcf7;
+    --badge-html-bg: #3d0000;
+    --badge-html-fg: #f9a8a8;
+    --badge-json-bg: #002952;
+    --badge-json-fg: #bee1f4;
+    --input-bg: #151515;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+}
+@media (prefers-color-scheme: light) {
+  [data-theme="system"] {
+    color-scheme: light;
+  }
 }
 * { box-sizing: border-box; }
+html, body { height: 100%; }
 body {
   margin: 0;
-  padding: 3rem 4rem;
-  background: var(--rh-white);
-  color: var(--rh-ux-black);
+  background: var(--page-bg);
+  color: var(--text);
   font-family: "Red Hat Text", "Helvetica Neue", Arial, sans-serif;
   font-size: 1rem;
   line-height: 1.5;
 }
-h1 {
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+.shell {
+  display: grid;
+  grid-template-columns: 18rem minmax(0, 1fr);
+  min-height: 100vh;
+}
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem 1rem;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  min-height: 100vh;
+}
+.brand {
+  font-family: "Red Hat Display", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.brand-accent {
+  display: block;
+  width: 2rem;
+  height: 0.2rem;
+  margin-top: 0.4rem;
+  background: var(--accent);
+}
+.search {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--input-bg);
+  color: var(--text);
+  font: inherit;
+}
+.search:focus {
+  outline: 2px solid var(--link);
+  outline-offset: 1px;
+}
+.tree {
+  flex: 1;
+  overflow: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tree ul {
+  margin: 0;
+  padding: 0 0 0 0.85rem;
+  list-style: none;
+}
+.tree-item {
+  margin: 0.1rem 0;
+}
+.tree-row {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0.3rem 0.4rem;
+  border-radius: 0.375rem;
+  color: var(--text);
+  text-decoration: none;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.tree-row:hover {
+  background: var(--hover);
+  text-decoration: none;
+}
+.tree-row.is-selected {
+  background: var(--active);
+  font-weight: 700;
+}
+.tree-row.is-file {
+  color: var(--link);
+  padding-left: 1.65rem;
+}
+.chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+.tree-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tree-empty {
+  margin: 0.5rem 0.4rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.theme-control {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+.theme-control button {
+  padding: 0.4rem 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--input-bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.theme-control button[aria-pressed="true"] {
+  border-color: var(--link);
+  background: var(--active);
+  font-weight: 700;
+}
+.main {
+  padding: 1.75rem 2rem 3rem;
+  min-width: 0;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.menu-toggle {
+  display: none;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--card-bg);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
   margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.breadcrumb a {
+  color: var(--link);
+}
+.breadcrumb span.sep { color: var(--muted); }
+.page-title {
+  margin: 0 0 0.5rem;
   font-family: "Red Hat Display", "Helvetica Neue", Arial, sans-serif;
   font-size: 2rem;
   font-weight: 700;
@@ -58,96 +291,709 @@ h1 {
 .accent {
   width: 3rem;
   height: 0.25rem;
-  margin: 0 0 1.25rem;
-  background: var(--rh-red-50);
+  margin: 0 0 1rem;
+  background: var(--accent);
   border: 0;
 }
 .folder-desc {
-  margin: 0 0 2rem;
+  margin: 0 0 1.75rem;
   max-width: 48rem;
-  color: var(--rh-gray-60);
+  color: var(--muted);
 }
-table {
-  width: min(56rem, 100%);
+.section-title {
+  margin: 0 0 0.75rem;
+  font-family: "Red Hat Display", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.folder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 2rem;
+}
+.folder-card {
+  display: block;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  color: inherit;
+  text-decoration: none;
+}
+.folder-card:hover {
+  border-color: var(--link);
+  text-decoration: none;
+}
+.folder-card-name {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: "Red Hat Display", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+}
+.folder-card-desc {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.folder-card-meta {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-family: "Red Hat Mono", ui-monospace, monospace;
+}
+.files-table {
+  width: 100%;
   border-collapse: collapse;
 }
-th, td {
+.files-table th, .files-table td {
   text-align: left;
-  padding: 0.625rem 1rem;
-  border-bottom: 1px solid var(--rh-gray-20);
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid var(--border);
   vertical-align: top;
 }
-th {
+.files-table th {
   font-family: "Red Hat Display", "Helvetica Neue", Arial, sans-serif;
   font-weight: 700;
   font-size: 0.875rem;
 }
-tbody tr:hover { background: var(--rh-gray-10); }
-.name { width: 32%; }
-.desc { width: 36%; color: var(--rh-gray-60); }
-.size, .date {
-  width: 16%;
-  color: var(--rh-gray-60);
+.files-table tbody tr:hover { background: var(--hover); }
+.col-name { width: 46%; }
+.col-type { width: 12%; }
+.col-size, .col-date {
+  width: 21%;
+  color: var(--muted);
   font-family: "Red Hat Mono", ui-monospace, monospace;
   font-size: 0.875rem;
   white-space: nowrap;
 }
-a {
-  color: var(--rh-interaction-blue);
-  text-decoration: none;
-}
-a:hover { text-decoration: underline; }
-.toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  margin-right: 0.35rem;
-  padding: 0;
-  border: 1px solid var(--rh-gray-20);
-  border-radius: 0.25rem;
-  background: var(--rh-white);
-  color: var(--rh-ux-black);
-  cursor: pointer;
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
   font-size: 0.75rem;
-  line-height: 1;
-  vertical-align: middle;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
-.toggle:hover { background: var(--rh-gray-10); }
-.nested td {
-  background: var(--rh-gray-10);
-  border-bottom-color: var(--rh-gray-20);
+.badge-html {
+  background: var(--badge-html-bg);
+  color: var(--badge-html-fg);
 }
-.nested-inner {
-  width: 100%;
-  margin: 0;
+.badge-json {
+  background: var(--badge-json-bg);
+  color: var(--badge-json-fg);
 }
-.nested-inner th, .nested-inner td {
-  padding: 0.5rem 0.75rem;
+.empty-note {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
 }
-.nested[hidden] { display: none; }
-@media (max-width: 40rem) {
-  body { padding: 1.5rem; }
-  .size, .date, .desc { display: none; }
+.simple-page {
+  padding: 3rem 4rem;
+  max-width: 48rem;
+}
+@media (max-width: 52rem) {
+  .shell { grid-template-columns: 1fr; }
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(18rem, 88vw);
+    z-index: 20;
+    transform: translateX(-105%);
+    transition: transform 0.2s ease;
+    box-shadow: var(--shadow);
+  }
+  .sidebar.is-open { transform: translateX(0); }
+  .menu-toggle { display: inline-flex; }
+  .main { padding: 1.25rem; }
+  .col-size, .col-date { display: none; }
+  .simple-page { padding: 1.5rem; }
 }
 """
 
-ACCORDION_JS = """\
-document.querySelectorAll("[data-toggle]").forEach(function (button) {
-  button.addEventListener("click", function () {
-    var target = document.getElementById(button.getAttribute("aria-controls"));
-    if (!target) return;
-    var expanded = button.getAttribute("aria-expanded") === "true";
-    button.setAttribute("aria-expanded", expanded ? "false" : "true");
-    button.textContent = expanded ? "+" : "\\u2212";
-    if (expanded) {
-      target.setAttribute("hidden", "");
-    } else {
-      target.removeAttribute("hidden");
+DASHBOARD_JS = r"""
+(function () {
+  var THEME_KEY = "reports-theme";
+  var tree = window.REPORTS_TREE;
+  var currentPath = window.REPORTS_CURRENT_PATH || "";
+  var siteBase = window.REPORTS_SITE_BASE || "./";
+  var siteRootPath = captureSiteRootPath();
+
+  var sidebar = document.getElementById("sidebar");
+  var treeRoot = document.getElementById("tree-root");
+  var searchInput = document.getElementById("sidebar-search");
+  var main = document.getElementById("main-panel");
+  var menuToggle = document.getElementById("menu-toggle");
+  var themeButtons = document.querySelectorAll("[data-theme-choice]");
+
+  function captureSiteRootPath() {
+    var path = location.pathname;
+    if (path.endsWith("/index.html")) {
+      path = path.slice(0, -10);
     }
+    if (currentPath) {
+      var needle = "/" + currentPath;
+      var idx = path.lastIndexOf(needle);
+      if (idx !== -1) {
+        path = path.slice(0, idx + 1);
+      }
+    } else if (!path.endsWith("/")) {
+      path = path.replace(/\/[^/]*$/, "/");
+    }
+    if (!path.endsWith("/")) {
+      path += "/";
+    }
+    return path;
+  }
+
+  function folderHref(path) {
+    if (!path) {
+      return siteRootPath;
+    }
+    return siteRootPath + path + "/";
+  }
+
+  function fileHref(path) {
+    return siteRootPath + path;
+  }
+
+  function relativeHref(path, isDir) {
+    if (!path) {
+      return siteBase;
+    }
+    return siteBase + path + (isDir ? "/" : "");
+  }
+
+  function findNode(path) {
+    if (!path) {
+      return tree;
+    }
+    var parts = path.split("/");
+    var node = tree;
+    for (var i = 0; i < parts.length; i++) {
+      if (!node || !node.children) {
+        return null;
+      }
+      var match = null;
+      for (var j = 0; j < node.children.length; j++) {
+        if (node.children[j].name === parts[i]) {
+          match = node.children[j];
+          break;
+        }
+      }
+      if (!match) {
+        return null;
+      }
+      node = match;
+    }
+    return node;
+  }
+
+  function resolveNode(path) {
+    var node = findNode(path);
+    if (node) {
+      return node;
+    }
+    return {
+      name: path ? path.split("/").pop() : "Reports",
+      type: "dir",
+      path: path || "",
+      description: "",
+      children: [],
+    };
+  }
+
+  function childFolders(node) {
+    return (node.children || []).filter(function (child) {
+      return child.type === "dir";
+    });
+  }
+
+  function childFiles(node) {
+    return (node.children || []).filter(function (child) {
+      return child.type !== "dir";
+    });
+  }
+
+  function countDescendantFiles(node) {
+    var total = childFiles(node).length;
+    childFolders(node).forEach(function (folder) {
+      total += countDescendantFiles(folder);
+    });
+    return total;
+  }
+
+  function normalize(text) {
+    return String(text || "")
+      .toLowerCase()
+      .replace(/[._\-+@/]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function tokenize(text) {
+    var cleaned = normalize(text);
+    return cleaned ? cleaned.split(" ") : [];
+  }
+
+  function subsequenceMatch(needle, haystack) {
+    var ni = 0;
+    for (var i = 0; i < haystack.length && ni < needle.length; i++) {
+      if (haystack.charAt(i) === needle.charAt(ni)) {
+        ni++;
+      }
+    }
+    return ni === needle.length;
+  }
+
+  function editDistance(a, b) {
+    if (Math.abs(a.length - b.length) > 2) {
+      return 99;
+    }
+    var prev = [];
+    var i;
+    var j;
+    for (j = 0; j <= b.length; j++) {
+      prev[j] = j;
+    }
+    for (i = 1; i <= a.length; i++) {
+      var cur = [i];
+      for (j = 1; j <= b.length; j++) {
+        var cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+      }
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+
+  function wordMatches(word, fields) {
+    if (!word) {
+      return true;
+    }
+    var tokens = [];
+    var i;
+    for (i = 0; i < fields.length; i++) {
+      var field = normalize(fields[i]);
+      if (!field) {
+        continue;
+      }
+      if (field.indexOf(word) !== -1) {
+        return true;
+      }
+      var parts = field.split(" ");
+      for (var j = 0; j < parts.length; j++) {
+        tokens.push(parts[j]);
+      }
+    }
+    for (i = 0; i < tokens.length; i++) {
+      if (word.length >= 3 && subsequenceMatch(word, tokens[i])) {
+        return true;
+      }
+    }
+    var maxEdits = word.length >= 8 ? 2 : word.length >= 4 ? 1 : 0;
+    if (!maxEdits) {
+      return false;
+    }
+    for (i = 0; i < tokens.length; i++) {
+      if (editDistance(word, tokens[i]) <= maxEdits) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function queryMatches(queryWords, fields) {
+    for (var i = 0; i < queryWords.length; i++) {
+      if (!wordMatches(queryWords[i], fields)) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function folderFields(node) {
+    return [node.name || "Reports", node.description || ""];
+  }
+
+  function fileFields(fileNode, parentNode) {
+    return [
+      fileNode.name || "",
+      parentNode.name || "",
+      parentNode.description || "",
+    ];
+  }
+
+  function setTheme(choice) {
+    var value = choice === "light" || choice === "dark" ? choice : "system";
+    document.documentElement.setAttribute("data-theme", value);
+    try {
+      localStorage.setItem(THEME_KEY, value);
+    } catch (e) {}
+    themeButtons.forEach(function (button) {
+      button.setAttribute(
+        "aria-pressed",
+        button.getAttribute("data-theme-choice") === value ? "true" : "false"
+      );
+    });
+  }
+
+  function initTheme() {
+    var saved = "system";
+    try {
+      saved = localStorage.getItem(THEME_KEY) || "system";
+    } catch (e) {}
+    setTheme(saved);
+    themeButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        setTheme(button.getAttribute("data-theme-choice"));
+      });
+    });
+  }
+
+  function titleFor(path) {
+    return path ? "Index of /" + path + "/" : "Index of /";
+  }
+
+  function renderBreadcrumb(path) {
+    var parts = path ? path.split("/") : [];
+    var html = '<nav class="breadcrumb" aria-label="Breadcrumb">';
+    html +=
+      '<a href="' +
+      folderHref("") +
+      '" data-folder-path="">Reports</a>';
+    var accum = [];
+    for (var i = 0; i < parts.length; i++) {
+      accum.push(parts[i]);
+      var crumbPath = accum.join("/");
+      html += '<span class="sep" aria-hidden="true">/</span>';
+      if (i === parts.length - 1) {
+        html += "<span>" + escapeHtml(parts[i]) + "</span>";
+      } else {
+        html +=
+          '<a href="' +
+          folderHref(crumbPath) +
+          '" data-folder-path="' +
+          escapeAttr(crumbPath) +
+          '">' +
+          escapeHtml(parts[i]) +
+          "</a>";
+      }
+    }
+    html += "</nav>";
+    return html;
+  }
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function escapeAttr(value) {
+    return escapeHtml(value).replace(/'/g, "&#39;");
+  }
+
+  function displayFileName(name) {
+    return name.replace(/\.(html|json)$/i, "");
+  }
+
+  function renderMain(path) {
+    var node = resolveNode(path);
+    var folders = childFolders(node);
+    var files = childFiles(node);
+    var title = path ? path.split("/").pop() : "Reports";
+    var html = renderBreadcrumb(path);
+    html += "<h1 class=\"page-title\">" + escapeHtml(title) + "</h1>";
+    html += '<div class="accent" aria-hidden="true"></div>';
+    if (node.description) {
+      html +=
+        '<p class="folder-desc">' + escapeHtml(node.description) + "</p>";
+    }
+    if (folders.length) {
+      html += '<h2 class="section-title">Folders</h2><div class="folder-grid">';
+      folders.forEach(function (folder) {
+        var fileCount = countDescendantFiles(folder);
+        var folderCount = childFolders(folder).length;
+        var meta =
+          fileCount +
+          (fileCount === 1 ? " file" : " files") +
+          " · " +
+          folderCount +
+          (folderCount === 1 ? " folder" : " folders");
+        html +=
+          '<a class="folder-card" href="' +
+          folderHref(folder.path) +
+          '" data-folder-path="' +
+          escapeAttr(folder.path) +
+          '">';
+        html +=
+          '<span class="folder-card-name">' +
+          escapeHtml(folder.name) +
+          "</span>";
+        if (folder.description) {
+          html +=
+            '<span class="folder-card-desc">' +
+            escapeHtml(folder.description) +
+            "</span>";
+        }
+        html +=
+          '<span class="folder-card-meta">' + escapeHtml(meta) + "</span></a>";
+      });
+      html += "</div>";
+    }
+    html += '<h2 class="section-title">Files</h2>';
+    if (!files.length) {
+      html += '<p class="empty-note">No HTML or JSON files in this folder.</p>';
+    } else {
+      html +=
+        '<table class="files-table"><thead><tr>' +
+        '<th class="col-name">Name</th>' +
+        '<th class="col-type">Type</th>' +
+        '<th class="col-size">Size</th>' +
+        '<th class="col-date">Modified</th>' +
+        "</tr></thead><tbody>";
+      files.forEach(function (file) {
+        var kind = file.type === "json" ? "JSON" : "HTML";
+        var badge = file.type === "json" ? "badge-json" : "badge-html";
+        html +=
+          "<tr><td class=\"col-name\"><a href=\"" +
+          fileHref(file.path) +
+          '">' +
+          escapeHtml(displayFileName(file.name)) +
+          "</a></td>";
+        html +=
+          '<td class="col-type"><span class="badge ' +
+          badge +
+          '">' +
+          kind +
+          "</span></td>";
+        html +=
+          '<td class="col-size">' +
+          escapeHtml(file.size || "") +
+          "</td>";
+        html +=
+          '<td class="col-date">' +
+          escapeHtml(file.mtime || "") +
+          "</td></tr>";
+      });
+      html += "</tbody></table>";
+    }
+    main.innerHTML = html;
+    document.title = titleFor(path);
+  }
+
+  function ancestorsOf(path) {
+    if (!path) {
+      return {};
+    }
+    var parts = path.split("/");
+    var map = {};
+    var accum = [];
+    for (var i = 0; i < parts.length; i++) {
+      accum.push(parts[i]);
+      map[accum.join("/")] = true;
+    }
+    return map;
+  }
+
+  function collectSearchHits(queryWords) {
+    var folderHits = {};
+    var fileHits = {};
+
+    function walk(node, parent) {
+      if (node.type === "dir") {
+        if (queryMatches(queryWords, folderFields(node))) {
+          folderHits[node.path || ""] = true;
+        }
+        (node.children || []).forEach(function (child) {
+          walk(child, node);
+        });
+        return;
+      }
+      if (queryMatches(queryWords, fileFields(node, parent || tree))) {
+        fileHits[node.path] = true;
+        if (parent) {
+          folderHits[parent.path || ""] = true;
+        }
+      }
+    }
+
+    walk(tree, null);
+    Object.keys(fileHits).forEach(function (filePath) {
+      var parentPath = filePath.split("/").slice(0, -1).join("/");
+      var parts = parentPath ? parentPath.split("/") : [];
+      var accum = [];
+      for (var i = 0; i < parts.length; i++) {
+        accum.push(parts[i]);
+        folderHits[accum.join("/")] = true;
+      }
+      folderHits[""] = true;
+    });
+    Object.keys(folderHits).forEach(function (folderPath) {
+      var parts = folderPath ? folderPath.split("/") : [];
+      var accum = [];
+      for (var i = 0; i < parts.length - 1; i++) {
+        accum.push(parts[i]);
+        folderHits[accum.join("/")] = true;
+      }
+      folderHits[""] = true;
+    });
+    return { folders: folderHits, files: fileHits };
+  }
+
+  function renderTree(query) {
+    var queryWords = tokenize(query);
+    var searching = queryWords.length > 0;
+    var hits = searching ? collectSearchHits(queryWords) : null;
+    var highlightPath = findNode(currentPath) ? currentPath : "";
+    var openPaths = ancestorsOf(highlightPath);
+    openPaths[highlightPath || ""] = true;
+
+    function shouldShowFolder(node) {
+      if (!searching) {
+        return true;
+      }
+      return !!hits.folders[node.path || ""];
+    }
+
+    function filesUnder(node) {
+      if (!searching) {
+        return [];
+      }
+      return childFiles(node).filter(function (file) {
+        return !!hits.files[file.path];
+      });
+    }
+
+    function renderFolder(node, depth) {
+      if (!shouldShowFolder(node)) {
+        return "";
+      }
+      var path = node.path || "";
+      var folders = childFolders(node).filter(shouldShowFolder);
+      var files = filesUnder(node);
+      var hasChildren = folders.length > 0 || files.length > 0;
+      var expanded =
+        searching ||
+        !!openPaths[path] ||
+        folders.some(function (folder) {
+          return openPaths[folder.path];
+        });
+      var selected = path === highlightPath;
+      var label = path ? node.name : "Reports";
+      var html = '<li class="tree-item">';
+      html +=
+        '<a class="tree-row' +
+        (selected ? " is-selected" : "") +
+        '" href="' +
+        folderHref(path) +
+        '" data-folder-path="' +
+        escapeAttr(path) +
+        '">';
+      html +=
+        '<span class="chevron" aria-hidden="true">' +
+        (hasChildren ? (expanded ? "▾" : "▸") : "·") +
+        "</span>";
+      html +=
+        '<span class="tree-label">' + escapeHtml(label) + "</span></a>";
+      if (hasChildren && expanded) {
+        html += "<ul>";
+        folders.forEach(function (folder) {
+          html += renderFolder(folder, depth + 1);
+        });
+        files.forEach(function (file) {
+          html +=
+            '<li class="tree-item"><a class="tree-row is-file" href="' +
+            fileHref(file.path) +
+            '"><span class="tree-label">' +
+            escapeHtml(displayFileName(file.name)) +
+            "</span></a></li>";
+        });
+        html += "</ul>";
+      }
+      html += "</li>";
+      return html;
+    }
+
+    var body = "";
+    childFolders(tree).forEach(function (folder) {
+      body += renderFolder(folder, 0);
+    });
+    if (searching) {
+      var rootFiles = filesUnder(tree);
+      rootFiles.forEach(function (file) {
+        body +=
+          '<li class="tree-item"><a class="tree-row is-file" href="' +
+          fileHref(file.path) +
+          '"><span class="tree-label">' +
+          escapeHtml(displayFileName(file.name)) +
+          "</span></a></li>";
+      });
+      if (!body) {
+        body = '<li class="tree-empty">No matches</li>';
+      }
+    }
+    treeRoot.innerHTML = body;
+  }
+
+  function selectFolder(path, push) {
+    currentPath = path || "";
+    renderMain(currentPath);
+    renderTree(searchInput.value || "");
+    if (push) {
+      history.pushState({ path: currentPath }, "", folderHref(currentPath));
+    }
+    if (sidebar) {
+      sidebar.classList.remove("is-open");
+    }
+  }
+
+  function onClick(event) {
+    var target = event.target.closest("[data-folder-path]");
+    if (!target) {
+      return;
+    }
+    event.preventDefault();
+    selectFolder(target.getAttribute("data-folder-path") || "", true);
+  }
+
+  document.addEventListener("click", onClick);
+  window.addEventListener("popstate", function (event) {
+    var path =
+      event.state && typeof event.state.path === "string"
+        ? event.state.path
+        : currentPathFromLocation();
+    selectFolder(path, false);
   });
-});
+
+  function currentPathFromLocation() {
+    var path = location.pathname;
+    if (path.indexOf(siteRootPath) === 0) {
+      path = path.slice(siteRootPath.length);
+    }
+    path = path.replace(/\/index\.html$/, "").replace(/\/$/, "");
+    return path;
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      renderTree(searchInput.value || "");
+    });
+  }
+  if (menuToggle && sidebar) {
+    menuToggle.addEventListener("click", function () {
+      sidebar.classList.toggle("is-open");
+    });
+  }
+
+  initTheme();
+  history.replaceState({ path: currentPath }, "", folderHref(currentPath));
+  renderMain(currentPath);
+  renderTree("");
+})();
 """
 
 
@@ -163,14 +1009,30 @@ def listing_path(directory: Path) -> str:
     return f"/{rel.as_posix()}/"
 
 
+def site_path(directory: Path) -> str:
+    rel = directory.relative_to(SITE_ROOT)
+    if rel == Path("."):
+        return ""
+    return rel.as_posix()
+
+
+def site_base_href(directory: Path) -> str:
+    depth = len(directory.relative_to(SITE_ROOT).parts)
+    if depth == 0:
+        return "./"
+    return "../" * depth
+
+
 def should_skip(path: Path) -> bool:
-    return path.name in SKIP_NAMES or path.name.startswith(".")
+    return (
+        path.name in SKIP_NAMES
+        or path.name.startswith(".")
+        or path.name == "__pycache__"
+    )
 
 
-def entries_for(directory: Path) -> list[Path]:
-    items = [child for child in directory.iterdir() if not should_skip(child)]
-    items.sort(key=lambda p: (not p.is_dir(), p.name.lower()))
-    return items
+def is_visible_file(path: Path) -> bool:
+    return path.is_file() and path.suffix.lower() in VISIBLE_FILE_SUFFIXES
 
 
 def content_top_level_dirs() -> list[Path]:
@@ -190,15 +1052,6 @@ def catalog_node_for(directory: Path, catalog: dict[str, Any]) -> dict[str, Any]
         entries = node.get("entries") or {}
         node = entries.get(part)
     return node
-
-
-def child_description(directory: Path, child: Path, catalog: dict[str, Any]) -> str:
-    if not child.is_dir():
-        return ""
-    node = catalog_node_for(child, catalog)
-    if not node:
-        return ""
-    return str(node.get("description") or "")
 
 
 def directory_size(path: Path) -> int:
@@ -237,28 +1090,258 @@ def format_mtime(path: Path) -> str:
     return mtime.strftime("%Y-%m-%d %H:%M")
 
 
-def display_name(path: Path) -> str:
-    return f"{path.name}/" if path.is_dir() else path.name
+def build_tree_node(directory: Path, catalog: dict[str, Any]) -> dict[str, Any] | None:
+    children: list[dict[str, Any]] = []
+    entries = sorted(
+        (child for child in directory.iterdir() if not should_skip(child)),
+        key=lambda p: (not p.is_dir(), p.name.lower()),
+    )
+    for child in entries:
+        if child.is_dir():
+            nested = build_tree_node(child, catalog)
+            if nested is not None:
+                children.append(nested)
+        elif is_visible_file(child):
+            children.append(
+                {
+                    "name": child.name,
+                    "type": child.suffix.lower().lstrip("."),
+                    "path": site_path(child),
+                    "size": format_size(directory_size(child)),
+                    "mtime": format_mtime(child),
+                }
+            )
+
+    if directory != SITE_ROOT and not children:
+        return None
+
+    node = catalog_node_for(directory, catalog) or {}
+    return {
+        "name": directory.name if directory != SITE_ROOT else "",
+        "type": "dir",
+        "path": site_path(directory),
+        "description": str(node.get("description") or ""),
+        "size": format_size(directory_size(directory)),
+        "mtime": format_mtime(directory),
+        "children": children,
+    }
 
 
-def page_shell(title: str, body: str, extra_script: str = "") -> str:
+def child_folders(node: dict[str, Any]) -> list[dict[str, Any]]:
+    return [child for child in node.get("children") or [] if child.get("type") == "dir"]
+
+
+def child_files(node: dict[str, Any]) -> list[dict[str, Any]]:
+    return [child for child in node.get("children") or [] if child.get("type") != "dir"]
+
+
+def count_descendant_files(node: dict[str, Any]) -> int:
+    total = len(child_files(node))
+    for folder in child_folders(node):
+        total += count_descendant_files(folder)
+    return total
+
+
+def find_node(tree: dict[str, Any], path: str) -> dict[str, Any] | None:
+    if not path:
+        return tree
+    node: dict[str, Any] | None = tree
+    for part in path.split("/"):
+        if not node:
+            return None
+        match = None
+        for child in node.get("children") or []:
+            if child.get("name") == part:
+                match = child
+                break
+        node = match
+    return node
+
+
+def display_file_name(name: str) -> str:
+    lower = name.lower()
+    if lower.endswith(".html"):
+        return name[:-5]
+    if lower.endswith(".json"):
+        return name[:-5]
+    return name
+
+
+def render_ssr_main(node: dict[str, Any], path: str, site_base: str) -> str:
+    folders = child_folders(node)
+    files = child_files(node)
+    title = path.split("/")[-1] if path else "Reports"
+    parts = path.split("/") if path else []
+    crumbs = [
+        f'<a href="{html.escape(site_base, quote=True)}" data-folder-path="">Reports</a>'
+    ]
+    accum: list[str] = []
+    for index, part in enumerate(parts):
+        accum.append(part)
+        crumb_path = "/".join(accum)
+        crumbs.append('<span class="sep" aria-hidden="true">/</span>')
+        if index == len(parts) - 1:
+            crumbs.append(f"<span>{html.escape(part)}</span>")
+        else:
+            href = html.escape(site_base + crumb_path + "/", quote=True)
+            crumbs.append(
+                f'<a href="{href}" data-folder-path="{html.escape(crumb_path, quote=True)}">'
+                f"{html.escape(part)}</a>"
+            )
+
+    sections: list[str] = [
+        f'        <nav class="breadcrumb" aria-label="Breadcrumb">{"".join(crumbs)}</nav>',
+        f'        <h1 class="page-title">{html.escape(title)}</h1>',
+        '        <div class="accent" aria-hidden="true"></div>',
+    ]
+    if node.get("description"):
+        sections.append(
+            f'        <p class="folder-desc">{html.escape(str(node["description"]))}</p>'
+        )
+
+    if folders:
+        cards: list[str] = []
+        for folder in folders:
+            file_count = count_descendant_files(folder)
+            folder_count = len(child_folders(folder))
+            meta = (
+                f"{file_count} {'file' if file_count == 1 else 'files'} · "
+                f"{folder_count} {'folder' if folder_count == 1 else 'folders'}"
+            )
+            href = html.escape(site_base + folder["path"] + "/", quote=True)
+            desc = ""
+            if folder.get("description"):
+                desc = (
+                    f'<span class="folder-card-desc">'
+                    f"{html.escape(str(folder['description']))}</span>"
+                )
+            cards.append(
+                f'          <a class="folder-card" href="{href}" '
+                f'data-folder-path="{html.escape(folder["path"], quote=True)}">'
+                f'<span class="folder-card-name">{html.escape(folder["name"])}</span>'
+                f"{desc}"
+                f'<span class="folder-card-meta">{html.escape(meta)}</span></a>'
+            )
+        sections.append('        <h2 class="section-title">Folders</h2>')
+        sections.append('        <div class="folder-grid">')
+        sections.extend(cards)
+        sections.append("        </div>")
+
+    sections.append('        <h2 class="section-title">Files</h2>')
+    if not files:
+        sections.append(
+            '        <p class="empty-note">No HTML or JSON files in this folder.</p>'
+        )
+    else:
+        rows: list[str] = []
+        for file_node in files:
+            kind = "JSON" if file_node.get("type") == "json" else "HTML"
+            badge = "badge-json" if kind == "JSON" else "badge-html"
+            href = html.escape(site_base + file_node["path"], quote=True)
+            rows.append(
+                "            <tr>\n"
+                f'              <td class="col-name"><a href="{href}">'
+                f"{html.escape(display_file_name(file_node['name']))}</a></td>\n"
+                f'              <td class="col-type"><span class="badge {badge}">'
+                f"{kind}</span></td>\n"
+                f'              <td class="col-size">'
+                f"{html.escape(str(file_node.get('size') or ''))}</td>\n"
+                f'              <td class="col-date">'
+                f"{html.escape(str(file_node.get('mtime') or ''))}</td>\n"
+                "            </tr>"
+            )
+        sections.append('        <table class="files-table">')
+        sections.append(
+            "          <thead><tr>"
+            '<th class="col-name">Name</th>'
+            '<th class="col-type">Type</th>'
+            '<th class="col-size">Size</th>'
+            '<th class="col-date">Modified</th>'
+            "</tr></thead>"
+        )
+        sections.append("          <tbody>")
+        sections.extend(rows)
+        sections.append("          </tbody>")
+        sections.append("        </table>")
+
+    return "\n".join(sections)
+
+
+def render_ssr_tree(tree: dict[str, Any], current_path: str, site_base: str) -> str:
+    open_paths = set()
+    if current_path:
+        parts = current_path.split("/")
+        for index in range(len(parts)):
+            open_paths.add("/".join(parts[: index + 1]))
+    open_paths.add(current_path)
+
+    items: list[str] = []
+
+    def render_folder(node: dict[str, Any]) -> None:
+        path = str(node.get("path") or "")
+        folders = child_folders(node)
+        selected = " is-selected" if path == current_path else ""
+        expanded = path in open_paths or any(
+            folder["path"] in open_paths for folder in folders
+        )
+        has_children = bool(folders)
+        chevron = "▾" if expanded and has_children else "▸" if has_children else "·"
+        label = node["name"] if path else "Reports"
+        href = html.escape(site_base + (path + "/" if path else ""), quote=True)
+        items.append('          <li class="tree-item">')
+        items.append(
+            f'            <a class="tree-row{selected}" href="{href}" '
+            f'data-folder-path="{html.escape(path, quote=True)}">'
+            f'<span class="chevron" aria-hidden="true">{chevron}</span>'
+            f'<span class="tree-label">{html.escape(label)}</span></a>'
+        )
+        if folders and expanded:
+            items.append("            <ul>")
+            nested_start = len(items)
+            for folder in folders:
+                before = len(items)
+                render_folder(folder)
+                if len(items) == before:
+                    continue
+            # Close only if nested content was added; always close since folders exist.
+            if len(items) >= nested_start:
+                items.append("            </ul>")
+        items.append("          </li>")
+
+    for folder in child_folders(tree):
+        render_folder(folder)
+    return "\n".join(items)
+
+
+def page_shell(
+    title: str,
+    body: str,
+    *,
+    extra_head: str = "",
+    extra_script: str = "",
+    body_class: str = "",
+) -> str:
     script_block = ""
     if extra_script:
         script_block = f"\n    <script>\n{extra_script}\n    </script>"
+    class_attr = f' class="{html.escape(body_class)}"' if body_class else ""
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="system">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{html.escape(title)}</title>
+    <script>
+{THEME_BOOT_JS}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Mono&family=Red+Hat+Text:wght@400;700&display=swap" rel="stylesheet">
     <style>
 {CSS}
     </style>
-</head>
-<body>
+{extra_head}</head>
+<body{class_attr}>
 {body}
 {script_block}
 </body>
@@ -266,133 +1349,65 @@ def page_shell(title: str, body: str, extra_script: str = "") -> str:
 """
 
 
-def table_header() -> str:
-    return """        <thead>
-            <tr>
-                <th class="name">Name</th>
-                <th class="desc">Description</th>
-                <th class="size">Size</th>
-                <th class="date">Last modified</th>
-            </tr>
-        </thead>"""
+def empty_folder_node(directory: Path, catalog: dict[str, Any]) -> dict[str, Any]:
+    node = catalog_node_for(directory, catalog) or {}
+    return {
+        "name": directory.name if directory != SITE_ROOT else "",
+        "type": "dir",
+        "path": site_path(directory),
+        "description": str(node.get("description") or ""),
+        "size": format_size(directory_size(directory)),
+        "mtime": format_mtime(directory),
+        "children": [],
+    }
 
 
-def entry_cells(entry: Path, description: str, href_prefix: str = "") -> str:
-    href = html.escape(
-        href_prefix + entry.name + ("/" if entry.is_dir() else ""),
-        quote=True,
-    )
-    name = html.escape(display_name(entry))
-    desc = html.escape(description)
-    size = html.escape(format_size(directory_size(entry)))
-    date = html.escape(format_mtime(entry))
-    return (
-        f'                <td class="name"><a href="{href}">{name}</a></td>\n'
-        f'                <td class="desc">{desc}</td>\n'
-        f'                <td class="size">{size}</td>\n'
-        f'                <td class="date">{date}</td>'
-    )
-
-
-def render_flat_rows(directory: Path, catalog: dict[str, Any]) -> list[str]:
-    rows: list[str] = []
-    if directory != SITE_ROOT:
-        rows.append(
-            "            <tr>\n"
-            '                <td class="name"><a href="../">../</a></td>\n'
-            '                <td class="desc"></td>\n'
-            '                <td class="size">-</td>\n'
-            '                <td class="date">-</td>\n'
-            "            </tr>"
-        )
-    for entry in entries_for(directory):
-        desc = child_description(directory, entry, catalog)
-        rows.append(
-            "            <tr>\n"
-            f"{entry_cells(entry, desc)}\n"
-            "            </tr>"
-        )
-    return rows
-
-
-def render_root_rows(catalog: dict[str, Any]) -> list[str]:
-    rows: list[str] = []
-    for index, entry in enumerate(entries_for(SITE_ROOT)):
-        desc = child_description(SITE_ROOT, entry, catalog)
-        if entry.is_dir():
-            panel_id = f"panel-{index}"
-            rows.append(
-                "            <tr>\n"
-                '                <td class="name">'
-                f'<button type="button" class="toggle" data-toggle '
-                f'aria-expanded="false" aria-controls="{panel_id}">+</button>'
-                f'<a href="{html.escape(entry.name + "/", quote=True)}">'
-                f"{html.escape(display_name(entry))}</a></td>\n"
-                f'                <td class="desc">{html.escape(desc)}</td>\n'
-                f'                <td class="size">{html.escape(format_size(directory_size(entry)))}</td>\n'
-                f'                <td class="date">{html.escape(format_mtime(entry))}</td>\n'
-                "            </tr>"
-            )
-            nested_rows: list[str] = []
-            for child in entries_for(entry):
-                child_desc = child_description(entry, child, catalog)
-                nested_rows.append(
-                    "                    <tr>\n"
-                    f"{entry_cells(child, child_desc, href_prefix=entry.name + '/')}\n"
-                    "                    </tr>"
-                )
-            nested_body = "\n".join(nested_rows) if nested_rows else (
-                "                    <tr>"
-                '<td class="name" colspan="4">No entries</td></tr>'
-            )
-            rows.append(
-                f'            <tr class="nested" id="{panel_id}" hidden>\n'
-                '                <td colspan="4">\n'
-                '                    <table class="nested-inner">\n'
-                f"{table_header()}\n"
-                "                    <tbody>\n"
-                f"{nested_body}\n"
-                "                    </tbody>\n"
-                "                    </table>\n"
-                "                </td>\n"
-                "            </tr>"
-            )
-        else:
-            rows.append(
-                "            <tr>\n"
-                f"{entry_cells(entry, desc)}\n"
-                "            </tr>"
-            )
-    return rows
-
-
-def render_index(directory: Path, catalog: dict[str, Any]) -> str:
-    node = catalog_node_for(directory, catalog)
-    folder_desc = str((node or {}).get("description") or "")
+def render_index(
+    directory: Path, catalog: dict[str, Any], tree: dict[str, Any]
+) -> str:
+    path = site_path(directory)
+    site_base = site_base_href(directory)
+    node = find_node(tree, path) or empty_folder_node(directory, catalog)
     title = f"Index of {listing_path(directory)}"
-    if directory == SITE_ROOT:
-        rows = render_root_rows(catalog)
-        extra_script = ACCORDION_JS
-    else:
-        rows = render_flat_rows(directory, catalog)
-        extra_script = ""
+    selected_path = path if find_node(tree, path) is not None else ""
+    tree_html = render_ssr_tree(tree, selected_path, site_base)
+    main_html = render_ssr_main(node, path, site_base)
+    tree_json = json.dumps(tree, separators=(",", ":"), ensure_ascii=True)
+    # Keep the real directory path for URL math even when it is hidden from the tree.
+    current_json = json.dumps(path, ensure_ascii=True)
+    base_json = json.dumps(site_base, ensure_ascii=True)
 
-    desc_html = ""
-    if folder_desc:
-        desc_html = f'    <p class="folder-desc">{html.escape(folder_desc)}</p>\n'
+    body = f"""    <div class="shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">Reports<div class="brand-accent" aria-hidden="true"></div></div>
+        <label class="visually-hidden" for="sidebar-search" style="position:absolute;left:-10000px;">Search</label>
+        <input class="search" id="sidebar-search" type="search" placeholder="Search reports" autocomplete="off">
+        <ul class="tree" id="tree-root">
+{tree_html}
+        </ul>
+        <div class="theme-control" role="group" aria-label="Color theme">
+          <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+          <button type="button" data-theme-choice="system" aria-pressed="true">System</button>
+        </div>
+      </aside>
+      <div class="main">
+        <div class="topbar">
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="sidebar">Menu</button>
+        </div>
+        <div id="main-panel">
+{main_html}
+        </div>
+      </div>
+    </div>"""
 
-    body = (
-        f"    <h1>{html.escape(title)}</h1>\n"
-        '    <div class="accent" aria-hidden="true"></div>\n'
-        f"{desc_html}"
-        "    <table>\n"
-        f"{table_header()}\n"
-        "        <tbody>\n"
-        + "\n".join(rows)
-        + "\n        </tbody>\n"
-        "    </table>"
+    boot = (
+        f"window.REPORTS_TREE = {tree_json};\n"
+        f"window.REPORTS_CURRENT_PATH = {current_json};\n"
+        f"window.REPORTS_SITE_BASE = {base_json};\n"
+        f"{DASHBOARD_JS}"
     )
-    return page_shell(title, body, extra_script)
+    return page_shell(title, body, extra_script=boot)
 
 
 def validate_catalog(catalog: dict[str, Any]) -> None:
@@ -427,23 +1442,35 @@ def render_404(routes: dict[str, str]) -> str:
         normalize_legacy_key(key): value.strip("/")
         for key, value in routes.items()
     }
-    # Prefer directory keys without trailing slash; also accept trailing slash.
     expanded: dict[str, str] = {}
     for key, value in mapping.items():
         expanded[key] = value
-        if not key.endswith((".html", ".css", ".js", ".csv", ".json", ".yml", ".yaml", ".svg", ".png", ".ico")):
-            expanded[f"{key}/"] = value if value.endswith("/") or "." in Path(value).name else f"{value}/"
+        if not key.endswith(
+            (".html", ".css", ".js", ".csv", ".json", ".yml", ".yaml", ".svg", ".png", ".ico")
+        ):
+            expanded[f"{key}/"] = (
+                value
+                if value.endswith("/") or "." in Path(value).name
+                else f"{value}/"
+            )
             if not value.endswith("/") and "." not in Path(value).name:
                 expanded[key] = f"{value}/"
                 expanded[f"{key}/"] = f"{value}/"
 
     routes_json = json.dumps(expanded, indent=2, sort_keys=True)
-    body = f"""    <h1>Page not found</h1>
-    <div class="accent" aria-hidden="true"></div>
-    <p class="folder-desc">
-      This path may have moved. If a known previous location matches, you will be redirected.
-      Otherwise return to the <a href="./">reports home</a>.
-    </p>
+    body = f"""    <div class="simple-page">
+      <h1 class="page-title">Page not found</h1>
+      <div class="accent" aria-hidden="true"></div>
+      <p class="folder-desc">
+        This path may have moved. If a known previous location matches, you will be redirected.
+        Otherwise return to the <a href="./">reports home</a>.
+      </p>
+      <div class="theme-control" role="group" aria-label="Color theme" style="max-width:18rem;">
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+        <button type="button" data-theme-choice="system" aria-pressed="true">System</button>
+      </div>
+    </div>
     <script>
 const ROUTES = {routes_json};
 (function () {{
@@ -451,7 +1478,6 @@ const ROUTES = {routes_json};
   const parts = path.split("/").filter(Boolean);
   let prefix = "";
   let rest = parts.slice();
-  // Strip common GitHub Pages project prefix when present.
   if (parts.length && parts[0] === "zjleblanc.reporting") {{
     prefix = "/zjleblanc.reporting";
     rest = parts.slice(1);
@@ -474,6 +1500,29 @@ const ROUTES = {routes_json};
     }}
   }}
 }})();
+(function () {{
+  var THEME_KEY = "reports-theme";
+  var buttons = document.querySelectorAll("[data-theme-choice]");
+  function setTheme(choice) {{
+    var value = choice === "light" || choice === "dark" ? choice : "system";
+    document.documentElement.setAttribute("data-theme", value);
+    try {{ localStorage.setItem(THEME_KEY, value); }} catch (e) {{}}
+    buttons.forEach(function (button) {{
+      button.setAttribute(
+        "aria-pressed",
+        button.getAttribute("data-theme-choice") === value ? "true" : "false"
+      );
+    }});
+  }}
+  var saved = "system";
+  try {{ saved = localStorage.getItem(THEME_KEY) || "system"; }} catch (e) {{}}
+  setTheme(saved);
+  buttons.forEach(function (button) {{
+    button.addEventListener("click", function () {{
+      setTheme(button.getAttribute("data-theme-choice"));
+    }});
+  }});
+}})();
     </script>"""
     return page_shell("Page not found", body)
 
@@ -482,7 +1531,6 @@ def validate_legacy_routes(routes: dict[str, str]) -> None:
     missing: list[str] = []
     for old, new in routes.items():
         target = SITE_ROOT / new.strip("/")
-        # Directory targets may be written with or without trailing slash semantics.
         if new.endswith("/") or (
             "." not in Path(new.strip("/")).name and target.is_dir()
         ):
@@ -504,12 +1552,16 @@ def main() -> None:
         raise SystemExit("catalog.yml must be a mapping")
     validate_catalog(catalog)
 
+    tree = build_tree_node(SITE_ROOT, catalog)
+    if tree is None:
+        raise SystemExit("Failed to build site tree")
+
     directories = [SITE_ROOT, *sorted(p for p in SITE_ROOT.rglob("*") if p.is_dir())]
     for directory in directories:
         if any(part.startswith(".") for part in directory.relative_to(SITE_ROOT).parts):
             continue
         (directory / "index.html").write_text(
-            render_index(directory, catalog), encoding="utf-8"
+            render_index(directory, catalog, tree), encoding="utf-8"
         )
         print(f"wrote {directory.relative_to(SITE_ROOT) / 'index.html'}")
 
