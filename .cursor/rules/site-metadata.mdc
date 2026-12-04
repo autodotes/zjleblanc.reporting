@@ -1,0 +1,15 @@
+---
+description: Keep site catalog metadata in sync when the reports gallery changes
+globs: site/**
+alwaysApply: false
+---
+
+# Reports site metadata
+
+When files under `site/` are added, moved, or removed:
+
+- Update `site/catalog.yml` for every directory added, renamed, or removed. Every content directory needs a `description` (and nested `entries` when it has child directories).
+- Keep at most five top-level content folders. New reports go under `domains/`, `platforms/`, `roles/`, or `use-cases/`.
+- Do not add entries to `site/legacy-routes.yml`. That map is frozen for pre-reorganization URLs only.
+- Re-run `python3 site/generate_index.py` after structural or catalog changes so listings and `404.html` stay current.
+- Prefer relative links for report assets so paths stay valid under the GitHub Pages base URL.

@@ -24,6 +24,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install index generator dependencies
+        run: pip install PyYAML
+
       - name: Generate directory indexes
         run: python3 site/generate_index.py
 
@@ -31,7 +39,8 @@ jobs:
         run: |
           mkdir -p _site
           cp -a site/. _site/
-          rm -f _site/generate_index.py _site/.DS_Store _site/README.md
+          rm -f _site/generate_index.py _site/preview.py _site/.DS_Store \
+            _site/README.md _site/catalog.yml _site/legacy-routes.yml
           find _site -type d -name __pycache__ -exec rm -rf {} +
 
       - name: Set up Node

@@ -1,0 +1,48 @@
+description: Example reports published from zjleblanc.reporting.
+entries:
+  domains:
+    description: Reports grouped by technology domain.
+    entries:
+      cloud:
+        description: Cloud-related reports such as snapshot management.
+      linux:
+        description: Linux patch and package reports.
+      networking:
+        description: Network compliance, toolkit, and interactive reports.
+        entries:
+          assets:
+            description: Shared images used by networking reports.
+          css:
+            description: Stylesheets for networking toolkit reports.
+          csv:
+            description: CSV data referenced by networking reports.
+          demo:
+            description: Demo variants of networking reports.
+          js:
+            description: JavaScript helpers for networking reports.
+      windows:
+        description: Windows patch reports.
+  platforms:
+    description: Platform-level health and operations reports.
+    entries:
+      aap:
+        description: Ansible Automation Platform health checks.
+  roles:
+    description: Example outputs from Ansible collections and tools.
+    entries:
+      butler:
+        description: Dependency and graph demos.
+      zjleblanc.reporting:
+        description: Example outputs from zjleblanc.reporting roles.
+      zjleblanc.utils:
+        description: Sample JSON from related utils work.
+  use-cases:
+    description: End-to-end workflow report examples.
+    entries:
+      patching-workflow:
+        description: Patching change-record workflow reports.
+        entries:
+          jobs:
+            description: CSV job data for patching workflow reports.
+          js:
+            description: JavaScript helpers for patching workflow reports.

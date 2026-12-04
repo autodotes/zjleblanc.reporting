@@ -152,9 +152,10 @@ venv.bak/
 # Rope project settings
 .ropeproject
 
-# Generated directory indexes for GitHub Pages
+# Generated directory indexes and legacy redirect page for GitHub Pages
 site/**/index.html
 site/index.html
+site/404.html
 
 # mypy
 .mypy_cache/
