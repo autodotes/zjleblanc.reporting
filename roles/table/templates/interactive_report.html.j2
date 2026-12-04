@@ -39,16 +39,16 @@
                     <tr>
                 {% if table_headers is defined -%}
                     {% for th in table_headers -%}
-                        <th>{{ th }}</th>
+                        <th>{{ th | e }}</th>
                     {% endfor -%}
                 {% else -%}
                     {% if table_data_type == 'dict' -%}
                         {% for th in table_data[0].keys() -%}
-                        <th>{{ th }}</th>
+                        <th>{{ th | e }}</th>
                         {% endfor -%}
                     {% elif table_data_type == 'list' and table_first_row_headers -%}
                         {% for th in table_data[0] -%}
-                        <th>{{ th }}</th>
+                        <th>{{ th | e }}</th>
                         {% endfor -%}
                     {% else -%}
                         {% for col in range(table_data[0]|length) -%}
@@ -64,16 +64,16 @@
                     {% if table_data_type == 'dict' -%}
                         {% if table_headers is defined -%}
                             {% for col_header in table_headers -%}
-                            <td>{{ row[col_header] }}</td>
+                            <td>{{ row[col_header] | e }}</td>
                             {% endfor -%}
                         {% else -%}
                             {% for col_header in row.keys() -%}
-                            <td>{{ row[col_header] }}</td>
+                            <td>{{ row[col_header] | e }}</td>
                             {% endfor -%}
                         {% endif -%}
                     {% else -%}
                         {% for col in row -%}
-                        <td>{{ col }}</td>
+                        <td>{{ col | e }}</td>
                         {% endfor -%}
                     {% endif -%}
                     </tr>

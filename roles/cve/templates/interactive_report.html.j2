@@ -57,8 +57,8 @@
                         <td><a target="_blank" href='https://access.redhat.com/security/cve/{{ resp['name'] | lower }}'>{{ resp['name'] }}</a></td>
                         <td data-sortvalue="{{cve_severity_sort_values[sev] }}" class='color-{{ resp['threat_severity'] | lower }}'>{{ resp['threat_severity'] }}</td>
                         <td>{{ resp['public_date'][:10] }}</td>
-                        <td>{{ resp['bugzilla']['description'] }}</td>
-                        <td>{{ resp['statement'] | default(' '.join(resp['details']).replace('\n',' ')) | default('') }}</td>
+                        <td>{{ resp['bugzilla']['description'] | e }}</td>
+                        <td>{{ (resp['statement'] | default(' '.join(resp['details']).replace('\n',' ')) | default('')) | e }}</td>
                     </tr>
                     {% endfor %}
                 {% endfor %}

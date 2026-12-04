@@ -23,6 +23,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `galaxy.yml` `build_ignore` excludes repository tooling so it is not packaged in the collection artifact.
 - `site/` is excluded from the Galaxy artifact, ansible-lint, and rewriting pre-commit hooks; generated `index.html` files are gitignored.
 
+### Fixed
+
+- CVE, table, and per-host table templates escape cell text, and the published CVE and process reports escape raw `<`, so GitHub Pages HTML minification can parse them.
+
 ## [1.5.1] and earlier
 
 Releases prior to this file being introduced were tracked only via [GitHub tags](https://github.com/autodotes/zjleblanc.reporting/tags) and commit history.
