@@ -5,8 +5,10 @@ from __future__ import annotations
 
 import html
 import json
+import re
 import sys
 from datetime import datetime, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
@@ -55,13 +57,15 @@ CSS = """\
   --muted: #4d4d4d;
   --border: #e0e0e0;
   --hover: #f2f2f2;
-  --active: #e7f1fa;
+  --active: #daf2f2;
   --accent: #ee0000;
+  --accent-teal: #37a3a3;
+  --accent-purple: #5e40be;
   --link: #0066cc;
-  --badge-html-bg: #fce3e3;
-  --badge-html-fg: #a30000;
-  --badge-json-bg: #e7f1fa;
-  --badge-json-fg: #002952;
+  --badge-html-bg: #daf2f2;
+  --badge-html-fg: #004d4d;
+  --badge-json-bg: #ece6ff;
+  --badge-json-fg: #3d2785;
   --input-bg: #ffffff;
   --shadow: 0 1px 2px rgba(21, 21, 21, 0.08);
 }
@@ -74,13 +78,15 @@ CSS = """\
   --muted: #b8bbbe;
   --border: #6a6e73;
   --hover: #2a2e33;
-  --active: #003366;
+  --active: #003333;
   --accent: #ee0000;
+  --accent-teal: #63bdbd;
+  --accent-purple: #b6a6e9;
   --link: #73bcf7;
-  --badge-html-bg: #3d0000;
-  --badge-html-fg: #f9a8a8;
-  --badge-json-bg: #002952;
-  --badge-json-fg: #bee1f4;
+  --badge-html-bg: #003333;
+  --badge-html-fg: #b9e5e5;
+  --badge-json-bg: #1b0d33;
+  --badge-json-fg: #d0c5f4;
   --input-bg: #151515;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
@@ -94,13 +100,15 @@ CSS = """\
     --muted: #b8bbbe;
     --border: #6a6e73;
     --hover: #2a2e33;
-    --active: #003366;
+    --active: #003333;
     --accent: #ee0000;
+    --accent-teal: #63bdbd;
+    --accent-purple: #b6a6e9;
     --link: #73bcf7;
-    --badge-html-bg: #3d0000;
-    --badge-html-fg: #f9a8a8;
-    --badge-json-bg: #002952;
-    --badge-json-fg: #bee1f4;
+    --badge-html-bg: #003333;
+    --badge-html-fg: #b9e5e5;
+    --badge-json-bg: #1b0d33;
+    --badge-json-fg: #d0c5f4;
     --input-bg: #151515;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
   }
@@ -289,12 +297,25 @@ a:hover { text-decoration: underline; }
   font-weight: 700;
   line-height: 1.2;
 }
+.accent-row {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  margin: 0 0 1rem;
+}
 .accent {
   width: 3rem;
   height: 0.25rem;
-  margin: 0 0 1rem;
   background: var(--accent);
   border: 0;
+}
+.accent-secondary {
+  width: 0.75rem;
+  height: 0.25rem;
+  background: var(--accent-teal);
+}
+.accent-secondary.purple {
+  background: var(--accent-purple);
 }
 .folder-desc {
   margin: 0 0 1.75rem;
@@ -317,6 +338,7 @@ a:hover { text-decoration: underline; }
   display: block;
   padding: 1rem;
   border: 1px solid var(--border);
+  border-top: 3px solid var(--accent-teal);
   border-radius: 0.5rem;
   background: var(--card-bg);
   box-shadow: var(--shadow);
@@ -324,7 +346,8 @@ a:hover { text-decoration: underline; }
   text-decoration: none;
 }
 .folder-card:hover {
-  border-color: var(--link);
+  border-color: var(--accent-purple);
+  border-top-color: var(--accent-purple);
   text-decoration: none;
 }
 .folder-card-name {
@@ -359,7 +382,19 @@ a:hover { text-decoration: underline; }
   font-weight: 700;
   font-size: 0.875rem;
 }
-.files-table tbody tr:hover { background: var(--hover); }
+.files-table tbody tr {
+  border-left: 3px solid transparent;
+}
+.files-table tbody tr:hover {
+  background: var(--hover);
+  border-left-color: var(--accent-purple);
+}
+.files-table tbody tr.has-meta {
+  border-left-color: var(--accent-teal);
+}
+.files-table tbody tr.has-meta:hover {
+  border-left-color: var(--accent-purple);
+}
 .col-name { width: 46%; }
 .col-type { width: 12%; }
 .col-size, .col-date {
@@ -368,6 +403,23 @@ a:hover { text-decoration: underline; }
   font-family: "Red Hat Mono", ui-monospace, monospace;
   font-size: 0.875rem;
   white-space: nowrap;
+}
+.file-title {
+  display: block;
+  font-weight: 700;
+}
+.file-desc {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.file-filename {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-family: "Red Hat Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
 }
 .badge {
   display: inline-block;
@@ -620,6 +672,8 @@ DASHBOARD_JS = r"""
   function fileFields(fileNode, parentNode) {
     return [
       fileNode.name || "",
+      fileNode.title || "",
+      fileNode.description || "",
       parentNode.name || "",
       parentNode.description || "",
     ];
@@ -708,7 +762,8 @@ DASHBOARD_JS = r"""
     var title = path ? path.split("/").pop() : "Reports";
     var html = renderBreadcrumb(path);
     html += "<h1 class=\"page-title\">" + escapeHtml(title) + "</h1>";
-    html += '<div class="accent" aria-hidden="true"></div>';
+    html +=
+      '<div class="accent-row" aria-hidden="true"><div class="accent"></div><div class="accent-secondary"></div><div class="accent-secondary purple"></div></div>';
     if (node.description) {
       html +=
         '<p class="folder-desc">' + escapeHtml(node.description) + "</p>";
@@ -759,12 +814,29 @@ DASHBOARD_JS = r"""
       files.forEach(function (file) {
         var kind = file.type === "json" ? "JSON" : "HTML";
         var badge = file.type === "json" ? "badge-json" : "badge-html";
+        var label = file.title || displayFileName(file.name);
+        var hasMeta = !!(file.title || file.description);
         html +=
-          "<tr><td class=\"col-name\"><a href=\"" +
+          '<tr class="' +
+          (hasMeta ? "has-meta" : "") +
+          '"><td class="col-name"><a href="' +
           fileHref(file.path) +
-          '">' +
-          escapeHtml(displayFileName(file.name)) +
-          "</a></td>";
+          '"><span class="file-title">' +
+          escapeHtml(label) +
+          "</span></a>";
+        if (file.description) {
+          html +=
+            '<span class="file-desc">' +
+            escapeHtml(file.description) +
+            "</span>";
+        }
+        if (file.title) {
+          html +=
+            '<span class="file-filename">' +
+            escapeHtml(file.name) +
+            "</span>";
+        }
+        html += "</td>";
         html +=
           '<td class="col-type"><span class="badge ' +
           badge +
@@ -1091,6 +1163,77 @@ def format_mtime(path: Path) -> str:
     return mtime.strftime("%Y-%m-%d %H:%M")
 
 
+class _HeadMetaParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.title = ""
+        self.description = ""
+        self._in_title = False
+        self._title_parts: list[str] = []
+        self._done = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if self._done:
+            return
+        attr_map = {key.lower(): (value or "") for key, value in attrs}
+        if tag.lower() == "title":
+            self._in_title = True
+            self._title_parts = []
+            return
+        if tag.lower() != "meta" or self.description:
+            return
+        name = (attr_map.get("name") or attr_map.get("property") or "").lower()
+        if name in {"description", "og:description"}:
+            self.description = attr_map.get("content", "").strip()
+
+    def handle_endtag(self, tag: str) -> None:
+        lower = tag.lower()
+        if lower == "title" and self._in_title:
+            self._in_title = False
+            if not self.title:
+                self.title = "".join(self._title_parts).strip()
+        elif lower == "head":
+            self._done = True
+
+    def handle_data(self, data: str) -> None:
+        if self._in_title and not self._done:
+            self._title_parts.append(data)
+
+
+def read_html_meta(path: Path) -> tuple[str, str]:
+    """Return (title, description) from an HTML file's head tags."""
+    try:
+        raw = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return "", ""
+    head_match = re.search(r"<head\b[^>]*>(.*?)</head>", raw, flags=re.I | re.S)
+    chunk = head_match.group(0) if head_match else raw[:65536]
+    parser = _HeadMetaParser()
+    try:
+        parser.feed(chunk)
+        parser.close()
+    except Exception:
+        return "", ""
+    return parser.title, parser.description
+
+
+def file_tree_entry(path: Path) -> dict[str, Any]:
+    entry: dict[str, Any] = {
+        "name": path.name,
+        "type": path.suffix.lower().lstrip("."),
+        "path": site_path(path),
+        "size": format_size(directory_size(path)),
+        "mtime": format_mtime(path),
+    }
+    if path.suffix.lower() == ".html":
+        title, description = read_html_meta(path)
+        if title:
+            entry["title"] = title
+        if description:
+            entry["description"] = description
+    return entry
+
+
 def build_tree_node(directory: Path, catalog: dict[str, Any]) -> dict[str, Any] | None:
     children: list[dict[str, Any]] = []
     entries = sorted(
@@ -1103,15 +1246,7 @@ def build_tree_node(directory: Path, catalog: dict[str, Any]) -> dict[str, Any] 
             if nested is not None:
                 children.append(nested)
         elif is_visible_file(child):
-            children.append(
-                {
-                    "name": child.name,
-                    "type": child.suffix.lower().lstrip("."),
-                    "path": site_path(child),
-                    "size": format_size(directory_size(child)),
-                    "mtime": format_mtime(child),
-                }
-            )
+            children.append(file_tree_entry(child))
 
     if directory != SITE_ROOT and not children:
         return None
@@ -1193,7 +1328,10 @@ def render_ssr_main(node: dict[str, Any], path: str, site_base: str) -> str:
     sections: list[str] = [
         f'        <nav class="breadcrumb" aria-label="Breadcrumb">{"".join(crumbs)}</nav>',
         f'        <h1 class="page-title">{html.escape(title)}</h1>',
-        '        <div class="accent" aria-hidden="true"></div>',
+        '        <div class="accent-row" aria-hidden="true">'
+        '<div class="accent"></div>'
+        '<div class="accent-secondary"></div>'
+        '<div class="accent-secondary purple"></div></div>',
     ]
     if node.get("description"):
         sections.append(
@@ -1239,10 +1377,26 @@ def render_ssr_main(node: dict[str, Any], path: str, site_base: str) -> str:
             kind = "JSON" if file_node.get("type") == "json" else "HTML"
             badge = "badge-json" if kind == "JSON" else "badge-html"
             href = html.escape(site_base + file_node["path"], quote=True)
+            label = str(file_node.get("title") or display_file_name(file_node["name"]))
+            has_meta = bool(file_node.get("title") or file_node.get("description"))
+            name_cell = (
+                f'<a href="{href}"><span class="file-title">'
+                f"{html.escape(label)}</span></a>"
+            )
+            if file_node.get("description"):
+                name_cell += (
+                    f'<span class="file-desc">'
+                    f"{html.escape(str(file_node['description']))}</span>"
+                )
+            if file_node.get("title"):
+                name_cell += (
+                    f'<span class="file-filename">'
+                    f"{html.escape(file_node['name'])}</span>"
+                )
+            row_class = ' class="has-meta"' if has_meta else ""
             rows.append(
-                "            <tr>\n"
-                f'              <td class="col-name"><a href="{href}">'
-                f"{html.escape(display_file_name(file_node['name']))}</a></td>\n"
+                f"            <tr{row_class}>\n"
+                f'              <td class="col-name">{name_cell}</td>\n'
                 f'              <td class="col-type"><span class="badge {badge}">'
                 f"{kind}</span></td>\n"
                 f'              <td class="col-size">'
@@ -1318,6 +1472,7 @@ def page_shell(
     title: str,
     body: str,
     *,
+    description: str = "",
     extra_head: str = "",
     extra_script: str = "",
     body_class: str = "",
@@ -1326,12 +1481,17 @@ def page_shell(
     if extra_script:
         script_block = f"\n    <script>\n{extra_script}\n    </script>"
     class_attr = f' class="{html.escape(body_class)}"' if body_class else ""
+    meta_description = (
+        description.strip()
+        or "Browse example Ansible reports from the zjleblanc.reporting gallery."
+    )
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="system">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{html.escape(title)}</title>
+    <meta name="description" content="{html.escape(meta_description, quote=True)}">
     <script>
 {THEME_BOOT_JS}
     </script>
@@ -1370,6 +1530,7 @@ def render_index(
     site_base = site_base_href(directory)
     node = find_node(tree, path) or empty_folder_node(directory, catalog)
     title = f"Index of {listing_path(directory)}"
+    description = str(node.get("description") or "")
     selected_path = path if find_node(tree, path) is not None else ""
     tree_html = render_ssr_tree(tree, selected_path, site_base)
     main_html = render_ssr_main(node, path, site_base)
@@ -1408,7 +1569,7 @@ def render_index(
         f"window.REPORTS_SITE_BASE = {base_json};\n"
         f"{DASHBOARD_JS}"
     )
-    return page_shell(title, body, extra_script=boot)
+    return page_shell(title, body, description=description, extra_script=boot)
 
 
 def validate_catalog(catalog: dict[str, Any]) -> None:
@@ -1461,7 +1622,7 @@ def render_404(routes: dict[str, str]) -> str:
     routes_json = json.dumps(expanded, indent=2, sort_keys=True)
     body = f"""    <div class="simple-page">
       <h1 class="page-title">Page not found</h1>
-      <div class="accent" aria-hidden="true"></div>
+      <div class="accent-row" aria-hidden="true"><div class="accent"></div><div class="accent-secondary"></div><div class="accent-secondary purple"></div></div>
       <p class="folder-desc">
         This path may have moved. If a known previous location matches, you will be redirected.
         Otherwise return to the <a href="./">reports home</a>.
@@ -1525,7 +1686,14 @@ const ROUTES = {routes_json};
   }});
 }})();
     </script>"""
-    return page_shell("Page not found", body)
+    return page_shell(
+        "Page not found",
+        body,
+        description=(
+            "This reports path was not found. Known legacy URLs redirect automatically; "
+            "otherwise return to the gallery home."
+        ),
+    )
 
 
 def validate_legacy_routes(routes: dict[str, str]) -> None:

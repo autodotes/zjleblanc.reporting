@@ -1,0 +1,22 @@
+---
+description: Require populated title and meta description on site HTML
+globs: site/**/*.html
+alwaysApply: false
+---
+
+# Site HTML meta tags
+
+Every HTML file under `site/` must include a populated `<title>` and
+`<meta name="description" content="...">` in `<head>`.
+
+- Do not leave title or description empty or whitespace-only.
+- Prefer a concise, human-readable title (what the report is), not just the filename.
+- Description should be one short sentence summarizing the report contents.
+- Generated indexes (`index.html`, `404.html`) get these from `generate_index.py`; do not hand-edit them.
+- When adding or editing an authored report, set both tags before finishing.
+- The gallery file table reads these tags for display and search, so keep them accurate.
+
+```html
+<title>Linux Patch Report</title>
+<meta name="description" content="Ansible Linux patching report showing hosts and required updates.">
+```

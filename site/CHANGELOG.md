@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- Cursor rule requiring every `site/**/*.html` file to include a populated `<title>` and meta description; authored reports missing those tags were backfilled.
 - Reports gallery under `site/`, mirrored from [reports.autodotes.com](https://reports.autodotes.com), with `generate_index.py` for Red Hat-styled directory listings and a `site/README.md` for layout and contribution steps.
 - GitHub Pages workflow (`.github/workflows/pages.yml`) that builds indexes, minifies HTML/CSS/JS in the deploy artifact, and publishes on `site/**` or workflow changes.
 - `site/catalog.yml` for folder-level descriptions rendered into generated indexes.
@@ -19,6 +20,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- Gallery file rows show HTML `<title>` and meta description when present; search also matches those fields.
+- Dashboard accents add Red Hat teal and purple secondary swatches (HTML badges teal, JSON badges purple) alongside brand red.
 - Reports gallery indexes are a knowledge-base browser: sidebar folder tree with fuzzy search over names and `catalog.yml` descriptions, folder cards, and an HTML/JSON file table. Folder selection stays on the dashboard; only HTML and JSON links open a document. Asset-only files and folders are hidden from the UI. Light, dark, and system themes are available. The site-metadata Cursor rule and `site/README.md` document the same conventions.
 - Reports gallery reorganized into at most five top-level folders (`domains/`, `platforms/`, `roles/`, `use-cases/`). Folder sizes are summed child totals shown as KB/MB.
 - Pages workflow installs PyYAML for the index generator and omits catalog, legacy-route, and preview sources from the deploy artifact. Generated `404.html` is gitignored with the indexes.
