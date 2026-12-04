@@ -43,7 +43,7 @@ Directory indexes are generated; they are not committed.
 6. Light, dark, and system color modes are available from the sidebar; the choice is stored in `localStorage` under `reports-theme`. Individual report pages keep their own styling.
 7. Folder sizes are the sum of child contents, shown as KB or MB.
 8. Listings skip generator/metadata files (`generate_index.py`, `preview.py`, `README.md`, `CHANGELOG.md`, `catalog.yml`, `legacy-routes.yml`, `404.html`, `index.html`), `__pycache__/`, and dotfiles.
-9. `legacy-routes.yml` is validated and baked into a generated `404.html` so previous report URLs still resolve.
+9. `legacy-routes.yml` is validated and baked into a generated `404.html` so previous report URLs still resolve. Matched legacy paths show the old path → new report with a 3-second countdown before redirect; unmatched paths offer a return to the dashboard.
 10. CI copies `site/` into a Pages artifact and drops generator/metadata files (`generate_index.py`, `preview.py`, `README.md`, `CHANGELOG.md`, `catalog.yml`, `legacy-routes.yml`).
 11. CI minifies the artifact only (committed sources stay readable):
    - `.html` — whitespace/comments collapsed; inline CSS minified; inline JS left alone (avoids breaking report scripts)

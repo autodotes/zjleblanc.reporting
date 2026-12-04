@@ -22,5 +22,5 @@ Generated indexes from `site/generate_index.py` are a knowledge-base browser, no
 - Folder clicks update the dashboard in place; only HTML and JSON links navigate to a document.
 - File rows should surface HTML `<title>` and meta description when present (filename remains visible under the title).
 - Sidebar search must loosely match folder/file names, folder `description` values from `catalog.yml`, and HTML title/description meta when available.
-- Keep Light / Dark / System theming on the dashboard chrome (and 404). Do not restyle authored report HTML.
+- Keep Light / Dark / System theming on the dashboard chrome only. The generated `404.html` inherits the saved theme but has no theme controls. Do not restyle authored report HTML.
 - Change listing UX in `generate_index.py`, not by hand-editing generated `index.html` files.

@@ -445,6 +445,116 @@ a:hover { text-decoration: underline; }
   padding: 3rem 4rem;
   max-width: 48rem;
 }
+.not-found-status {
+  margin: 0 0 1.25rem;
+  max-width: 40rem;
+  color: var(--muted);
+}
+.not-found-status strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.route-map {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.85rem;
+  margin: 0 0 1.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-teal);
+  border-radius: 0.5rem;
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  font-family: "Red Hat Mono", ui-monospace, monospace;
+  font-size: 0.875rem;
+}
+.route-map .route-from,
+.route-map .route-to {
+  word-break: break-all;
+}
+.route-map .route-to {
+  color: var(--link);
+  font-weight: 700;
+}
+.route-map .route-arrow {
+  color: var(--accent);
+  font-weight: 700;
+}
+.ansible-run {
+  margin: 0 0 1.75rem;
+  padding: 1rem 1.1rem;
+  max-width: 36rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--sidebar-bg);
+  font-family: "Red Hat Mono", ui-monospace, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--muted);
+  overflow: hidden;
+}
+.ansible-run[hidden],
+.route-map[hidden],
+.not-found-fallback[hidden] {
+  display: none;
+}
+.ansible-run .play-header {
+  color: var(--text);
+  font-weight: 700;
+  margin-bottom: 0.55rem;
+}
+.ansible-run .task-line {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+.ansible-run .task-label {
+  color: var(--accent-teal);
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+.ansible-run .ok-line {
+  color: var(--accent-teal);
+}
+.ansible-run .host-pulse {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: ansible-pulse 1s ease-in-out infinite;
+  vertical-align: middle;
+}
+.ansible-run .spinner {
+  display: inline-block;
+  min-width: 1.25rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+.ansible-run.is-done .spinner {
+  color: var(--accent-teal);
+}
+.ansible-run.is-done .host-pulse {
+  background: var(--accent-teal);
+  animation: none;
+}
+.ansible-run.is-miss .spinner {
+  color: var(--accent);
+}
+.ansible-run.is-miss .host-pulse {
+  animation: none;
+  background: var(--accent);
+}
+.not-found-fallback {
+  margin: 0;
+  color: var(--muted);
+}
+@keyframes ansible-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
 @media (max-width: 52rem) {
   .shell { grid-template-columns: 1fr; }
   .sidebar {
@@ -1621,30 +1731,48 @@ def render_404(routes: dict[str, str]) -> str:
 
     routes_json = json.dumps(expanded, indent=2, sort_keys=True)
     body = f"""    <div class="simple-page">
-      <h1 class="page-title">Page not found</h1>
+      <h1 class="page-title" id="not-found-title">Checking report location</h1>
       <div class="accent-row" aria-hidden="true"><div class="accent"></div><div class="accent-secondary"></div><div class="accent-secondary purple"></div></div>
-      <p class="folder-desc">
-        This path may have moved. If a known previous location matches, you will be redirected.
-        Otherwise return to the <a href="./">reports home</a>.
+      <p class="not-found-status" id="not-found-status" aria-live="polite">
+        Checking for new report location... you will be taken there in <strong id="countdown">3</strong> seconds
       </p>
-      <div class="theme-control" role="group" aria-label="Color theme" style="max-width:18rem;">
-        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
-        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
-        <button type="button" data-theme-choice="system" aria-pressed="true">System</button>
+      <div class="route-map" id="route-map" hidden>
+        <span class="route-from" id="route-from"></span>
+        <span class="route-arrow" aria-hidden="true">→</span>
+        <span class="route-to" id="route-to"></span>
       </div>
+      <div class="ansible-run" id="ansible-run">
+        <div class="play-header">PLAY [Locate moved report] *****</div>
+        <div class="task-line"><span class="task-label">TASK</span> [Resolve legacy path] ***</div>
+        <div class="ok-line"><span class="host-pulse" aria-hidden="true"></span><span class="spinner" id="ansible-spinner">|</span> : [reports]</div>
+        <div class="task-line" id="ansible-task-2"><span class="task-label">TASK</span> [Follow redirect] ***</div>
+        <div class="ok-line" id="ansible-result-2"><span class="host-pulse" aria-hidden="true"></span>waiting...</div>
+      </div>
+      <p class="not-found-fallback" id="not-found-fallback" hidden>
+        No matching report location was found for this path.
+        <a id="dashboard-link" href="/">Return to dashboard</a>
+      </p>
     </div>
     <script>
 const ROUTES = {routes_json};
 (function () {{
-  const path = location.pathname;
-  const parts = path.split("/").filter(Boolean);
-  let prefix = "";
-  let rest = parts.slice();
+  var COUNTDOWN_SECONDS = 3;
+  var SPINNER_FRAMES = ["|", "/", "-", "\\\\"];
+  var path = location.pathname;
+  var parts = path.split("/").filter(Boolean);
+  var prefix = "";
+  var rest = parts.slice();
   if (parts.length && parts[0] === "zjleblanc.reporting") {{
     prefix = "/zjleblanc.reporting";
     rest = parts.slice(1);
   }}
-  const candidates = [];
+  var homeHref = (prefix || "") + "/";
+  var dashboardLink = document.getElementById("dashboard-link");
+  if (dashboardLink) {{
+    dashboardLink.setAttribute("href", homeHref);
+  }}
+
+  var candidates = [];
   if (rest.length) {{
     candidates.push(rest.join("/"));
     if (path.endsWith("/")) {{
@@ -1653,45 +1781,97 @@ const ROUTES = {routes_json};
   }} else {{
     candidates.push("");
   }}
-  for (const key of candidates) {{
+
+  var matchedKey = null;
+  var matchedTarget = null;
+  for (var i = 0; i < candidates.length; i++) {{
+    var key = candidates[i];
     if (Object.prototype.hasOwnProperty.call(ROUTES, key)) {{
-      const target = ROUTES[key];
-      const dest = prefix + "/" + target.replace(/^\\/+/, "");
-      location.replace(dest + location.search + location.hash);
-      return;
+      matchedKey = key;
+      matchedTarget = ROUTES[key];
+      break;
     }}
   }}
-}})();
-(function () {{
-  var THEME_KEY = "reports-theme";
-  var buttons = document.querySelectorAll("[data-theme-choice]");
-  function setTheme(choice) {{
-    var value = choice === "light" || choice === "dark" ? choice : "system";
-    document.documentElement.setAttribute("data-theme", value);
-    try {{ localStorage.setItem(THEME_KEY, value); }} catch (e) {{}}
-    buttons.forEach(function (button) {{
-      button.setAttribute(
-        "aria-pressed",
-        button.getAttribute("data-theme-choice") === value ? "true" : "false"
-      );
-    }});
+
+  var titleEl = document.getElementById("not-found-title");
+  var statusEl = document.getElementById("not-found-status");
+  var countdownEl = document.getElementById("countdown");
+  var routeMap = document.getElementById("route-map");
+  var routeFrom = document.getElementById("route-from");
+  var routeTo = document.getElementById("route-to");
+  var ansibleRun = document.getElementById("ansible-run");
+  var spinnerEl = document.getElementById("ansible-spinner");
+  var result2 = document.getElementById("ansible-result-2");
+  var fallbackEl = document.getElementById("not-found-fallback");
+  var frame = 0;
+  var spinnerTimer = window.setInterval(function () {{
+    frame = (frame + 1) % SPINNER_FRAMES.length;
+    if (spinnerEl && !ansibleRun.classList.contains("is-done") && !ansibleRun.classList.contains("is-miss")) {{
+      spinnerEl.textContent = SPINNER_FRAMES[frame];
+    }}
+  }}, 120);
+
+  function stopSpinner() {{
+    window.clearInterval(spinnerTimer);
   }}
-  var saved = "system";
-  try {{ saved = localStorage.getItem(THEME_KEY) || "system"; }} catch (e) {{}}
-  setTheme(saved);
-  buttons.forEach(function (button) {{
-    button.addEventListener("click", function () {{
-      setTheme(button.getAttribute("data-theme-choice"));
-    }});
-  }});
+
+  if (matchedTarget) {{
+    var dest = prefix + "/" + matchedTarget.replace(/^\\/+/, "");
+    var displayFrom = matchedKey || rest.join("/") || "/";
+    var displayTo = matchedTarget.replace(/^\\/+/, "");
+    if (routeFrom) {{ routeFrom.textContent = displayFrom; }}
+    if (routeTo) {{ routeTo.textContent = displayTo; }}
+    if (routeMap) {{ routeMap.hidden = false; }}
+    if (result2) {{
+      result2.innerHTML = '<span class="host-pulse" aria-hidden="true"></span>ok: [reports] => {{"changed": true, "path": "' + displayTo.replace(/"/g, '\\\\"') + '"}}';
+    }}
+
+    var remaining = COUNTDOWN_SECONDS;
+    function renderCountdown() {{
+      var unit = remaining === 1 ? "second" : "seconds";
+      if (statusEl) {{
+        statusEl.innerHTML = "Checking for new report location... you will be taken there in <strong id=\\"countdown\\">" + remaining + "</strong> " + unit;
+        countdownEl = document.getElementById("countdown");
+      }}
+    }}
+    renderCountdown();
+
+    var tick = window.setInterval(function () {{
+      remaining -= 1;
+      if (remaining <= 0) {{
+        window.clearInterval(tick);
+        stopSpinner();
+        if (ansibleRun) {{ ansibleRun.classList.add("is-done"); }}
+        if (spinnerEl) {{ spinnerEl.textContent = "ok"; }}
+        location.replace(dest + location.search + location.hash);
+        return;
+      }}
+      renderCountdown();
+    }}, 1000);
+    return;
+  }}
+
+  if (titleEl) {{ titleEl.textContent = "Page not found"; }}
+  if (statusEl) {{
+    statusEl.textContent = "Checking for new report location... no match found.";
+  }}
+  if (ansibleRun) {{
+    ansibleRun.classList.add("is-miss");
+  }}
+  if (spinnerEl) {{ spinnerEl.textContent = "!!"; }}
+  if (result2) {{
+    result2.innerHTML = '<span class="host-pulse" aria-hidden="true"></span>fatal: [reports]: FAILED! => {{"msg": "legacy path not mapped"}}';
+  }}
+  stopSpinner();
+  if (fallbackEl) {{ fallbackEl.hidden = false; }}
 }})();
     </script>"""
     return page_shell(
         "Page not found",
         body,
         description=(
-            "This reports path was not found. Known legacy URLs redirect automatically; "
-            "otherwise return to the gallery home."
+            "This reports path was not found. Known legacy URLs redirect after a short "
+            "countdown; otherwise return to the gallery dashboard."
         ),
     )
 

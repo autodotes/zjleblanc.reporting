@@ -20,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- Generated `404.html` shows old path → new report with a 3-second countdown and a playbook-style lookup animation before redirecting; unmatched paths keep the checking message and a return-to-dashboard link, without Light/Dark/System controls.
 - Gallery file rows show HTML `<title>` and meta description when present; search also matches those fields.
 - Dashboard accents add Red Hat teal and purple secondary swatches (HTML badges teal, JSON badges purple) alongside brand red.
 - Reports gallery indexes are a knowledge-base browser: sidebar folder tree with fuzzy search over names and `catalog.yml` descriptions, folder cards, and an HTML/JSON file table. Folder selection stays on the dashboard; only HTML and JSON links open a document. Asset-only files and folders are hidden from the UI. Light, dark, and system themes are available. The site-metadata Cursor rule and `site/README.md` document the same conventions.
