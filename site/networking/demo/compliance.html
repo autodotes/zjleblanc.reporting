@@ -1,0 +1,84 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Network Compliance Report</title>
+  <meta name="description" content="Ansible compliance report output.">
+  <meta name="author" content="Zachary LeBlanc">
+
+  <meta property="og:title" content="Network Compliance Report">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Ansible compliance report output.">
+
+  <!-- CSS only -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+
+  <style>
+    i.bi-check-circle-fill { color: green }
+    i.bi-x-circle-fill { color: red }
+  </style>
+
+</head>
+
+<body>
+  <div class="report-container">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Network Compliance Report</h5>
+      </div>
+    </div>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+            <th rowspan="2">Device</th>
+            <th class="text-center" colspan="4">SSH</th>
+            <th class="text-center" colspan="4">VTP</th>
+        </tr>
+        
+        <tr>
+            <th class="text-center">Auth Timeout 120s?</th>
+            <th class="text-center">DH Key 2048?</th>
+            <th class="text-center">Retries 3?</th>
+            <th class="text-center">Version 2?</th>
+            <th class="text-center">Not Transparent?</th>
+            <th class="text-center">Version 3?</th>
+            <th class="text-center">Domain Name?</th>
+            <th class="text-center">Password?</th>
+        </tr>
+      </thead>
+      <tbody id="compliance-table">
+        <tr>
+            <th scope="row" class="dev-name">sandbox-iosxe-latest-1.cisco.com</th>
+            <td class="text-center ssh-timeout">
+                                <i class="bi bi-check-circle-fill"></i>
+                            </td>
+            <td class="text-center ssh-dh-bits">
+                                <i class="bi bi-check-circle-fill"></i>
+                            </td>
+            <td class="text-center ssh-retries">
+                                <i class="bi bi-check-circle-fill"></i>
+                            </td>
+            <td class="text-center ssh-version">
+                                <i class="bi bi-check-circle-fill"></i>
+                            </td>
+            <td class="text-center vtp-op-mode">
+                                <i class="bi bi-check-circle-fill"></i>
+                            </td>
+            <td class="text-center vtp-version">
+                                <i class="bi bi-x-circle-fill"></i>
+                            </td>
+            <td class="text-center vtp-domain-name">
+                                <i class="bi bi-x-circle-fill"></i>
+                            </td>
+            <td class="text-center vtp-pwd">
+                                <i class="bi bi-x-circle-fill"></i>
+                            </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"51607d023ffd480b90357e900d3669dc","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

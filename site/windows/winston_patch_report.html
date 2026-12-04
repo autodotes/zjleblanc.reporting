@@ -1,0 +1,92 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Windows Patching Report</title>
+  <meta name="description" content="Ansible patching report output.">
+  <meta name="author" content="Zachary LeBlanc">
+
+  <meta property="og:title" content="Windows Compliance Report">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Ansible patching report output.">
+
+  <!-- CSS only -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+
+  <style>
+    i.bi-check-circle-fill { color: green }
+    i.bi-x-circle-fill { color: red }
+    .label.label-info { color: white; background-color: blue; border-radius: 4px; padding: 4px 6px; font-size: 12px; }
+    #patching-table .label { white-space: nowrap; display: inline-block; margin: 2px 0px; }
+  </style>
+
+</head>
+
+<body>
+  <div class="report-container">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Windows Patching Report</h5>
+      </div>
+    </div>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+            <th>KB</th>
+            <th>Title</th>
+            <th>Categories</th>
+            <th>Matched Search?</th>
+        </tr>
+      </thead>
+      <tbody id="patching-table">
+<tr>
+            <th scope="row" class="kb">5022735</th>
+            <td>2023-02 Cumulative Update for .NET Framework 3.5, 4.8 and 4.8.1 for Microsoft server operating system version 21H2 for x64 (KB5022735)</td>
+            <td>
+<span class="label label-info">Microsoft Server operating system-21H2</span>
+                <br><span class="label label-info">Security Updates</span>
+                            </td>
+            <td class="text-center matched">
+                                <i class="bi bi-check-circle-fill"></i>
+                            </td>
+        </tr>
+<tr>
+            <th scope="row" class="kb">5025230</th>
+            <td>2023-04 Cumulative Update for Microsoft server operating system version 21H2 for x64-based Systems (KB5025230)</td>
+            <td>
+<span class="label label-info">Security Updates</span>
+                            </td>
+            <td class="text-center matched">
+                                <i class="bi bi-check-circle-fill"></i>
+                            </td>
+        </tr>
+<tr>
+            <th scope="row" class="kb">5010475</th>
+            <td>2022-02 Cumulative Update Preview for .NET Framework 3.5 and 4.8 for Microsoft server operating system version 21H2 for x64 (KB5010475)</td>
+            <td>
+<span class="label label-info">Microsoft Server operating system-21H2</span>
+                <br><span class="label label-info">Updates</span>
+                            </td>
+            <td class="text-center matched">
+                                <i class="bi bi-x-circle-fill"></i>
+                            </td>
+        </tr>
+<tr>
+            <th scope="row" class="kb">2267602</th>
+            <td>Security Intelligence Update for Microsoft Defender Antivirus - KB2267602 (Version 1.387.1706.0)</td>
+            <td>
+<span class="label label-info">Definition Updates</span>
+                <br><span class="label label-info">Microsoft Defender Antivirus</span>
+                            </td>
+            <td class="text-center matched">
+                                <i class="bi bi-x-circle-fill"></i>
+                            </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"51607d023ffd480b90357e900d3669dc","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

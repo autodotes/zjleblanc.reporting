@@ -1,0 +1,190 @@
+<html>
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <style>
+      body,
+      html {
+        height: 100vh;
+        width: 100vw;
+      }
+
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      #tree svg {
+        margin: 0 40px;
+      }
+
+      #top-nav {
+        height: 50px;
+        color: white;
+        background-color: black;
+        border-color: black;
+      }
+
+      #top-nav-content {
+        margin-left: 10px;
+        line-height: 50px;
+      }
+
+      .row-main {
+        min-height: 100vh;
+      }
+
+      #side-bar {
+        height: 100%;
+        padding: 10px;
+        background-color: #f9f9f9;
+        border-right: red;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        box-shadow: 1px 2px 5px 0px rgba(0,0,0,0.19);
+        -webkit-box-shadow: 1px 2px 5px 0px rgba(0,0,0,0.19);
+        -moz-box-shadow: 1px 2px 5px 0px rgba(0,0,0,0.19);
+      }
+
+      #butler-title {
+        color: white;
+        background-color: black;
+        border-color: black;
+        border-radius: 0;
+      }
+    </style>
+    <style>
+      .btn-outline-primary:hover {
+          background-color: #2b8f91 !important; 
+          color: white !important;
+      }
+      .btn-outline-primary {
+        border-color: #2b8f91 !important;
+        color: #2b8f91 !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="top-nav">
+      <div id="top-nav-content">
+        ansible-butler roles dependency graph
+      </div>
+    </div>
+    <div class="row row-main">
+      <div class="col-md-2">
+        <div id="side-bar">
+          <div class="form-floating">
+            <select id="select-root-node" class="form-select" aria-label="Select root node">
+                <option value="barbican">barbican</option>
+                <option value="ceph_csi_rbd">ceph_csi_rbd</option>
+                <option value="ceph_provisioners">ceph_provisioners</option>
+                <option value="cert_manager">cert_manager</option>
+                <option value="cinder">cinder</option>
+                <option value="cluster_issuer">cluster_issuer</option>
+                <option value="coredns">coredns</option>
+                <option value="csi">csi</option>
+                <option selected value="defaults">defaults</option>
+                <option value="designate">designate</option>
+                <option value="ethtool">ethtool</option>
+                <option value="glance">glance</option>
+                <option value="glance_image">glance_image</option>
+                <option value="heat">heat</option>
+                <option value="horizon">horizon</option>
+                <option value="image_manifest">image_manifest</option>
+                <option value="ingress">ingress</option>
+                <option value="ingress_nginx">ingress_nginx</option>
+                <option value="ipmi_exporter">ipmi_exporter</option>
+                <option value="keepalived">keepalived</option>
+                <option value="keycloak">keycloak</option>
+                <option value="keystone">keystone</option>
+                <option value="kube_prometheus_stack">kube_prometheus_stack</option>
+                <option value="kubernetes_node_labels">kubernetes_node_labels</option>
+                <option value="libvirt">libvirt</option>
+                <option value="local_path_provisioner">local_path_provisioner</option>
+                <option value="loki">loki</option>
+                <option value="lpfc">lpfc</option>
+                <option value="magnum">magnum</option>
+                <option value="manila">manila</option>
+                <option value="memcached">memcached</option>
+                <option value="migrate_db_from_osa">migrate_db_from_osa</option>
+                <option value="migrate_haproxy_from_osa">migrate_haproxy_from_osa</option>
+                <option value="multipathd">multipathd</option>
+                <option value="neutron">neutron</option>
+                <option value="node_feature_discovery">node_feature_discovery</option>
+                <option value="nova">nova</option>
+                <option value="octavia">octavia</option>
+                <option value="openstack_cli">openstack_cli</option>
+                <option value="openstack_exporter">openstack_exporter</option>
+                <option value="openstack_helm_endpoints">openstack_helm_endpoints</option>
+                <option value="openstack_helm_ingress">openstack_helm_ingress</option>
+                <option value="openstacksdk">openstacksdk</option>
+                <option value="openvswitch">openvswitch</option>
+                <option value="osa_config_diff">osa_config_diff</option>
+                <option value="ovn">ovn</option>
+                <option value="percona_xtradb_cluster">percona_xtradb_cluster</option>
+                <option value="percona_xtradb_cluster_operator">percona_xtradb_cluster_operator</option>
+                <option value="placement">placement</option>
+                <option value="powerstore_csi">powerstore_csi</option>
+                <option value="prometheus_pushgateway">prometheus_pushgateway</option>
+                <option value="qemu_utils">qemu_utils</option>
+                <option value="rabbitmq">rabbitmq</option>
+                <option value="rabbitmq_cluster_operator">rabbitmq_cluster_operator</option>
+                <option value="reboot">reboot</option>
+                <option value="rook_ceph">rook_ceph</option>
+                <option value="rook_ceph_cluster">rook_ceph_cluster</option>
+                <option value="senlin">senlin</option>
+                <option value="staffeln">staffeln</option>
+                <option value="sysctl">sysctl</option>
+                <option value="tempest">tempest</option>
+                <option value="test-role">test-role</option>
+                <option value="vector">vector</option>
+            </select>
+            <label for="select-root-node">Root node (role)</label>
+          </div>
+          <div class="form-floating">
+            <select id="select-direction" class="form-select" aria-label="Select direction">
+                <option selected value="downstream">Downstream</option>
+                <option value="upstream">Upstream</option>
+            </select>
+            <label for="select-direction">Graph direction</label>
+          </div>
+          <button id="expand" type="button" class="btn btn-sm btn-outline-primary">Expand All</button>
+          <button id="collapse" type="button" class="btn btn-sm btn-outline-secondary">Collapse All</button>
+        </div>
+      </div>
+      <div id="content" class="col-md-10">
+        <div id="tree"></div>
+      </div>
+    </div>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"51607d023ffd480b90357e900d3669dc","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/square/dependentree/dist/dependentree.js"></script>
+  <!-- For this example, the JSON array is parsed and saved as a JavaScript variable called royals -->
+  <script>
+    var data = [{"Min Ansible": "5.5.0", "Tasks": 3, "_deps": ["defaults", "openstack_helm_endpoints", "openstack_helm_ingress", "vexxhost.kubernetes.upload_helm_chart"], "_name": "barbican"}, {"Min Ansible": "5.5.0", "Tasks": 8, "_deps": ["defaults", "vexxhost.kubernetes.upload_helm_chart"], "_name": "ceph_csi_rbd"}, {"Min Ansible": "5.5.0", "Tasks": 8, "_deps": ["defaults", "openstack_helm_endpoints", "vexxhost.kubernetes.upload_helm_chart"], "_name": "ceph_provisioners"}, {"Min Ansible": "5.5.0", "Tasks": 2, "_deps": ["defaults", "vexxhost.kubernetes.cert_manager"], "_name": "cert_manager"}, {"Min Ansible": "5.5.0", "Tasks": 5, "_deps": ["defaults", "openstack_helm_endpoints", "openstack_helm_ingress", "vexxhost.kubernetes.upload_helm_chart"], "_name": "cinder"}, {"Min Ansible": "5.5.0", "Tasks": 4, "_deps": ["defaults"], "_name": "cluster_issuer"}, {"Min Ansible": "5.5.0", "Tasks": 2, "_deps": ["defaults", "vexxhost.kubernetes.upload_helm_chart"], "_name": "coredns"}, {"Min Ansible": "5.5.0", "Tasks": 0, "_deps": ["ceph_csi_rbd", "defaults", "local_path_provisioner", "powerstore_csi"], "_name": "csi"}, {"Min Ansible": "5.5.0", "Tasks": 0, "_deps": [], "_name": "defaults"}, {"Min Ansible": "5.5.0", "Tasks": 5, "_deps": ["defaults", "openstack_helm_endpoints", "openstack_helm_ingress", "openstacksdk", "vexxhost.kubernetes.upload_helm_chart"], "_name": "designate"}, {"Min Ansible": "5.5.0", "Tasks": 3, "_deps": ["defaults"], "_name": "ethtool"}, {"Min Ansible": "5.5.0", "Tasks": 4, "_deps": ["defaults", "glance_image", "openstack_helm_endpoints", "openstack_helm_ingress", "openstacksdk", "vexxhost.kubernetes.upload_helm_chart"], "_name": "glance"}, {"Min Ansible": "5.5.0", "Tasks": 2, "_deps": ["defaults", "openstacksdk", "qemu_utils"], "_name": "glance_image"}, {"Min Ansible": "5.5.0", "Tasks": 4, "_deps": ["defaults", "openstack_helm_endpoints", "openstack_helm_ingress", "vexxhost.kubernetes.upload_helm_chart"], "_name": "heat"}, {"Min Ansible": "5.5.0", "Tasks": 3, "_deps": ["defaults", "openstack_helm_endpoints", "openstack_helm_ingress", "vexxhost.kubernetes.upload_helm_chart"], "_name": "horizon"}, {"Min Ansible": "5.5.0", "Tasks": 3, "_deps": ["defaults"], "_name": "image_manifest"}, {"Min Ansible": "5.5.0", "Tasks": 1, "_deps": [], "_name": "ingress"}, {"Min Ansible": "5.5.0", "Tasks": 2, "_deps": ["defaults", "vexxhost.kubernetes.upload_helm_chart"], "_name": "ingress_nginx"}, {"Min Ansible": "5.5.0", "Tasks": 1, "_deps": ["defaults"], "_name": "ipmi_exporter"}, {"Min Ansible": "5.5.0", "Tasks": 1, "_deps": ["defaults"], "_name": "keepalived"}, {"Min Ansible": "5.5.0", "Tasks": 9, "_deps": ["defaults", "ingress", "openstack_helm_endpoints", "vexxhost.kubernetes.upload_helm_chart"], "_name": "keycloak"}, {"Min Ansible": "5.5.0", "Tasks": 10, "_deps": ["defaults", "openstack_helm_endpoints", "openstack_helm_ingress", "vexxhost.kubernetes.upload_helm_chart"], "_name": "keystone"}, {"Min Ansible": "5.5.0", "Tasks": 12, "_deps": ["defaults", "vexxhost.kubernetes.upload_helm_chart"], "_name": "kube_prometheus_stack"}, {"Min Ansible": "5.5.0", "Tasks": 1, "_deps": [], "_name": "kubernetes_node_labels"}, {"Min Ansible": "5.5.0", "Tasks": 4, "_deps": ["defaults", "openstack_helm_endpoints", "vexxhost.kubernetes.upload_helm_chart"], "_name": "libvirt"}, {"Min Ansible": "5.5.0", "Tasks": 1, "_deps": ["defaults", "vexxhost.kubernetes.upload_helm_chart"], "_name": "local_path_provisioner"}, {"Min Ansible": "5.5.0", "Tasks": 1, "_deps": ["defaults", "vexxhost.kubernetes.upload_helm_chart"], "_name": "loki"}, {"Min Ansible": "undefined", "Tasks": 6, "_deps": [], "_name": "lpfc"}, {"Min Ansible": "5.5.0", "Tasks": 10, "_deps": ["defaults", "glance_image", "openstack_helm_endpoints", "openstack_helm_ingress", "vexxhost.kubernetes.cluster_api", "vexxhost.kubernetes.upload_helm_chart"], "_name": "magnum"}, {"Min Ansible": "5.5.0", "Tasks": 12, "_deps": ["defaults", "glance_image", "openstack_helm_endpoints", "openstack_helm_ingress", "openstacksdk", "vexxhost.kubernetes.upload_helm_chart"], "_name": "manila"}, {"Min Ansible": "5.5.0", "Tasks": 3, "_deps": ["defaults", "openstack_helm_endpoints", "vexxhost.kubernetes.upload_helm_chart"], "_name": "memcached"}, {"Min Ansible": "5.5.0", "Tasks": 6, "_deps": [], "_name": "migrate_db_from_osa"}, {"Min Ansible": "5.5.0", "Tasks": 4, "_deps": [], "_name": "migrate_haproxy_from_osa"}, {"Min Ansible": "undefined", "Tasks": 1, "_deps": [], "_name": "multipathd"}, {"Min Ansible": "5.5.0", "Tasks": 6, "_deps": ["defaults", "openstack_helm_endpoints", "openstack_helm_ingress", "openstacksdk", "vexxhost.kubernetes.upload_helm_chart"], "_name": "neutron"}, {"Min Ansible": "5.5.0", "Tasks": 2, "_deps": ["defaults", "vexxhost.kubernetes.upload_helm_chart"], "_name": "node_feature_discovery"}, {"Min Ansible": "5.5.0", "Tasks": 8, "_deps": ["defaults", "openstack_helm_endpoints", "openstack_helm_ingress", "openstacksdk", "vexxhost.kubernetes.upload_helm_chart"], "_name": "nova"}, {"Min Ansible": "5.5.0", "Tasks": 22, "_deps": ["defaults", "glance_image", "openstack_cli", "openstack_helm_endpoints", "openstack_helm_ingress", "openstacksdk", "vexxhost.kubernetes.upload_helm_chart"], "_name": "octavia"}, {"Min Ansible": "5.5.0", "Tasks": 5, "_deps": ["defaults", "openstack_helm_endpoints"], "_name": "openstack_cli"}, {"Min Ansible": "5.5.0", "Tasks": 1, "_deps": ["defaults"], "_name": "openstack_exporter"}, {"Min Ansible": "5.5.0", "Tasks": 9, "_deps": ["defaults"], "_name": "openstack_helm_endpoints"}, {"Min Ansible": "5.5.0", "Tasks": 3, "_deps": ["defaults", "ingress"], "_name": "openstack_helm_ingress"}, {"Min Ansible": "5.5.0", "Tasks": 3, "_deps": [], "_name": "openstacksdk"}, {"Min Ansible": "5.5.0", "Tasks": 3, "_deps": ["defaults", "openstack_helm_endpoints", "vexxhost.kubernetes.upload_helm_chart"], "_name": "openvswitch"}, {"Min Ansible": "5.5.0", "Tasks": 9, "_deps": [], "_name": "osa_config_diff"}, {"Min Ansible": "5.5.0", "Tasks": 1, "_deps": ["defaults", "vexxhost.kubernetes.upload_helm_chart"], "_name": "ovn"}, {"Min Ansible": "5.5.0", "Tasks": 2, "_deps": ["defaults"], "_name": "percona_xtradb_cluster"}, {"Min Ansible": "5.5.0", "Tasks": 2, "_deps": ["defaults", "vexxhost.kubernetes.upload_helm_chart"], "_name": "percona_xtradb_cluster_operator"}, {"Min Ansible": "5.5.0", "Tasks": 3, "_deps": ["defaults", "openstack_helm_endpoints", "openstack_helm_ingress", "vexxhost.kubernetes.upload_helm_chart"], "_name": "placement"}, {"Min Ansible": "5.5.0", "Tasks": 4, "_deps": ["defaults"], "_name": "powerstore_csi"}, {"Min Ansible": "5.5.0", "Tasks": 2, "_deps": ["defaults", "vexxhost.kubernetes.upload_helm_chart"], "_name": "prometheus_pushgateway"}, {"Min Ansible": "5.5.0", "Tasks": 1, "_deps": [], "_name": "qemu_utils"}, {"Min Ansible": "5.5.0", "Tasks": 3, "_deps": [], "_name": "rabbitmq"}, {"Min Ansible": "5.5.0", "Tasks": 2, "_deps": ["defaults", "vexxhost.kubernetes.upload_helm_chart"], "_name": "rabbitmq_cluster_operator"}, {"Min Ansible": "5.5.0", "Tasks": 4, "_deps": [], "_name": "reboot"}, {"Min Ansible": "5.5.0", "Tasks": 1, "_deps": ["defaults", "vexxhost.kubernetes.upload_helm_chart"], "_name": "rook_ceph"}, {"Min Ansible": "5.5.0", "Tasks": 10, "_deps": ["defaults", "openstack_helm_endpoints", "openstack_helm_ingress", "openstacksdk", "vexxhost.kubernetes.upload_helm_chart"], "_name": "rook_ceph_cluster"}, {"Min Ansible": "5.5.0", "Tasks": 3, "_deps": ["defaults", "openstack_helm_endpoints", "openstack_helm_ingress", "vexxhost.kubernetes.upload_helm_chart"], "_name": "senlin"}, {"Min Ansible": "5.5.0", "Tasks": 0, "_deps": ["defaults", "openstack_helm_endpoints", "openstacksdk", "vexxhost.kubernetes.upload_helm_chart"], "_name": "staffeln"}, {"Min Ansible": "5.5.0", "Tasks": 1, "_deps": ["defaults"], "_name": "sysctl"}, {"Min Ansible": "5.5.0", "Tasks": 7, "_deps": ["defaults", "openstack_helm_endpoints", "openstacksdk", "vexxhost.kubernetes.upload_helm_chart"], "_name": "tempest"}, {"Min Ansible": 2.1, "Tasks": 3, "_deps": ["storage", "test-role", "test_role_dependency"], "_name": "test-role"}, {"Min Ansible": "5.5.0", "Tasks": 1, "_deps": ["defaults", "vexxhost.kubernetes.upload_helm_chart"], "_name": "vector"}];
+    var options = {"animationDuration": 750, "childNodeTextOrientation": "right", "circleSize": 10, "circleStrokeColor": "#2b8f91", "circleStrokeWidth": 3, "closedNodeCircleColor": "#9bd3d4", "containerWidthMultiplier": 4, "cyclicNodeColor": "#FF4242", "enableTooltip": true, "enableTooltipKey": true, "horizontalSpaceBetweenNodes": 180, "linkStrokeColor": "#dddddd", "linkStrokeWidth": 2, "marginBottom": 200, "marginLeft": 120, "marginRight": 120, "marginTop": 60, "maxDepth": 25, "maxDepthNodeColor": "#FF5850", "missingNodeColor": "#CC0100", "openNodeCircleColor": "white", "parentNodeTextOrientation": "left", "textOffset": 13, "textStyleColor": "black", "textStyleFont": "12px sans-serif", "tooltipColonStr": ": ", "tooltipColonStyleObj": {"font-weight": "bold"}, "tooltipItemStyleObj": {"font-family": "sans-serif", "font-size": "12px"}, "tooltipKeyStyleObj": {"font-weight": "bold"}, "tooltipStyleObj": {"background-color": "white", "border": "solid", "border-radius": "5px", "border-width": "1px", "padding": "10px"}, "tooltipValueStyleObj": {}, "verticalSpaceBetweenNodes": 30, "wrapNodeName": true};
+  </script>
+  <script>
+    // Creates an instance of the class
+    // The tree attaches to the body element
+    const tree = new DependenTree('div#tree', options);
+
+    // Adds dependency data to the tree
+    tree.addEntities(data);
+
+    function resetGraph() {
+      var root_node = document.getElementById("select-root-node").value;
+      var direction = document.getElementById("select-direction").value;
+      tree.setTree(root_node, direction);
+    }
+
+    document.getElementById("select-root-node").onchange = resetGraph;
+    document.getElementById("select-direction").onchange = resetGraph;
+
+    resetGraph();
+
+    document.querySelector('button#expand').addEventListener('click', () => tree.expandAll());
+    document.querySelector('button#collapse').addEventListener('click', () => tree.collapseAll());
+  </script>
+</html>

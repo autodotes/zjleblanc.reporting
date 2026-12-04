@@ -1,0 +1,3486 @@
+<html lang="en">
+  <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+      <title>Ansible Cisco Facts Report</title>
+      <meta name="description" content="Ansible Cisco networking report">
+      <meta name="author" content="Zachary LeBlanc">
+
+      <meta property="og:title" content="Ansible Cisco Facts Report">
+      <meta property="og:type" content="website">
+      <meta property="og:description" content="Ansible Cisco networking report">
+
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+      <style>
+        .badge-info { color: #fff; background-color: #17a2b8; margin-right: 4px; }
+        .report-container { margin: 0px 8px; }
+        .report-container h5 { margin-top: .5rem }
+        .header-col { background-color: black; color: white; border-top: none; border-bottom: 1px solid white; border-right: 1px solid white; border-left: 1px solid white; }
+        .header-col p { margin-bottom: 0; line-height: 2.5rem;}
+        .device-col { border: 1px solid white; }
+        .devices-row:nth-child(even) .device-col { background-color: #f8f9fa; }
+        .devices-row:nth-child(odd) .device-col { background-color: #eeeeef; }
+        .tab-group-wrapper { padding: 12px 0; height: 100%; }
+        .tab-group-wrapper .v-pills-tab { height: 100%; padding-right: 8px; border-right: 2px solid white; }
+        .tab-group-wrapper .nav-pills .nav-link.active { background-color: rgb(210, 1, 1); color: white; }
+        .tab-group-wrapper .nav-pills .nav-link { color: rgb(210, 1, 1); padding: 4px; line-height: 18px; font-size: 14px; width: fit-content; }
+        .tab-content, .tab-content .tab-pane, .tab-group-layer, .layer-tab { height: 100% }
+        #v-pills-layer-tabContent { padding: 0 8px; }
+        .tab-group-layer .layer-tab { padding: 0 8px; border-right: 2px solid white; }
+        .tab-content.tab-details { padding: 0 8px; }
+        .accordion-item:first-of-type .accordion-button.collapsed { border-top-left-radius: calc(0.25rem - 1px); border-top-right-radius: calc(0.25rem - 1px) }
+        .accordion .accordion-button:focus { border: none; box-shadow: none; }
+        .accordion .accordion-button { background-color: #676c70; color: white; border: none; padding: .25rem .45rem; }
+        .accordion .accordion-button:after { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='white'><path fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/></svg>") !important; }
+        .table-scrollable { overflow: auto; max-height: 25vh; }
+        .table-scrollable table { border: 1px solid rgb(222, 226, 230); }
+        .table-scrollable thead th { position: sticky; top: 0; z-index: 1; background: #fff; }
+      </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-light bg-light justify-content-between">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+          <svg alt="" width="30" height="24" class="d-inline-block align-text-top" style="isolation:isolate" viewBox="0 0 194 148" width="194pt" height="148pt"><defs><clipPath id="_clipPath_d3mLhlIU9h8BLhy63FXSL7Ga261TcnSw"><rect width="194" height="148"/></clipPath></defs><g clip-path="url(#_clipPath_d3mLhlIU9h8BLhy63FXSL7Ga261TcnSw)"><path d=" M 129 85 C 141.51 85 159.61 82.42 159.61 67.54 C 159.647 66.392 159.543 65.243 159.3 64.12 L 151.85 31.76 C 150.13 24.64 148.62 21.41 136.12 15.16 C 126.39 10.19 105.26 2 99 2 C 93.18 2 91.45 9.54 84.55 9.54 C 77.87 9.54 72.91 3.94 66.66 3.94 C 60.66 3.94 56.75 8.03 53.73 16.44 C 53.73 16.44 45.32 40.16 44.24 43.6 C 44.062 44.231 43.981 44.885 44 45.54 C 44 54.76 80.33 85 129 85 Z  M 161.55 73.58 C 163.28 81.77 163.28 82.63 163.28 83.71 C 163.28 97.71 147.54 105.48 126.85 105.48 C 80 105.47 39.08 78.1 39.08 60 C 39.077 57.479 39.591 54.985 40.59 52.67 C 23.77 53.52 2 56.54 2 75.72 C 2 107.2 76.59 146 135.65 146 C 180.93 146 192.35 125.52 192.35 109.35 C 192.35 96.63 181.35 82.19 161.52 73.57" fill="rgb(238,0,0)"/><path d=" M 161.52 73.57 C 163.25 81.76 163.25 82.62 163.25 83.7 C 163.25 97.7 147.51 105.47 126.82 105.47 C 80 105.47 39.08 78.1 39.08 60 C 39.077 57.479 39.591 54.985 40.59 52.67 L 44.25 43.61 C 44.069 44.237 43.985 44.888 44 45.54 C 44 54.76 80.33 85 129 85 C 141.51 85 159.61 82.42 159.61 67.54 C 159.647 66.392 159.543 65.243 159.3 64.12 L 161.52 73.57 Z " fill="rgb(0,0,0)"/></g></svg>
+          <span style="margin-left: 4px">Ansible Cisco Facts Report</span>
+        </a>
+        <span class="navbar-text" style="color: grey">
+          <i>Generated by Ansible on 2023-09-23 @ 19:52:24</i>
+        </span>
+      </div>
+    </nav>
+    <div class="report-container">
+      <div class="row headers-row">
+        <div class="header-col col-xs-12 col-sm-3"><p>Device Facts</p></div>
+        <div class="header-col col-xs-12 col-sm-9"><p>Layer Facts</p></div>
+      </div>
+                  <div class="row devices-row">
+        <div class="device-col text-center col-xs-12 col-sm-3">
+          <h5>sbx-ao</h5>
+          <table class="table table-striped table-bordered table-sm">
+            <tbody>
+              <tr>
+                <td>Platform</td>
+                <td>nxos</td>
+              </tr>
+              <tr>
+                <td>Version</td>
+                <td>9.3(3)</td>
+              </tr>
+              <tr>
+                <td>Model</td>
+                <td>Nexus9000 C9300v</td>
+              </tr>
+              <tr>
+                <td>Serial Number</td>
+                <td>9N3KD63KWT0</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="accordion accordion-flush" id="accordion-layers-1" style="margin-bottom: 8px;">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="accordion-layers-1-heading-1">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accordion-layers-1-collapse-1" aria-expanded="false" aria-controls="accordion-layers-1-collapse-1">
+                  Ansible Facts
+                </button>
+              </h2>
+              <div id="accordion-layers-1-collapse-1" class="accordion-collapse collapse" aria-labelledby="accordion-layers-1-heading-1" data-bs-parent="#accordion-layers-1">
+                <div class="accordion-body">
+                  <table class="table table-striped table-bordered table-sm">
+                    <tbody>
+                      <tr>
+                        <td>User</td>
+                        <td>admin</td>
+                      </tr>
+                      <tr>
+                        <td>Transport</td>
+                        <td>nxapi</td>
+                      </tr>
+                      <tr>
+                        <td>Groups</td>
+                        <td><span class="badge badge-info">nxos</span><span class="badge badge-info">routers</span></td>
+                      </tr>
+                      <tr>
+                        <td>Python</td>
+                        <td>3.11.5</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="device-col col-xs-12 col-sm-9">
+          <div class="tab-group-wrapper d-flex align-items-start">
+            <div class="nav flex-column nav-pills v-pills-tab" id="v-pills-tab-dev1" role="tablist" aria-orientation="vertical">
+              <button class="nav-link active" id="v-pills-layer-1-tab-dev1" data-bs-toggle="pill" data-bs-target="#v-pills-layer-1-dev1" type="button" role="tab" aria-controls="v-pills-layer-1-dev1" aria-selected="true">Layer 1</button>
+              <button class="nav-link" id="v-pills-layer-2-tab-dev1" data-bs-toggle="pill" data-bs-target="#v-pills-layer-2-dev1" type="button" role="tab" aria-controls="v-pills-layer-2-dev1" aria-selected="false">Layer 2</button>
+              <button class="nav-link" id="v-pills-layer-3-tab-dev1" data-bs-toggle="pill" data-bs-target="#v-pills-layer-3-dev1" type="button" role="tab" aria-controls="v-pills-layer-3-dev1" aria-selected="false">Layer 3</button>
+            </div>
+            <div class="tab-content" id="v-pills-tabContent-dev1">
+              <div class="tab-pane fade show active" id="v-pills-layer-1-dev1" role="tabpanel" aria-labelledby="v-pills-layer-1-dev1">
+                <div class="tab-group-layer d-flex align-items-start">
+                  <div class="nav flex-column nav-pills layer-tab" id="v-pills-l1-tab-dev1" role="tablist" aria-orientation="vertical">
+                    <button class="nav-link active" id="v-pills-l1-interfaces-tab-dev1" data-bs-toggle="pill" data-bs-target="#v-pills-l1-interfaces" type="button" role="tab" aria-controls="v-pills-l1-interfaces-dev1" aria-selected="true">Interfaces</button>
+                  </div>
+                  <div class="tab-content tab-details" id="v-pills-layer-tabContent-dev1">
+                    <div class="tab-pane fade show active" id="v-pills-l1-interfaces-dev1" role="tabpanel" aria-labelledby="v-pills-l1-interfaces-dev1">
+                      <div class="table-scrollable">
+                      <table class="table table-striped table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>Interface Name</th>
+            <th>Description</th>
+            <th>Duplex</th>
+            <th>Enabled</th>
+            <th>MTU</th>
+            <th>Speed</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Vlan1</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Vlan100</td>
+            <td>mgmt svi - DEMO PLEASE DON'T TOUCH</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Vlan101</td>
+            <td>prod svi - DEMO PLEASE DON'T TOUCH</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Vlan102</td>
+            <td>dev svi - DEMO PLEASE DON'T TOUCH</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Vlan103</td>
+            <td>test svi - DEMO PLEASE DON'T TOUCH</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Vlan104</td>
+            <td>security svi - DEMO PLEASE DON'T TOUCH</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Vlan105</td>
+            <td>iot svi - DEMO PLEASE DON'T TOUCH</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>port-channel11</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/1</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/2</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/3</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/4</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/5</td>
+            <td>L3 Link</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/6</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/7</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/8</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/9</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/10</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/11</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/12</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/13</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/14</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/15</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/16</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/17</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/18</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/19</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/20</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/21</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/22</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/23</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/24</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/25</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/26</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/27</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/28</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/29</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/30</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/31</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/32</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/33</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/34</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/35</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/36</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/37</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/38</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/39</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/40</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/41</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/42</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/43</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/44</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/45</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/46</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/47</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/48</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/49</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/50</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/51</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/52</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/53</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/54</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/55</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/56</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/57</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/58</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/59</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/60</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/61</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/62</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/63</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/64</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>mgmt0</td>
+            <td>DO NOT TOUCH CONFIG ON THIS INTERFACE</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>loopback1</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>loopback30</td>
+            <td>My Learning Lab Loopback</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>loopback98</td>
+            <td>Configured using OpenConfig Model</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>loopback99</td>
+            <td>Full intf config via NETCONF</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+    </tbody>
+</table>
+ 
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="v-pills-layer-2-dev1" role="tabpanel" aria-labelledby="v-pills-layer-2-dev1">
+                <div class="tab-group-layer d-flex align-items-start">
+                  <div class="nav flex-column nav-pills layer-tab" id="v-pills-l2-tab-dev1" role="tablist" aria-orientation="vertical">
+                    <button class="nav-link active" id="v-pills-l2-vlans-tab-dev1" data-bs-toggle="pill" data-bs-target="#v-pills-l2-vlans-dev1" type="button" role="tab" aria-controls="v-pills-l2-vlans-dev1" aria-selected="true">VLANs</button>
+                    <button class="nav-link" id="v-pills-l2-lldp-tab-dev1" data-bs-toggle="pill" data-bs-target="#v-pills-l2-lldp-dev1" type="button" role="tab" aria-controls="v-pills-l2-lldp-dev1" aria-selected="true">LLDP</button>
+                    <button class="nav-link" id="v-pills-l2-interfaces-tab-dev1" data-bs-toggle="pill" data-bs-target="#v-pills-l2-interfaces-dev1" type="button" role="tab" aria-controls="v-pills-l2-interfaces-dev1" aria-selected="true">Interfaces</button>
+                  </div>
+                  <div class="tab-content  tab-details" id="v-pills-layer-tabContent-dev1">
+                    <div class="tab-pane fade show active" id="v-pills-l2-vlans-dev1" role="tabpanel" aria-labelledby="v-pills-l2-vlans-dev1">
+                      <div class="table-scrollable">
+                        <table class="table table-striped table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>vlan_id</th>
+            <th>Name</th>
+            <th>state</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>default</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>none</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>none</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>none</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>none</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>none</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>none</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td>none</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>9</td>
+            <td>none</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>100</td>
+            <td>mgmt</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>101</td>
+            <td>LL_VLAN_DEMO1</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>102</td>
+            <td>dev</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>103</td>
+            <td>test</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>104</td>
+            <td>security</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>105</td>
+            <td>iot</td>
+            <td>active</td>
+        </tr>
+    </tbody>
+</table>
+ 
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="v-pills-l2-lldp-dev1" role="tabpanel" aria-labelledby="v-pills-l2-lldp-dev1">
+                      <div class="table-scrollable">
+                        <table class="table table-striped table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>vlan_id</th>
+            <th>Name</th>
+            <th>state</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Ethernet1/1</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/2</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/3</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/4</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/5</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/6</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/7</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/8</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/9</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/10</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/11</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/12</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/13</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/14</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/15</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/16</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/17</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/18</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/19</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/20</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/21</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/22</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/23</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/24</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/25</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/26</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/27</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/28</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/29</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/30</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/31</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/32</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/33</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/34</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/35</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/36</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/37</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/38</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/39</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/40</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/41</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/42</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/43</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/44</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/45</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/46</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/47</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/48</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/49</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/50</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/51</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/52</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/53</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/54</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/55</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/56</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/57</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/58</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/59</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/60</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/61</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/62</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/63</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/64</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>mgmt0</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+    </tbody>
+</table>
+ 
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="v-pills-l2-interfaces-dev1" role="tabpanel" aria-labelledby="v-pills-l2-interfaces-dev1">
+                      <div class="table-scrollable">
+                        <table class="table table-striped table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Mode</th>
+            <th>Access VLAN</th>
+            <th>Trunk Native VLAN</th>
+            <th>Trunk Allowed VLANs</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Vlan1</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Vlan100</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Vlan101</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Vlan102</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Vlan103</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Vlan104</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Vlan105</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>port-channel11</td>
+            <td>trunk</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/1</td>
+            <td>trunk</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/2</td>
+            <td>trunk</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/3</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/4</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/5</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/6</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/7</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/8</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/9</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/10</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/11</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/12</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/13</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/14</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/15</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/16</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/17</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/18</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/19</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/20</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/21</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/22</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/23</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/24</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/25</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/26</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/27</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/28</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/29</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/30</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/31</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/32</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/33</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/34</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/35</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/36</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/37</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/38</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/39</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/40</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/41</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/42</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/43</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/44</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/45</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/46</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/47</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/48</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/49</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/50</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/51</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/52</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/53</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/54</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/55</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/56</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/57</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/58</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/59</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/60</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/61</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/62</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/63</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/64</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>mgmt0</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>loopback1</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>loopback30</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>loopback98</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>loopback99</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+    </tbody>
+</table>
+ 
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="v-pills-layer-3-dev1" role="tabpanel" aria-labelledby="v-pills-layer-3-dev1">
+                <div class="tab-group-layer d-flex align-items-start">
+                  <div class="nav flex-column nav-pills layer-tab" id="v-pills-l3-tab-dev1" role="tablist" aria-orientation="vertical">
+                    <button class="nav-link active" id="v-pills-l3-lacp-tab-dev1" data-bs-toggle="pill" data-bs-target="#v-pills-l3-lacp-dev1" type="button" role="tab" aria-controls="v-pills-l3-lacp-dev1" aria-selected="true">LACP</button>
+                    <button class="nav-link" id="v-pills-l3-static-routes-tab-dev1" data-bs-toggle="pill" data-bs-target="#v-pills-l3-static-routes-dev1" type="button" role="tab" aria-controls="v-pills-l3-static-routes-dev1" aria-selected="true">Static Routes</button>
+                    <button class="nav-link" id="v-pills-l3-bgp-global-tab-dev1" data-bs-toggle="pill" data-bs-target="#v-pills-l3-bgp-global-dev1" type="button" role="tab" aria-controls="v-pills-l3-bgp-global-dev1" aria-selected="true">BGP Global</button>
+                    <button class="nav-link" id="v-pills-l3-bgp-addr-tab-dev1" data-bs-toggle="pill" data-bs-target="#v-pills-l3-bgp-addr-dev1" type="button" role="tab" aria-controls="v-pills-l3-bgp-addr-dev1" aria-selected="true">BGP Address</button>
+                    <button class="nav-link" id="v-pills-l3-ospf-tab-dev1" data-bs-toggle="pill" data-bs-target="#v-pills-l3-ospf-dev1" type="button" role="tab" aria-controls="v-pills-l3-ospf-dev1" aria-selected="true">OSPF Global</button>
+                    <button class="nav-link" id="v-pills-l3-interfaces-tab-dev1" data-bs-toggle="pill" data-bs-target="#v-pills-l3-interfaces-dev1" type="button" role="tab" aria-controls="v-pills-l3-interfaces-dev1" aria-selected="true">Interfaces</button>
+                  </div>
+                  <div class="tab-content  tab-details" id="v-pills-layer-tabContent">
+                    <div class="tab-pane fade show active" id="v-pills-l3-lacp-dev1" role="tabpanel" aria-labelledby="v-pills-l3-lacp-dev1">
+                      <div class="table-scrollable">
+                        No LACP information available
+ 
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="v-pills-l3-static-routes-dev1" role="tabpanel" aria-labelledby="v-pills-l3-static-routes-dev1">
+                      <div class="table-scrollable">
+                        <table class="table table-striped table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>VRF</th>
+            <th>Address-Family</th>
+            <th>Route</th>
+            <th>Interface</th>
+            <th>Next-Hop Address</th>
+            <th>Global</th>
+        </tr>
+    </thead>
+    <tbody>
+<tr>
+    <td>management</td>
+<td>ipv4</td>
+<td>0.0.0.0/0</td>
+<td>N/A</td>
+<td>10.10.20.254</td>
+<td>N/A</td>
+        </tr>
+    </tbody>
+</table>
+ 
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="v-pills-l3-bgp-global-dev1" role="tabpanel" aria-labelledby="v-pills-l3-bgp-global-dev1">
+                      <div class="table-scrollable">
+                        <table class="table table-striped table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>ASN</th>
+            <th>Router ID</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>65535</td>
+            <td>Not Configured</td>
+        </tr>
+    </tbody>
+</table>
+ 
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="v-pills-l3-bgp-addr-dev1" role="tabpanel" aria-labelledby="v-pills-l3-bgp-addr-dev1">
+                      <div class="table-scrollable">
+                        
+<table class="table table-striped table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>Address Family</th>
+            <th>Network</th>
+            <th>Mask</th>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+            <td>ipv4</td>
+            <td>172.16.0.0/16</td>
+            <td></td>
+        </tr>
+                </tbody>
+</table>
+ 
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="v-pills-l3-ospf-dev1" role="tabpanel" aria-labelledby="v-pills-l3-ospf-dev1">
+                      <div class="table-scrollable">
+                        <table class="table table-striped table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>Process ID</th>
+            <th>Router ID</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>172.16.0.1</td>
+        </tr>
+    </tbody>
+</table>
+ 
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="v-pills-l3-interfaces-dev1" role="tabpanel" aria-labelledby="v-pills-l3-interfaces-dev1">
+                      <div class="table-scrollable">
+                        <table class="table table-striped table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>Interface Name</th>
+            <th>IPv4</th>
+            <th>IPv6</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Vlan1</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Vlan100</td>
+            <td>
+172.16.100.1/24
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Vlan101</td>
+            <td>
+172.16.101.1/24
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Vlan102</td>
+            <td>
+172.16.102.1/24
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Vlan103</td>
+            <td>
+172.16.103.1/24
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Vlan104</td>
+            <td>
+172.16.104.1/24
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Vlan105</td>
+            <td>
+172.16.105.1/24
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>port-channel11</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/1</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/2</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/3</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/4</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/5</td>
+            <td>
+172.16.1.1/30
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/6</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/7</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/8</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/9</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/10</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/11</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/12</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/13</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/14</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/15</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/16</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/17</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/18</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/19</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/20</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/21</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/22</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/23</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/24</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/25</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/26</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/27</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/28</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/29</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/30</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/31</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/32</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/33</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/34</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/35</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/36</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/37</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/38</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/39</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/40</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/41</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/42</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/43</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/44</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/45</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/46</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/47</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/48</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/49</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/50</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/51</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/52</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/53</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/54</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/55</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/56</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/57</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/58</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/59</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/60</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/61</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/62</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/63</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Ethernet1/64</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>mgmt0</td>
+            <td>
+10.10.20.95/24
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>loopback1</td>
+            <td>
+172.16.0.1/32
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>loopback30</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>loopback98</td>
+            <td>
+10.98.98.1/24
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>loopback99</td>
+            <td>
+10.99.99.1/24
+            </td>
+            <td>
+            </td>
+        </tr>
+    </tbody>
+</table>
+ 
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+                  <div class="row devices-row">
+        <div class="device-col text-center col-xs-12 col-sm-3">
+          <h5>csr1000v-1</h5>
+          <table class="table table-striped table-bordered table-sm">
+            <tbody>
+              <tr>
+                <td>Platform</td>
+                <td>ios</td>
+              </tr>
+              <tr>
+                <td>Version</td>
+                <td>16.09.03</td>
+              </tr>
+              <tr>
+                <td>Model</td>
+                <td>CSR1000V</td>
+              </tr>
+              <tr>
+                <td>Serial Number</td>
+                <td>926V75BDNRJ</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="accordion accordion-flush" id="accordion-layers-2" style="margin-bottom: 8px;">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="accordion-layers-2-heading-1">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accordion-layers-2-collapse-1" aria-expanded="false" aria-controls="accordion-layers-2-collapse-1">
+                  Ansible Facts
+                </button>
+              </h2>
+              <div id="accordion-layers-2-collapse-1" class="accordion-collapse collapse" aria-labelledby="accordion-layers-2-heading-1" data-bs-parent="#accordion-layers-2">
+                <div class="accordion-body">
+                  <table class="table table-striped table-bordered table-sm">
+                    <tbody>
+                      <tr>
+                        <td>User</td>
+                        <td>admin</td>
+                      </tr>
+                      <tr>
+                        <td>Transport</td>
+                        <td>cliconf</td>
+                      </tr>
+                      <tr>
+                        <td>Groups</td>
+                        <td><span class="badge badge-info">ios</span><span class="badge badge-info">routers</span></td>
+                      </tr>
+                      <tr>
+                        <td>Python</td>
+                        <td>3.11.5</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="device-col col-xs-12 col-sm-9">
+          <div class="tab-group-wrapper d-flex align-items-start">
+            <div class="nav flex-column nav-pills v-pills-tab" id="v-pills-tab-dev2" role="tablist" aria-orientation="vertical">
+              <button class="nav-link active" id="v-pills-layer-1-tab-dev2" data-bs-toggle="pill" data-bs-target="#v-pills-layer-1-dev2" type="button" role="tab" aria-controls="v-pills-layer-1-dev2" aria-selected="true">Layer 1</button>
+              <button class="nav-link" id="v-pills-layer-2-tab-dev2" data-bs-toggle="pill" data-bs-target="#v-pills-layer-2-dev2" type="button" role="tab" aria-controls="v-pills-layer-2-dev2" aria-selected="false">Layer 2</button>
+              <button class="nav-link" id="v-pills-layer-3-tab-dev2" data-bs-toggle="pill" data-bs-target="#v-pills-layer-3-dev2" type="button" role="tab" aria-controls="v-pills-layer-3-dev2" aria-selected="false">Layer 3</button>
+            </div>
+            <div class="tab-content" id="v-pills-tabContent-dev2">
+              <div class="tab-pane fade show active" id="v-pills-layer-1-dev2" role="tabpanel" aria-labelledby="v-pills-layer-1-dev2">
+                <div class="tab-group-layer d-flex align-items-start">
+                  <div class="nav flex-column nav-pills layer-tab" id="v-pills-l1-tab-dev2" role="tablist" aria-orientation="vertical">
+                    <button class="nav-link active" id="v-pills-l1-interfaces-tab-dev2" data-bs-toggle="pill" data-bs-target="#v-pills-l1-interfaces" type="button" role="tab" aria-controls="v-pills-l1-interfaces-dev2" aria-selected="true">Interfaces</button>
+                  </div>
+                  <div class="tab-content tab-details" id="v-pills-layer-tabContent-dev2">
+                    <div class="tab-pane fade show active" id="v-pills-l1-interfaces-dev2" role="tabpanel" aria-labelledby="v-pills-l1-interfaces-dev2">
+                      <div class="table-scrollable">
+                      <table class="table table-striped table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>Interface Name</th>
+            <th>Description</th>
+            <th>Duplex</th>
+            <th>Enabled</th>
+            <th>MTU</th>
+            <th>Speed</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>GigabitEthernet1</td>
+            <td>MANAGEMENT INTERFACE - DON'T TOUCH ME</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet2</td>
+            <td>Configured by RESTCONF</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet3</td>
+            <td>Network Interface</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Loopback1</td>
+            <td>I_was_here</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Loopback42</td>
+            <td>This is new Loopback42</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Loopback55</td>
+            <td>my test ansible interface</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+    </tbody>
+</table>
+ 
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="v-pills-layer-2-dev2" role="tabpanel" aria-labelledby="v-pills-layer-2-dev2">
+                <div class="tab-group-layer d-flex align-items-start">
+                  <div class="nav flex-column nav-pills layer-tab" id="v-pills-l2-tab-dev2" role="tablist" aria-orientation="vertical">
+                    <button class="nav-link active" id="v-pills-l2-vlans-tab-dev2" data-bs-toggle="pill" data-bs-target="#v-pills-l2-vlans-dev2" type="button" role="tab" aria-controls="v-pills-l2-vlans-dev2" aria-selected="true">VLANs</button>
+                    <button class="nav-link" id="v-pills-l2-lldp-tab-dev2" data-bs-toggle="pill" data-bs-target="#v-pills-l2-lldp-dev2" type="button" role="tab" aria-controls="v-pills-l2-lldp-dev2" aria-selected="true">LLDP</button>
+                    <button class="nav-link" id="v-pills-l2-interfaces-tab-dev2" data-bs-toggle="pill" data-bs-target="#v-pills-l2-interfaces-dev2" type="button" role="tab" aria-controls="v-pills-l2-interfaces-dev2" aria-selected="true">Interfaces</button>
+                  </div>
+                  <div class="tab-content  tab-details" id="v-pills-layer-tabContent-dev2">
+                    <div class="tab-pane fade show active" id="v-pills-l2-vlans-dev2" role="tabpanel" aria-labelledby="v-pills-l2-vlans-dev2">
+                      <div class="table-scrollable">
+                        No VLAN information available
+ 
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="v-pills-l2-lldp-dev2" role="tabpanel" aria-labelledby="v-pills-l2-lldp-dev2">
+                      <div class="table-scrollable">
+                        No LLDP information available
+ 
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="v-pills-l2-interfaces-dev2" role="tabpanel" aria-labelledby="v-pills-l2-interfaces-dev2">
+                      <div class="table-scrollable">
+                        <table class="table table-striped table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Mode</th>
+            <th>Access VLAN</th>
+            <th>Trunk Native VLAN</th>
+            <th>Trunk Allowed VLANs</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Loopback1</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Loopback42</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Loopback55</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet1</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet2</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet3</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+    </tbody>
+</table>
+ 
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="v-pills-layer-3-dev2" role="tabpanel" aria-labelledby="v-pills-layer-3-dev2">
+                <div class="tab-group-layer d-flex align-items-start">
+                  <div class="nav flex-column nav-pills layer-tab" id="v-pills-l3-tab-dev2" role="tablist" aria-orientation="vertical">
+                    <button class="nav-link active" id="v-pills-l3-lacp-tab-dev2" data-bs-toggle="pill" data-bs-target="#v-pills-l3-lacp-dev2" type="button" role="tab" aria-controls="v-pills-l3-lacp-dev2" aria-selected="true">LACP</button>
+                    <button class="nav-link" id="v-pills-l3-static-routes-tab-dev2" data-bs-toggle="pill" data-bs-target="#v-pills-l3-static-routes-dev2" type="button" role="tab" aria-controls="v-pills-l3-static-routes-dev2" aria-selected="true">Static Routes</button>
+                    <button class="nav-link" id="v-pills-l3-bgp-global-tab-dev2" data-bs-toggle="pill" data-bs-target="#v-pills-l3-bgp-global-dev2" type="button" role="tab" aria-controls="v-pills-l3-bgp-global-dev2" aria-selected="true">BGP Global</button>
+                    <button class="nav-link" id="v-pills-l3-bgp-addr-tab-dev2" data-bs-toggle="pill" data-bs-target="#v-pills-l3-bgp-addr-dev2" type="button" role="tab" aria-controls="v-pills-l3-bgp-addr-dev2" aria-selected="true">BGP Address</button>
+                    <button class="nav-link" id="v-pills-l3-ospf-tab-dev2" data-bs-toggle="pill" data-bs-target="#v-pills-l3-ospf-dev2" type="button" role="tab" aria-controls="v-pills-l3-ospf-dev2" aria-selected="true">OSPF Global</button>
+                    <button class="nav-link" id="v-pills-l3-interfaces-tab-dev2" data-bs-toggle="pill" data-bs-target="#v-pills-l3-interfaces-dev2" type="button" role="tab" aria-controls="v-pills-l3-interfaces-dev2" aria-selected="true">Interfaces</button>
+                  </div>
+                  <div class="tab-content  tab-details" id="v-pills-layer-tabContent">
+                    <div class="tab-pane fade show active" id="v-pills-l3-lacp-dev2" role="tabpanel" aria-labelledby="v-pills-l3-lacp-dev2">
+                      <div class="table-scrollable">
+                        <table class="table table-striped table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>System Priority</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>LACP not configured </td>
+        </tr>
+    </tbody>
+</table>
+ 
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="v-pills-l3-static-routes-dev2" role="tabpanel" aria-labelledby="v-pills-l3-static-routes-dev2">
+                      <div class="table-scrollable">
+                        <table class="table table-striped table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>VRF</th>
+            <th>Address-Family</th>
+            <th>Route</th>
+            <th>Interface</th>
+            <th>Next-Hop Address</th>
+            <th>Global</th>
+        </tr>
+    </thead>
+    <tbody>
+<tr>
+    <td>N/A</td>
+<td>ipv4</td>
+<td>0.0.0.0/0</td>
+<td>GigabitEthernet1</td>
+<td>10.10.20.254</td>
+<td>N/A</td>
+<td>GigabitEthernet3</td>
+<td>N/A</td>
+<td>N/A</td>
+        </tr>
+    </tbody>
+</table>
+ 
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="v-pills-l3-bgp-global-dev2" role="tabpanel" aria-labelledby="v-pills-l3-bgp-global-dev2">
+                      <div class="table-scrollable">
+                        BGP is not configured on this device
+ 
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="v-pills-l3-bgp-addr-dev2" role="tabpanel" aria-labelledby="v-pills-l3-bgp-addr-dev2">
+                      <div class="table-scrollable">
+                        No BGP information available
+ 
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="v-pills-l3-ospf-dev2" role="tabpanel" aria-labelledby="v-pills-l3-ospf-dev2">
+                      <div class="table-scrollable">
+                        No OSPF information available
+ 
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="v-pills-l3-interfaces-dev2" role="tabpanel" aria-labelledby="v-pills-l3-interfaces-dev2">
+                      <div class="table-scrollable">
+                        <table class="table table-striped table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>Interface Name</th>
+            <th>IPv4</th>
+            <th>IPv6</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>GigabitEthernet1</td>
+            <td>
+10.10.20.48/24
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet2</td>
+            <td>
+10.255.255.2/24
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet3</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Loopback1</td>
+            <td>
+11.11.11.11/32
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Loopback42</td>
+            <td>
+192.168.0.1/24
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Loopback55</td>
+            <td>
+1.2.3.4/32
+            </td>
+            <td>
+            </td>
+        </tr>
+    </tbody>
+</table>
+ 
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+                  <div class="row devices-row">
+        <div class="device-col text-center col-xs-12 col-sm-3">
+          <h5>ansible-cisco.iosxr.iosxr</h5>
+          <table class="table table-striped table-bordered table-sm">
+            <tbody>
+              <tr>
+                <td>Platform</td>
+                <td>iosxr</td>
+              </tr>
+              <tr>
+                <td>Version</td>
+                <td>7.3.2</td>
+              </tr>
+              <tr>
+                <td>Model</td>
+                <td>IOS-XRv 9000</td>
+              </tr>
+              <tr>
+                <td>Serial Number</td>
+                <td>86E4A261046</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="accordion accordion-flush" id="accordion-layers-3" style="margin-bottom: 8px;">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="accordion-layers-3-heading-1">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accordion-layers-3-collapse-1" aria-expanded="false" aria-controls="accordion-layers-3-collapse-1">
+                  Ansible Facts
+                </button>
+              </h2>
+              <div id="accordion-layers-3-collapse-1" class="accordion-collapse collapse" aria-labelledby="accordion-layers-3-heading-1" data-bs-parent="#accordion-layers-3">
+                <div class="accordion-body">
+                  <table class="table table-striped table-bordered table-sm">
+                    <tbody>
+                      <tr>
+                        <td>User</td>
+                        <td>admin</td>
+                      </tr>
+                      <tr>
+                        <td>Transport</td>
+                        <td>cliconf</td>
+                      </tr>
+                      <tr>
+                        <td>Groups</td>
+                        <td><span class="badge badge-info">iosxr</span><span class="badge badge-info">routers</span></td>
+                      </tr>
+                      <tr>
+                        <td>Python</td>
+                        <td>3.11.5</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="device-col col-xs-12 col-sm-9">
+          <div class="tab-group-wrapper d-flex align-items-start">
+            <div class="nav flex-column nav-pills v-pills-tab" id="v-pills-tab-dev3" role="tablist" aria-orientation="vertical">
+              <button class="nav-link active" id="v-pills-layer-1-tab-dev3" data-bs-toggle="pill" data-bs-target="#v-pills-layer-1-dev3" type="button" role="tab" aria-controls="v-pills-layer-1-dev3" aria-selected="true">Layer 1</button>
+              <button class="nav-link" id="v-pills-layer-2-tab-dev3" data-bs-toggle="pill" data-bs-target="#v-pills-layer-2-dev3" type="button" role="tab" aria-controls="v-pills-layer-2-dev3" aria-selected="false">Layer 2</button>
+              <button class="nav-link" id="v-pills-layer-3-tab-dev3" data-bs-toggle="pill" data-bs-target="#v-pills-layer-3-dev3" type="button" role="tab" aria-controls="v-pills-layer-3-dev3" aria-selected="false">Layer 3</button>
+            </div>
+            <div class="tab-content" id="v-pills-tabContent-dev3">
+              <div class="tab-pane fade show active" id="v-pills-layer-1-dev3" role="tabpanel" aria-labelledby="v-pills-layer-1-dev3">
+                <div class="tab-group-layer d-flex align-items-start">
+                  <div class="nav flex-column nav-pills layer-tab" id="v-pills-l1-tab-dev3" role="tablist" aria-orientation="vertical">
+                    <button class="nav-link active" id="v-pills-l1-interfaces-tab-dev3" data-bs-toggle="pill" data-bs-target="#v-pills-l1-interfaces" type="button" role="tab" aria-controls="v-pills-l1-interfaces-dev3" aria-selected="true">Interfaces</button>
+                  </div>
+                  <div class="tab-content tab-details" id="v-pills-layer-tabContent-dev3">
+                    <div class="tab-pane fade show active" id="v-pills-l1-interfaces-dev3" role="tabpanel" aria-labelledby="v-pills-l1-interfaces-dev3">
+                      <div class="table-scrollable">
+                      <table class="table table-striped table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>Interface Name</th>
+            <th>Description</th>
+            <th>Duplex</th>
+            <th>Enabled</th>
+            <th>MTU</th>
+            <th>Speed</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Loopback0</td>
+            <td>none</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Loopback99</td>
+            <td>THIS IS A TEST INTEFACE</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Loopback100</td>
+            <td>New Description</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Loopback101</td>
+            <td>New Description Update</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Loopback102</td>
+            <td>pick me</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Loopback103</td>
+            <td>none</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Loopback104</td>
+            <td>none</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Loopback400</td>
+            <td>none</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Loopback555</td>
+            <td>PRUEBA_KV</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>MgmtEth0/RP0/CPU0/0</td>
+            <td>none</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/0</td>
+            <td>none</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/1</td>
+            <td>TESTING PYTHON SCRIPT v2</td>
+            <td>default</td>
+            <td>False</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/2</td>
+            <td>TESTING PYTHON SCRIPT V3</td>
+            <td>default</td>
+            <td>False</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/3</td>
+            <td>test</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/4</td>
+            <td>none</td>
+            <td>default</td>
+            <td>False</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/5</td>
+            <td>none</td>
+            <td>default</td>
+            <td>False</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/6</td>
+            <td>none</td>
+            <td>default</td>
+            <td>False</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+    </tbody>
+</table>
+ 
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="v-pills-layer-2-dev3" role="tabpanel" aria-labelledby="v-pills-layer-2-dev3">
+                <div class="tab-group-layer d-flex align-items-start">
+                  <div class="nav flex-column nav-pills layer-tab" id="v-pills-l2-tab-dev3" role="tablist" aria-orientation="vertical">
+                    <button class="nav-link active" id="v-pills-l2-vlans-tab-dev3" data-bs-toggle="pill" data-bs-target="#v-pills-l2-vlans-dev3" type="button" role="tab" aria-controls="v-pills-l2-vlans-dev3" aria-selected="true">VLANs</button>
+                    <button class="nav-link" id="v-pills-l2-lldp-tab-dev3" data-bs-toggle="pill" data-bs-target="#v-pills-l2-lldp-dev3" type="button" role="tab" aria-controls="v-pills-l2-lldp-dev3" aria-selected="true">LLDP</button>
+                    <button class="nav-link" id="v-pills-l2-interfaces-tab-dev3" data-bs-toggle="pill" data-bs-target="#v-pills-l2-interfaces-dev3" type="button" role="tab" aria-controls="v-pills-l2-interfaces-dev3" aria-selected="true">Interfaces</button>
+                  </div>
+                  <div class="tab-content  tab-details" id="v-pills-layer-tabContent-dev3">
+                    <div class="tab-pane fade show active" id="v-pills-l2-vlans-dev3" role="tabpanel" aria-labelledby="v-pills-l2-vlans-dev3">
+                      <div class="table-scrollable">
+                        No VLAN information available
+ 
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="v-pills-l2-lldp-dev3" role="tabpanel" aria-labelledby="v-pills-l2-lldp-dev3">
+                      <div class="table-scrollable">
+                        <table class="table table-striped table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>vlan_id</th>
+            <th>Name</th>
+            <th>state</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>GigabitEthernet0/0/0/0</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/1</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/2</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/3</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/4</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/5</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/6</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+    </tbody>
+</table>
+ 
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="v-pills-l2-interfaces-dev3" role="tabpanel" aria-labelledby="v-pills-l2-interfaces-dev3">
+                      <div class="table-scrollable">
+                        <table class="table table-striped table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Mode</th>
+            <th>Access VLAN</th>
+            <th>Trunk Native VLAN</th>
+            <th>Trunk Allowed VLANs</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Loopback0</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Loopback99</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Loopback100</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Loopback101</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Loopback102</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Loopback103</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Loopback104</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Loopback400</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Loopback555</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>MgmtEth0/RP0/CPU0/0</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/0</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/1</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/2</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/3</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/4</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/5</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/6</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+    </tbody>
+</table>
+ 
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="v-pills-layer-3-dev3" role="tabpanel" aria-labelledby="v-pills-layer-3-dev3">
+                <div class="tab-group-layer d-flex align-items-start">
+                  <div class="nav flex-column nav-pills layer-tab" id="v-pills-l3-tab-dev3" role="tablist" aria-orientation="vertical">
+                    <button class="nav-link active" id="v-pills-l3-lacp-tab-dev3" data-bs-toggle="pill" data-bs-target="#v-pills-l3-lacp-dev3" type="button" role="tab" aria-controls="v-pills-l3-lacp-dev3" aria-selected="true">LACP</button>
+                    <button class="nav-link" id="v-pills-l3-static-routes-tab-dev3" data-bs-toggle="pill" data-bs-target="#v-pills-l3-static-routes-dev3" type="button" role="tab" aria-controls="v-pills-l3-static-routes-dev3" aria-selected="true">Static Routes</button>
+                    <button class="nav-link" id="v-pills-l3-bgp-global-tab-dev3" data-bs-toggle="pill" data-bs-target="#v-pills-l3-bgp-global-dev3" type="button" role="tab" aria-controls="v-pills-l3-bgp-global-dev3" aria-selected="true">BGP Global</button>
+                    <button class="nav-link" id="v-pills-l3-bgp-addr-tab-dev3" data-bs-toggle="pill" data-bs-target="#v-pills-l3-bgp-addr-dev3" type="button" role="tab" aria-controls="v-pills-l3-bgp-addr-dev3" aria-selected="true">BGP Address</button>
+                    <button class="nav-link" id="v-pills-l3-ospf-tab-dev3" data-bs-toggle="pill" data-bs-target="#v-pills-l3-ospf-dev3" type="button" role="tab" aria-controls="v-pills-l3-ospf-dev3" aria-selected="true">OSPF Global</button>
+                    <button class="nav-link" id="v-pills-l3-interfaces-tab-dev3" data-bs-toggle="pill" data-bs-target="#v-pills-l3-interfaces-dev3" type="button" role="tab" aria-controls="v-pills-l3-interfaces-dev3" aria-selected="true">Interfaces</button>
+                  </div>
+                  <div class="tab-content  tab-details" id="v-pills-layer-tabContent">
+                    <div class="tab-pane fade show active" id="v-pills-l3-lacp-dev3" role="tabpanel" aria-labelledby="v-pills-l3-lacp-dev3">
+                      <div class="table-scrollable">
+                        LACP is not configured on this device
+ 
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="v-pills-l3-static-routes-dev3" role="tabpanel" aria-labelledby="v-pills-l3-static-routes-dev3">
+                      <div class="table-scrollable">
+                        <table class="table table-striped table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>VRF</th>
+            <th>Address-Family</th>
+            <th>Route</th>
+            <th>Interface</th>
+            <th>Next-Hop Address</th>
+            <th>Global</th>
+        </tr>
+    </thead>
+    <tbody>
+<tr>
+    <td>N/A</td>
+<td>ipv4</td>
+<td>0.0.0.0/0</td>
+<td>N/A</td>
+<td>10.10.20.254</td>
+<td>N/A</td>
+<td>MgmtEth0</td>
+<td>10.10.20.254</td>
+<td>N/A</td>
+        </tr>
+    </tbody>
+</table>
+ 
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="v-pills-l3-bgp-global-dev3" role="tabpanel" aria-labelledby="v-pills-l3-bgp-global-dev3">
+                      <div class="table-scrollable">
+                        <table class="table table-striped table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>ASN</th>
+            <th>Router ID</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>6</td>
+            <td>Not Configured</td>
+        </tr>
+    </tbody>
+</table>
+ 
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="v-pills-l3-bgp-addr-dev3" role="tabpanel" aria-labelledby="v-pills-l3-bgp-addr-dev3">
+                      <div class="table-scrollable">
+                        No BGP information available
+ 
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="v-pills-l3-ospf-dev3" role="tabpanel" aria-labelledby="v-pills-l3-ospf-dev3">
+                      <div class="table-scrollable">
+                        No OSPF information available
+ 
+                      </div>
+                    </div>
+                    <div class="tab-pane fade" id="v-pills-l3-interfaces-dev3" role="tabpanel" aria-labelledby="v-pills-l3-interfaces-dev3">
+                      <div class="table-scrollable">
+                        <table class="table table-striped table-bordered table-sm">
+    <thead>
+        <tr>
+            <th>Interface Name</th>
+            <th>IPv4</th>
+            <th>IPv6</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Loopback0</td>
+            <td>
+210.1.1.1/32
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Loopback99</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Loopback100</td>
+            <td>
+1.1.1.100/32
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Loopback101</td>
+            <td>
+10.100.11.1/32
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Loopback102</td>
+            <td>
+10.100.11.2/32
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Loopback103</td>
+            <td>
+10.100.11.3/32
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Loopback104</td>
+            <td>
+10.100.11.4/32
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Loopback400</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>Loopback555</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>MgmtEth0/RP0/CPU0/0</td>
+            <td>
+10.10.20.175/24
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/0</td>
+            <td>
+10.10.10.1/24
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/1</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/2</td>
+            <td>
+1.1.1.1/24
+            </td>
+            <td>
+121:121::1/64
+            </td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/3</td>
+            <td>
+172.16.1.1/24
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/4</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/5</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/6</td>
+            <td>
+            </td>
+            <td>
+            </td>
+        </tr>
+    </tbody>
+</table>
+ 
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+          </div>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"51607d023ffd480b90357e900d3669dc","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

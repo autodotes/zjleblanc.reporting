@@ -1,0 +1,30 @@
+title = "zjleblanc.reporting"
+
+[extend]
+useDefault = true
+
+# Cloudflare Web Analytics injects a public beacon token into scraped HTML.
+# Match the line so generic-api-key does not flag that site token.
+[[allowlists]]
+description = "Cloudflare Web Analytics beacon (public site token)"
+regexTarget = "line"
+regexes = [
+  '''data-cf-beacon=['"]\{[^'"]*"token":"[0-9a-f]{32}"''',
+  '''static\.cloudflareinsights\.com/beacon\.min\.js''',
+]
+
+# Demo facts reports embed SSH *host public* keys (not private keys).
+[[allowlists]]
+description = "Ansible SSH host public keys in demo facts HTML"
+regexTarget = "line"
+regexes = [
+  '''(?:ansible_)?ssh_host_key_(?:dsa|rsa|ecdsa|ed25519)_public''',
+]
+
+# Cisco DevNet sandbox SNMP auth hashes in the networking interactive demo.
+[[allowlists]]
+description = "Fake DevNet sandbox SNMP passwords in interactive_report.html"
+regexTarget = "line"
+regexes = [
+  '''"localized_key":\s*true,\s*"password":\s*"0x[0-9a-f]+".*"privacy_password":\s*"0x[0-9a-f]+"''',
+]

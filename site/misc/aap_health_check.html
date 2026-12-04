@@ -1,0 +1,246 @@
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+        <title>Ansible Automation Platform Status</title>
+        <meta name="description" content="Ansible Automation Platform status report based on health check endpoints">
+        <meta name="author" content="Zachary LeBlanc">
+
+        <meta property="og:title" content="Ansible Automation Platform Status">
+        <meta property="og:type" content="website">
+        <meta property="og:description" content="Ansible Automation Platform status report based on health check endpoints">
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+        <style>
+            .wrapper { margin: 20px; }
+            #donut-wrapper { max-height: 300px; display: flex; justify-content: center; align-items: center; }
+            .fancySearchRow input { padding: 5px; margin: 10px 0px; }
+            #facts-modal .modal-dialog { max-width: 100%; margin: 20px; }
+            .table td.facts-col { padding: .5rem .75rem }
+            .btn-facts { padding: 2px 4px; }
+            @media print { .skip-print { visibility: hidden; } }
+        </style>
+    </head>
+    <body>
+        <nav class="navbar navbar-light bg-light justify-content-between">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">
+                <span>Ansible Automation Platform Status</span>
+                </a>
+                <span class="navbar-text" style="color: grey">
+                <i>Based on health check performed at 2025-07-22 @ 20:25:00</i>
+                </span>
+            </div>
+        </nav>
+        <div class="wrapper">
+                    <div id="gateway">
+            <h5>Gateway</h5>
+                        <table id="gateway-table" class="table table-striped">
+                <tbody>
+                                                    <tr>
+                    <td>status</td>
+                                        <td>✅</td>
+                                      </tr>
+                                                    <tr>
+                    <td>version</td>
+                                        <td>2.5</td>
+                                      </tr>
+                                                    <tr>
+                    <td>pong</td>
+                                        <td>2025-07-22 18:18:33.140607</td>
+                                      </tr>
+                                                    <tr>
+                    <td>db_connected</td>
+                                        <td>✅</td>
+                                      </tr>
+                                                    <tr>
+                    <td>proxy_connected</td>
+                                        <td>✅</td>
+                                      </tr>
+                                </tbody>
+            </table>
+            <h5>
+              Gateway
+              <small class="text-muted">| Services</small>
+            </h5>
+            <table id="gateway-services-table" class="table table-striped">
+              <thead>
+                  <tr>
+                      <th>Name</th>
+                      <th>Status</th>
+                      <th>Nodes</th>
+                  </tr>
+              </thead>
+              <tbody>
+                              <tr>
+                  <td>hub</td>
+                                    <td>✅</td>
+                                    <td>
+                                            <ul class="list-unstyled" style="margin-bottom: 0;">
+                                                <li>ansible.autodotes.com:8444
+                          <span style="margin-left: 12px">✅</span>
+                        </li>
+                                              </ul>
+                                        </td>
+                </tr>
+                              <tr>
+                  <td>controller</td>
+                                    <td>✅</td>
+                                    <td>
+                                            <ul class="list-unstyled" style="margin-bottom: 0;">
+                                                <li>ansible.autodotes.com:8443
+                          <span style="margin-left: 12px">✅</span>
+                        </li>
+                                              </ul>
+                                        </td>
+                </tr>
+                              <tr>
+                  <td>eda</td>
+                                    <td>✅</td>
+                                    <td>
+                                            <ul class="list-unstyled" style="margin-bottom: 0;">
+                                                <li>ansible.autodotes.com:8445
+                          <span style="margin-left: 12px">✅</span>
+                        </li>
+                                              </ul>
+                                        </td>
+                </tr>
+                              <tr>
+                  <td>redis</td>
+                                    <td>✅</td>
+                                    <td>
+                                            <span style="font-style: italic;">Not applicable</span>
+                                        </td>
+                </tr>
+                            </tbody>
+            </table>
+             <!-- gateway_success -->
+          </div>
+           <!-- gateway_host -->
+                    <div id="controller">
+            <h5>Controller</h5>
+                        <p>Active Node 
+              <strong>ansible.autodotes.com</strong> 
+              running 
+              <strong>4.6.16</strong>
+            </p>
+            <h5>
+              Controller
+              <small class="text-muted">| Instance Groups</small>
+            </h5>
+              <table id="controller-instance-groups-table" class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Capacity</th>
+                        <th>Instances</th>
+                    </tr>
+                </thead>
+              <tbody>
+                              <tr>
+                  <td>controlplane</td>
+                  <td>138</td>
+                  <td>
+                                            <ul class="list-unstyled" style="margin-bottom: 0;">
+                                                <li>ansible.autodotes.com (hybrid) capacity=138</li>
+                                              </ul>
+                                        </td>
+                </tr>
+                              <tr>
+                  <td>default</td>
+                  <td>138</td>
+                  <td>
+                                            <ul class="list-unstyled" style="margin-bottom: 0;">
+                                                <li>ansible.autodotes.com (hybrid) capacity=138</li>
+                                              </ul>
+                                        </td>
+                </tr>
+                            </tbody>
+            </table>
+             <!-- controller_success -->
+          </div>
+           <!-- controller_host -->
+                    <div id="pah">
+            <h5>Private Automation Hub</h5>
+                          <table id="pah-table" class="table table-striped">
+                <tbody>
+                  <tr>
+                    <td>database connection</td>
+                                        <td>✅</td>
+                                      </tr>
+                  <tr>
+                    <td>redis connection</td>
+                                        <td>✅</td>
+                                      </tr>
+                  <tr>
+                    <td>storage</td>
+                    <td>37.66 GB out of 43.23 GB used
+                                            <span style="color: #ee0000">(12% free)</span>
+                                          </td>
+                  </tr>
+                </tbody>
+            </table>
+            <h5>
+              Private Automation Hub
+              <small class="text-muted">| Components</small>
+            </h5>
+            <table id="pah-components-table" class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Package</th>
+                        <th>Module</th>
+                        <th>Version</th>
+                    </tr>
+                </thead>
+              <tbody>
+                              <tr>
+                  <td>core</td>
+                  <td>pulpcore</td>
+                  <td>pulpcore.app</td>
+                  <td>3.49.42</td>
+                </tr>
+                              <tr>
+                  <td>galaxy</td>
+                  <td>galaxy-ng</td>
+                  <td>galaxy_ng.app</td>
+                  <td>4.10.5</td>
+                </tr>
+                              <tr>
+                  <td>ansible</td>
+                  <td>pulp-ansible</td>
+                  <td>pulp_ansible.app</td>
+                  <td>0.25.1</td>
+                </tr>
+                              <tr>
+                  <td>container</td>
+                  <td>pulp-container</td>
+                  <td>pulp_container.app</td>
+                  <td>2.19.3</td>
+                </tr>
+                              <tr>
+                  <td>certguard</td>
+                  <td>pulpcore</td>
+                  <td>pulp_certguard.app</td>
+                  <td>3.49.42</td>
+                </tr>
+                              <tr>
+                  <td>file</td>
+                  <td>pulpcore</td>
+                  <td>pulp_file.app</td>
+                  <td>3.49.42</td>
+                </tr>
+                            </tbody>
+            </table>
+             <!-- pah_success -->
+          </div>
+           <!-- pah_host -->
+        </div>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/js/bootstrap.min.js"></script>
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"51607d023ffd480b90357e900d3669dc","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

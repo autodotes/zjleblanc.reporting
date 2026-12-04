@@ -1,0 +1,2028 @@
+<html lang="en">
+    <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+      <title>Ansible dnf Patch Report</title>
+      <meta name="description" content="Ansible dnf (or yum) patching report with pre and post check information">
+      <meta name="author" content="Zachary LeBlanc">
+
+      <meta property="og:title" content="Ansible dnf Patch Report">
+      <meta property="og:type" content="website">
+      <meta property="og:description" content="Ansible dnf (or yum) patching report with pre and post check information">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/default.min.css">
+
+      <style>
+        .link-info { color: rgb(55, 163, 163) !important; text-decoration-color: rgb(55, 163, 163) !important }
+        .link-info:hover { color:  rgb(20, 120, 120) !important; text-decoration-color:  rgb(20, 120, 120) !important }
+        .report-container { margin: 8px 16px;}
+        .report-container #host-select-container p { font-weight: 500; margin-bottom: 0; margin-left: 4px; font-size: 14px; color: #147878 } 
+        .report-container #host-select-container select { width: fit-content; border-color: #14787860; } 
+        .report-container #host-select-container select:focus { border-color: #147878; box-shadow: 0 0 0 .25rem #14787820 }
+        .report-container .text-bold { font-weight: bold }
+        .report-container p.pkg-name { margin-right: 12px }
+        .report-container .text-danger { color: #5f0000 }
+        .report-container .text-success { color: #204d00 }
+        .report-container .metadata-col { display: flex; justify-content: center }
+        .report-container .patch-col { display: flex; justify-content: center; gap: 8px }
+        .report-container .patch-wrapper h5 { font-size: 16px; font-weight: 400; margin-bottom: .75rem; margin-left: 4px; }
+        .report-container .report-header { font-weight: 400; margin-top: 1rem; margin-bottom: 0; color: #147878}
+        .report-container .report-header#patch-header { margin-top: 2rem; margin-bottom: -.4rem }
+      </style>
+    </head>
+    <body>
+      <nav class="navbar navbar-light bg-light justify-content-between">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">
+            <svg alt="" width="30" height="24" class="d-inline-block align-text-top" style="isolation:isolate" viewBox="0 0 194 148" width="194pt" height="148pt"><defs><clipPath id="_clipPath_d3mLhlIU9h8BLhy63FXSL7Ga261TcnSw"><rect width="194" height="148"/></clipPath></defs><g clip-path="url(#_clipPath_d3mLhlIU9h8BLhy63FXSL7Ga261TcnSw)"><path d=" M 129 85 C 141.51 85 159.61 82.42 159.61 67.54 C 159.647 66.392 159.543 65.243 159.3 64.12 L 151.85 31.76 C 150.13 24.64 148.62 21.41 136.12 15.16 C 126.39 10.19 105.26 2 99 2 C 93.18 2 91.45 9.54 84.55 9.54 C 77.87 9.54 72.91 3.94 66.66 3.94 C 60.66 3.94 56.75 8.03 53.73 16.44 C 53.73 16.44 45.32 40.16 44.24 43.6 C 44.062 44.231 43.981 44.885 44 45.54 C 44 54.76 80.33 85 129 85 Z  M 161.55 73.58 C 163.28 81.77 163.28 82.63 163.28 83.71 C 163.28 97.71 147.54 105.48 126.85 105.48 C 80 105.47 39.08 78.1 39.08 60 C 39.077 57.479 39.591 54.985 40.59 52.67 C 23.77 53.52 2 56.54 2 75.72 C 2 107.2 76.59 146 135.65 146 C 180.93 146 192.35 125.52 192.35 109.35 C 192.35 96.63 181.35 82.19 161.52 73.57" fill="rgb(238,0,0)"/><path d=" M 161.52 73.57 C 163.25 81.76 163.25 82.62 163.25 83.7 C 163.25 97.7 147.51 105.47 126.82 105.47 C 80 105.47 39.08 78.1 39.08 60 C 39.077 57.479 39.591 54.985 40.59 52.67 L 44.25 43.61 C 44.069 44.237 43.985 44.888 44 45.54 C 44 54.76 80.33 85 129 85 C 141.51 85 159.61 82.42 159.61 67.54 C 159.647 66.392 159.543 65.243 159.3 64.12 L 161.52 73.57 Z " fill="rgb(0,0,0)"/></g></svg>
+            <span style="margin-left: 4px">Ansible dnf Patch Report</span>
+          </a>
+          <span class="navbar-text" style="color: grey">
+            <i>Data gathered by zjleblanc.utils.linux_patch on 2024-06-11 @ 01:47:46</i>
+          </span>
+        </div>
+      </nav>
+      <div class="report-container">
+                <h4 class="report-header">Host Facts</h4>
+                <hr class="report-divider">
+                        <div id="host-report-ec2-18-119-123-76.us-east-2.compute.amazonaws.com" class="host-report">
+                  <div class="row metadata-row">
+                        <div class="col-xs-6 col-sm-3 metadata-col">
+              <div class="card" style="width: 18rem;">
+                <div class="card-body">
+                  <h5 class="card-title">ec2-18-119-123-76.us-east-2.compute.amazonaws.com</h5>
+                  <h6 class="card-subtitle mb-2 text-muted">inventory_hostname</h6>
+                </div>
+              </div>
+            </div>
+                        <div class="col-xs-6 col-sm-3 metadata-col">
+              <div class="card" style="width: 18rem;">
+                <div class="card-body">
+                  <h5 class="card-title">RedHat</h5>
+                  <h6 class="card-subtitle mb-2 text-muted">ansible_distribution</h6>
+                </div>
+              </div>
+            </div>
+                        <div class="col-xs-6 col-sm-3 metadata-col">
+              <div class="card" style="width: 18rem;">
+                <div class="card-body">
+                  <h5 class="card-title">8.6</h5>
+                  <h6 class="card-subtitle mb-2 text-muted">ansible_distribution_version</h6>
+                </div>
+              </div>
+            </div>
+                        <div class="col-xs-6 col-sm-3 metadata-col">
+              <div class="card" style="width: 18rem;">
+                <div class="card-body">
+                  <h5 class="card-title">dnf</h5>
+                  <h6 class="card-subtitle mb-2 text-muted">ansible_pkg_mgr</h6>
+                </div>
+              </div>
+            </div>
+                      </div>
+          <h4 id="patch-header" class="report-header">Patch Results</h4>
+          <hr class="report-divider">
+          <div class="row patch-row">
+            <div class="col-xs-12 col-sm-4 patch-col installed-col">
+              <div class="patch-wrapper" id="installed-wrapper">
+                <h5>Package Updates</h5>
+                <ul class="list-group">
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">bind-export-libs-32</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">9.11.36-3</span> ->
+                        <span class="text-success">9.11.36-14</span>
+                      </p>
+                      <small class="text-muted">el8_10</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">binutils</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.30-117</span> ->
+                        <span class="text-success">2.30-119.el8_8</span>
+                      </p>
+                      <small class="text-muted">2</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">c-ares</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.13.0-6</span> ->
+                        <span class="text-success">1.13.0-9.el8_9</span>
+                      </p>
+                      <small class="text-muted">1</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">cloud-init</p>
+                      <small>noarch</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">21.1-15</span> ->
+                        <span class="text-success">23.1.1-10</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">curl</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">7.61.1-22</span> ->
+                        <span class="text-success">7.61.1-33.el8_9</span>
+                      </p>
+                      <small class="text-muted">5</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">dbus-1</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.12.8-18</span> ->
+                        <span class="text-success">1.12.8-24.el8_8</span>
+                      </p>
+                      <small class="text-muted">1</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">dbus-common-1</p>
+                      <small>noarch</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.12.8-18</span> ->
+                        <span class="text-success">1.12.8-24.el8_8</span>
+                      </p>
+                      <small class="text-muted">1</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">dbus-daemon-1</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.12.8-18</span> ->
+                        <span class="text-success">1.12.8-24.el8_8</span>
+                      </p>
+                      <small class="text-muted">1</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">dbus-libs-1</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.12.8-18</span> ->
+                        <span class="text-success">1.12.8-24.el8_8</span>
+                      </p>
+                      <small class="text-muted">1</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">dbus-tools-1</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.12.8-18</span> ->
+                        <span class="text-success">1.12.8-24.el8_8</span>
+                      </p>
+                      <small class="text-muted">1</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">dhcp-client-12</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">4.3.6-47</span> ->
+                        <span class="text-success">4.3.6-50</span>
+                      </p>
+                      <small class="text-muted">el8_10</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">dhcp-common-12</p>
+                      <small>noarch</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">4.3.6-47</span> ->
+                        <span class="text-success">4.3.6-50</span>
+                      </p>
+                      <small class="text-muted">el8_10</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">dhcp-libs-12</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">4.3.6-47</span> ->
+                        <span class="text-success">4.3.6-50</span>
+                      </p>
+                      <small class="text-muted">el8_10</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">dmidecode-1</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">3.3-4</span> ->
+                        <span class="text-success">3.3-4.el8_8</span>
+                      </p>
+                      <small class="text-muted">1</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">dnf-plugin-subscription-manager</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.28.29-3</span> ->
+                        <span class="text-success">1.28.36-3</span>
+                      </p>
+                      <small class="text-muted">el8_8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">e2fsprogs</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.45.6-4</span> ->
+                        <span class="text-success">1.45.6-5</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">e2fsprogs-libs</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.45.6-4</span> ->
+                        <span class="text-success">1.45.6-5</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">expat</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.2.5-8</span> ->
+                        <span class="text-success">2.2.5-11.el8_9</span>
+                      </p>
+                      <small class="text-muted">1</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">freetype</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.9.1-4.el8_3</span> ->
+                        <span class="text-success">2.9.1-9</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">gdisk</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.0.3-9</span> ->
+                        <span class="text-success">1.0.3-11</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">glib2</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.56.4-158</span> ->
+                        <span class="text-success">2.56.4-159</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">glibc</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.28-189.1</span> ->
+                        <span class="text-success">2.28-251.el8_10</span>
+                      </p>
+                      <small class="text-muted">2</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">glibc-all-langpacks</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.28-189.1</span> ->
+                        <span class="text-success">2.28-251.el8_10</span>
+                      </p>
+                      <small class="text-muted">2</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">glibc-common</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.28-189.1</span> ->
+                        <span class="text-success">2.28-251.el8_10</span>
+                      </p>
+                      <small class="text-muted">2</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">glibc-devel</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.28-189.1</span> ->
+                        <span class="text-success">2.28-251.el8_10</span>
+                      </p>
+                      <small class="text-muted">2</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">glibc-gconv-extra</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.28-189.1</span> ->
+                        <span class="text-success">2.28-251.el8_10</span>
+                      </p>
+                      <small class="text-muted">2</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">glibc-headers</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.28-189.1</span> ->
+                        <span class="text-success">2.28-251.el8_10</span>
+                      </p>
+                      <small class="text-muted">2</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">glibc-langpack-en</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.28-189.1</span> ->
+                        <span class="text-success">2.28-251.el8_10</span>
+                      </p>
+                      <small class="text-muted">2</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">gmp-1</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">6.1.2-10</span> ->
+                        <span class="text-success">6.1.2-11</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">gnupg2</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.2.20-2</span> ->
+                        <span class="text-success">2.2.20-3</span>
+                      </p>
+                      <small class="text-muted">el8_6</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">gnupg2-smime</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.2.20-2</span> ->
+                        <span class="text-success">2.2.20-3</span>
+                      </p>
+                      <small class="text-muted">el8_6</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">gnutls</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">3.6.16-4</span> ->
+                        <span class="text-success">3.6.16-8.el8_9</span>
+                      </p>
+                      <small class="text-muted">3</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">grub2-common-1</p>
+                      <small>noarch</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.02-123</span> ->
+                        <span class="text-success">2.02-156</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">grub2-pc-1</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.02-123</span> ->
+                        <span class="text-success">2.02-156</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">grub2-pc-modules-1</p>
+                      <small>noarch</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.02-123</span> ->
+                        <span class="text-success">2.02-156</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">grub2-tools-1</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.02-123</span> ->
+                        <span class="text-success">2.02-156</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">grub2-tools-extra-1</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.02-123</span> ->
+                        <span class="text-success">2.02-156</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">grub2-tools-minimal-1</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.02-123</span> ->
+                        <span class="text-success">2.02-156</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">insights-client</p>
+                      <small>noarch</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">3.1.7-5</span> ->
+                        <span class="text-success">3.2.2-1</span>
+                      </p>
+                      <small class="text-muted">el8_8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">kernel-headers</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">4.18.0-425.3.1</span> ->
+                        <span class="text-success">4.18.0-553.5.1</span>
+                      </p>
+                      <small class="text-muted">el8_10</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">kernel-tools</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">4.18.0-372.9.1</span> ->
+                        <span class="text-success">4.18.0-553.5.1</span>
+                      </p>
+                      <small class="text-muted">el8_10</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">kernel-tools-libs</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">4.18.0-372.9.1</span> ->
+                        <span class="text-success">4.18.0-553.5.1</span>
+                      </p>
+                      <small class="text-muted">el8_10</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">kpartx</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">0.8.4-22</span> ->
+                        <span class="text-success">0.8.4-37</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">krb5-libs</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.18.2-14</span> ->
+                        <span class="text-success">1.18.2-27</span>
+                      </p>
+                      <small class="text-muted">el8_10</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">less</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">530-1</span> ->
+                        <span class="text-success">530-2</span>
+                      </p>
+                      <small class="text-muted">el8_9</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">libarchive</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">3.3.3-3</span> ->
+                        <span class="text-success">3.3.3-5</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">libcap</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.48-2</span> ->
+                        <span class="text-success">2.48-5</span>
+                      </p>
+                      <small class="text-muted">el8_8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">libcom_err</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.45.6-4</span> ->
+                        <span class="text-success">1.45.6-5</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">libcurl</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">7.61.1-22</span> ->
+                        <span class="text-success">7.61.1-33.el8_9</span>
+                      </p>
+                      <small class="text-muted">5</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">libfastjson</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">0.99.9-1</span> ->
+                        <span class="text-success">0.99.9-2</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">libgcrypt</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.8.5-6</span> ->
+                        <span class="text-success">1.8.5-7</span>
+                      </p>
+                      <small class="text-muted">el8_6</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">libksba</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.3.5-7</span> ->
+                        <span class="text-success">1.3.5-9</span>
+                      </p>
+                      <small class="text-muted">el8_7</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">libldb</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.4.1-1</span> ->
+                        <span class="text-success">2.5.2-2</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">libmaxminddb</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.2.0-10</span> ->
+                        <span class="text-success">1.2.0-10.el8_9</span>
+                      </p>
+                      <small class="text-muted">1</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">libnghttp2</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.33.0-3.el8_2</span> ->
+                        <span class="text-success">1.33.0-5</span>
+                      </p>
+                      <small class="text-muted">el8_8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">libss</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.45.6-4</span> ->
+                        <span class="text-success">1.45.6-5</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">libssh</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">0.9.6-3</span> ->
+                        <span class="text-success">0.9.6-14</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">libssh-config</p>
+                      <small>noarch</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">0.9.6-3</span> ->
+                        <span class="text-success">0.9.6-14</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">libsss_autofs</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.6.2-4</span> ->
+                        <span class="text-success">2.9.4-3</span>
+                      </p>
+                      <small class="text-muted">el8_10</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">libsss_certmap</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.6.2-4</span> ->
+                        <span class="text-success">2.9.4-3</span>
+                      </p>
+                      <small class="text-muted">el8_10</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">libsss_idmap</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.6.2-4</span> ->
+                        <span class="text-success">2.9.4-3</span>
+                      </p>
+                      <small class="text-muted">el8_10</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">libsss_nss_idmap</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.6.2-4</span> ->
+                        <span class="text-success">2.9.4-3</span>
+                      </p>
+                      <small class="text-muted">el8_10</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">libsss_sudo</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.6.2-4</span> ->
+                        <span class="text-success">2.9.4-3</span>
+                      </p>
+                      <small class="text-muted">el8_10</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">libtasn1</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">4.13-3</span> ->
+                        <span class="text-success">4.13-4</span>
+                      </p>
+                      <small class="text-muted">el8_7</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">libtdb</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.4.4-1</span> ->
+                        <span class="text-success">1.4.9-0</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">libtevent</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">0.11.0-0</span> ->
+                        <span class="text-success">0.16.0-0</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">libxml2</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.9.7-13</span> ->
+                        <span class="text-success">2.9.7-18.el8_10</span>
+                      </p>
+                      <small class="text-muted">1</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">linux-firmware</p>
+                      <small>noarch</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">20220210-107.git6342082c</span> ->
+                        <span class="text-success">20240111-121.gitb3132c18</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">ncurses</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">6.1-9.20180224</span> ->
+                        <span class="text-success">6.1-9.20180224.el8_8</span>
+                      </p>
+                      <small class="text-muted">1</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">ncurses-base</p>
+                      <small>noarch</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">6.1-9.20180224</span> ->
+                        <span class="text-success">6.1-9.20180224.el8_8</span>
+                      </p>
+                      <small class="text-muted">1</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">ncurses-libs</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">6.1-9.20180224</span> ->
+                        <span class="text-success">6.1-9.20180224.el8_8</span>
+                      </p>
+                      <small class="text-muted">1</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">openssh</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">8.0p1-13</span> ->
+                        <span class="text-success">8.0p1-24</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">openssh-clients</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">8.0p1-13</span> ->
+                        <span class="text-success">8.0p1-24</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">openssh-server</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">8.0p1-13</span> ->
+                        <span class="text-success">8.0p1-24</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">openssl-1</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.1.1k-6</span> ->
+                        <span class="text-success">1.1.1k-12</span>
+                      </p>
+                      <small class="text-muted">el8_9</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">openssl-libs-1</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.1.1k-6</span> ->
+                        <span class="text-success">1.1.1k-12</span>
+                      </p>
+                      <small class="text-muted">el8_9</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">pam</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.3.1-16</span> ->
+                        <span class="text-success">1.3.1-33</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">pcre2</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">10.32-2</span> ->
+                        <span class="text-success">10.32-3</span>
+                      </p>
+                      <small class="text-muted">el8_6</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">platform-python</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">3.6.8-45</span> ->
+                        <span class="text-success">3.6.8-62</span>
+                      </p>
+                      <small class="text-muted">el8_10</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">platform-python-pip</p>
+                      <small>noarch</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">9.0.3-22</span> ->
+                        <span class="text-success">9.0.3-23</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">platform-python-setuptools</p>
+                      <small>noarch</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">39.2.0-6</span> ->
+                        <span class="text-success">39.2.0-6.el8_7</span>
+                      </p>
+                      <small class="text-muted">1</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">procps-ng</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">3.3.15-6</span> ->
+                        <span class="text-success">3.3.15-14</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">python3-cffi</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.11.5-5</span> ->
+                        <span class="text-success">1.11.5-6</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">python3-cloud-what</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.28.29-3</span> ->
+                        <span class="text-success">1.28.36-3</span>
+                      </p>
+                      <small class="text-muted">el8_8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">python3-cryptography</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">3.2.1-5</span> ->
+                        <span class="text-success">3.2.1-6</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">python3-jinja2</p>
+                      <small>noarch</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.10.1-3</span> ->
+                        <span class="text-success">2.10.1-4</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">python3-libs</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">3.6.8-45</span> ->
+                        <span class="text-success">3.6.8-62</span>
+                      </p>
+                      <small class="text-muted">el8_10</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">python3-libxml2</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.9.7-13</span> ->
+                        <span class="text-success">2.9.7-18.el8_10</span>
+                      </p>
+                      <small class="text-muted">1</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">python3-perf</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">4.18.0-372.9.1</span> ->
+                        <span class="text-success">4.18.0-553.5.1</span>
+                      </p>
+                      <small class="text-muted">el8_10</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">python3-pip</p>
+                      <small>noarch</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">9.0.3-22</span> ->
+                        <span class="text-success">9.0.3-23</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">python3-pip-wheel</p>
+                      <small>noarch</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">9.0.3-22</span> ->
+                        <span class="text-success">9.0.3-23</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">python3-requests</p>
+                      <small>noarch</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.20.0-2.1</span> ->
+                        <span class="text-success">2.20.0-3</span>
+                      </p>
+                      <small class="text-muted">el8_8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">python3-rpm</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">4.14.3-23</span> ->
+                        <span class="text-success">4.14.3-28</span>
+                      </p>
+                      <small class="text-muted">el8_9</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">python3-setuptools</p>
+                      <small>noarch</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">39.2.0-6</span> ->
+                        <span class="text-success">39.2.0-6.el8_7</span>
+                      </p>
+                      <small class="text-muted">1</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">python3-setuptools-wheel</p>
+                      <small>noarch</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">39.2.0-6</span> ->
+                        <span class="text-success">39.2.0-6.el8_7</span>
+                      </p>
+                      <small class="text-muted">1</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">python3-subscription-manager-rhsm</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.28.29-3</span> ->
+                        <span class="text-success">1.28.36-3</span>
+                      </p>
+                      <small class="text-muted">el8_8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">python3-syspurpose</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.28.29-3</span> ->
+                        <span class="text-success">1.28.36-3</span>
+                      </p>
+                      <small class="text-muted">el8_8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">python3-unbound</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.7.3-17</span> ->
+                        <span class="text-success">1.16.2-5.el8_9</span>
+                      </p>
+                      <small class="text-muted">6</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">python3-urllib3</p>
+                      <small>noarch</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.24.2-5</span> ->
+                        <span class="text-success">1.24.2-5.el8_9</span>
+                      </p>
+                      <small class="text-muted">2</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">qemu-guest-agent-15</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">6.2.0-11.module+el8.6</span> ->
+                        <span class="text-success">6.2.0-49.module+el8.10</span>
+                      </p>
+                      <small class="text-muted">0+21533+3df3c4b6</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">rhc-1</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">0.2.1-7</span> ->
+                        <span class="text-success">0.2.4-3</span>
+                      </p>
+                      <small class="text-muted">el8_9</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">rpm</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">4.14.3-23</span> ->
+                        <span class="text-success">4.14.3-28</span>
+                      </p>
+                      <small class="text-muted">el8_9</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">rpm-build-libs</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">4.14.3-23</span> ->
+                        <span class="text-success">4.14.3-28</span>
+                      </p>
+                      <small class="text-muted">el8_9</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">rpm-libs</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">4.14.3-23</span> ->
+                        <span class="text-success">4.14.3-28</span>
+                      </p>
+                      <small class="text-muted">el8_9</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">rpm-plugin-selinux</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">4.14.3-23</span> ->
+                        <span class="text-success">4.14.3-28</span>
+                      </p>
+                      <small class="text-muted">el8_9</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">rpm-plugin-systemd-inhibit</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">4.14.3-23</span> ->
+                        <span class="text-success">4.14.3-28</span>
+                      </p>
+                      <small class="text-muted">el8_9</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">rsync</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">3.1.3-14</span> ->
+                        <span class="text-success">3.1.3-19</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">rsyslog</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">8.2102.0-7</span> ->
+                        <span class="text-success">8.2102.0-7.el8_6</span>
+                      </p>
+                      <small class="text-muted">1</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">shadow-utils-2</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">4.6-16</span> ->
+                        <span class="text-success">4.6-19</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">sqlite-libs</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">3.26.0-15</span> ->
+                        <span class="text-success">3.26.0-19</span>
+                      </p>
+                      <small class="text-muted">el8_9</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">squashfs-tools</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">4.3-20</span> ->
+                        <span class="text-success">4.3-21</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">sssd-client</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.6.2-4</span> ->
+                        <span class="text-success">2.9.4-3</span>
+                      </p>
+                      <small class="text-muted">el8_10</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">sssd-common</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.6.2-4</span> ->
+                        <span class="text-success">2.9.4-3</span>
+                      </p>
+                      <small class="text-muted">el8_10</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">sssd-kcm</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.6.2-4</span> ->
+                        <span class="text-success">2.9.4-3</span>
+                      </p>
+                      <small class="text-muted">el8_10</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">sssd-nfs-idmap</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.6.2-4</span> ->
+                        <span class="text-success">2.9.4-3</span>
+                      </p>
+                      <small class="text-muted">el8_10</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">subscription-manager</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.28.29-3</span> ->
+                        <span class="text-success">1.28.36-3</span>
+                      </p>
+                      <small class="text-muted">el8_8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">subscription-manager-rhsm-certificates</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.28.29-3</span> ->
+                        <span class="text-success">1.28.36-3</span>
+                      </p>
+                      <small class="text-muted">el8_8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">sudo</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.8.29-8</span> ->
+                        <span class="text-success">1.9.5p2-1</span>
+                      </p>
+                      <small class="text-muted">el8_9</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">systemd</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">239-58</span> ->
+                        <span class="text-success">239-82</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">systemd-libs</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">239-58</span> ->
+                        <span class="text-success">239-82</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">systemd-pam</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">239-58</span> ->
+                        <span class="text-success">239-82</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">systemd-udev</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">239-58</span> ->
+                        <span class="text-success">239-82</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">tar-2</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.30-5</span> ->
+                        <span class="text-success">1.30-6.el8_7</span>
+                      </p>
+                      <small class="text-muted">1</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">tpm2-tss</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">2.3.2-4</span> ->
+                        <span class="text-success">2.3.2-5</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">unbound-libs</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.7.3-17</span> ->
+                        <span class="text-success">1.16.2-5.el8_9</span>
+                      </p>
+                      <small class="text-muted">6</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">vim-minimal-2</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">8.0.1763-16.el8_5</span> ->
+                        <span class="text-success">8.0.1763-19.el8_6</span>
+                      </p>
+                      <small class="text-muted">4</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">xz</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">5.2.4-3</span> ->
+                        <span class="text-success">5.2.4-4</span>
+                      </p>
+                      <small class="text-muted">el8_6</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">xz-libs</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">5.2.4-3</span> ->
+                        <span class="text-success">5.2.4-4</span>
+                      </p>
+                      <small class="text-muted">el8_6</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">zlib</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-danger">1.2.11-18</span> ->
+                        <span class="text-success">1.2.11-19</span>
+                      </p>
+                      <small class="text-muted">el8_6</small>
+                    </div>
+                  </li>
+                                  </ul>
+              </div>
+            </div>
+            <div class="col-xs-12 col-sm-4 patch-col removed-col">
+              <div class="patch-wrapper" id="installed-wrapper">
+                <h5>Packages Added</h5>
+                                <ul class="list-group">
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">grub2-tools-efi-1</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-success">2.02-156</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">kernel</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-success">4.18.0-553.5.1</span>
+                      </p>
+                      <small class="text-muted">el8_10</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">kernel-core</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-success">4.18.0-553.5.1</span>
+                      </p>
+                      <small class="text-muted">el8_10</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">kernel-modules</p>
+                      <small>x86_64</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-success">4.18.0-553.5.1</span>
+                      </p>
+                      <small class="text-muted">el8_10</small>
+                    </div>
+                  </li>
+                                    <li class="list-group-item list-group-item-action" aria-current="true">
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1 text-bold pkg-name">policycoreutils-python-utils</p>
+                      <small>noarch</small>
+                    </div>
+                    <div class="d-flex w-100 justify-content-between">
+                      <p class="mb-1">
+                        <span class="text-success">2.9-19</span>
+                      </p>
+                      <small class="text-muted">el8</small>
+                    </div>
+                  </li>
+                                  </ul>
+                                <h5 style="margin-top: 32px">Packages Removed</h5>
+                                  <p class="text-muted" style="margin-left: 8px; font-style: italic">No packages removed<p>
+                              </div>
+            </div>
+            <div class="col-xs-12 col-sm-4 patch-col diff-col">
+              <div class="patch-wrapper" id="diff-wrapper">
+                <h5>Service Check</h5>
+                <p class="text-muted" style="margin-left: 4px">Based on service facts before and after patching<p>
+                <pre><code class="language-diff">--- before
++++ after
+@@ -71,6 +71,12 @@
+         "state": "stopped",
+         "status": "enabled"
+     },
++    "cloud-init-hotplugd.service": {
++        "name": "cloud-init-hotplugd.service",
++        "source": "systemd",
++        "state": "inactive",
++        "status": "static"
++    },
+     "cloud-init-local.service": {
+         "name": "cloud-init-local.service",
+         "source": "systemd",
+@@ -83,6 +89,36 @@
+         "state": "stopped",
+         "status": "enabled"
+     },
++    "cockpit-motd.service": {
++        "name": "cockpit-motd.service",
++        "source": "systemd",
++        "state": "stopped",
++        "status": "static"
++    },
++    "cockpit-wsinstance-http.service": {
++        "name": "cockpit-wsinstance-http.service",
++        "source": "systemd",
++        "state": "stopped",
++        "status": "static"
++    },
++    "<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="10737f737b6079643d6763797e6364717e73753d78646460633d767173647f6269503e63756266797375">[email&#160;protected]</a>": {
++        "name": "<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="21424e424a5148550c5652484f5255404f42440c49555551520c474042554e5358610f52445357484244">[email&#160;protected]</a>",
++        "source": "systemd",
++        "state": "unknown",
++        "status": "static"
++    },
++    "<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="472428242c372e336a30342e293433262924226a2f333337340769342235312e2422">[email&#160;protected]</a>": {
++        "name": "<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="dcbfb3bfb7acb5a8f1abafb5b2afa8bdb2bfb9f1b4a8a8acaf9cf2afb9aeaab5bfb9">[email&#160;protected]</a>",
++        "source": "systemd",
++        "state": "unknown",
++        "status": "static"
++    },
++    "cockpit.service": {
++        "name": "cockpit.service",
++        "source": "systemd",
++        "state": "stopped",
++        "status": "static"
++    },
+     "console-getty.service": {
+         "name": "console-getty.service",
+         "source": "systemd",
+@@ -251,6 +287,12 @@
+         "state": "inactive",
+         "status": "static"
+     },
++    "hv_kvp_daemon.service": {
++        "name": "hv_kvp_daemon.service",
++        "source": "systemd",
++        "state": "stopped",
++        "status": "not-found"
++    },
+     "import-state.service": {
+         "name": "import-state.service",
+         "source": "systemd",
+@@ -290,13 +332,13 @@
+     "insights-client-results.service": {
+         "name": "insights-client-results.service",
+         "source": "systemd",
+-        "state": "inactive",
+-        "status": "static"
++        "state": "stopped",
++        "status": "failed"
+     },
+     "insights-client.service": {
+         "name": "insights-client.service",
+         "source": "systemd",
+-        "state": "inactive",
++        "state": "stopped",
+         "status": "static"
+     },
+     "irqbalance.service": {
+@@ -400,6 +442,18 @@
+         "source": "systemd",
+         "state": "inactive",
+         "status": "disabled"
++    },
++    "packagekit-offline-update.service": {
++        "name": "packagekit-offline-update.service",
++        "source": "systemd",
++        "state": "inactive",
++        "status": "static"
++    },
++    "packagekit.service": {
++        "name": "packagekit.service",
++        "source": "systemd",
++        "state": "inactive",
++        "status": "static"
+     },
+     "plymouth-quit-wait.service": {
+         "name": "plymouth-quit-wait.service",
+@@ -521,6 +575,18 @@
+         "state": "running",
+         "status": "active"
+     },
++    "setroubleshootd.service": {
++        "name": "setroubleshootd.service",
++        "source": "systemd",
++        "state": "inactive",
++        "status": "static"
++    },
++    "snapd.seeded.service": {
++        "name": "snapd.seeded.service",
++        "source": "systemd",
++        "state": "stopped",
++        "status": "not-found"
++    },
+     "sntp.service": {
+         "name": "sntp.service",
+         "source": "systemd",
+@@ -614,7 +680,7 @@
+     "sssd.service": {
+         "name": "sssd.service",
+         "source": "systemd",
+-        "state": "running",
++        "state": "stopped",
+         "status": "enabled"
+     },
+     "syslog.service": {
+@@ -659,12 +725,6 @@
+         "state": "unknown",
+         "status": "static"
+     },
+-    "<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bccfc5cfc8d9d1d891dfd3ced9d8c9d1ccfc8c92cfd9cecad5dfd9">[email&#160;protected]</a>": {
+-        "name": "<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="53202a2027363e377e303c213637263e2313637d203621253a3036">[email&#160;protected]</a>",
+-        "source": "systemd",
+-        "state": "stopped",
+-        "status": "inactive"
+-    },
+     "systemd-exit.service": {
+         "name": "systemd-exit.service",
+         "source": "systemd",
+@@ -779,6 +839,12 @@
+         "state": "stopped",
+         "status": "static"
+     },
++    "systemd-networkd-wait-online.service": {
++        "name": "systemd-networkd-wait-online.service",
++        "source": "systemd",
++        "state": "stopped",
++        "status": "not-found"
++    },
+     "systemd-portabled.service": {
+         "name": "systemd-portabled.service",
+         "source": "systemd",
+@@ -791,6 +857,12 @@
+         "state": "inactive",
+         "status": "static"
+     },
++    "systemd-pstore.service": {
++        "name": "systemd-pstore.service",
++        "source": "systemd",
++        "state": "inactive",
++        "status": "disabled"
++    },
+     "systemd-quotacheck.service": {
+         "name": "systemd-quotacheck.service",
+         "source": "systemd",
+
+</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+              </div>
+
+      <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+      <script type="text/javascript">
+        hljs.highlightAll();
+
+              </script>
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"51607d023ffd480b90357e900d3669dc","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

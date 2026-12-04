@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title> Linux Patch Report </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/default.min.css">
+</head>
+<body>
+<center>
+<h1>Ansible Linux Patching Report</h1>
+<style>
+@media print {
+   .noprint {
+        display: none !important;
+    }
+}
+</style>
+<div class="noprint">
+<button type="button" onclick="tableToCSV()">Download CSV</button>
+<input type="button" value="Print" onClick="window.print()">
+</div>
+</center>
+<table border = "1" cellpadding = "5" cellspacing = "5">
+    <thead>
+        <tr>
+            <th>Hostname</th>
+            <th>Operating System</th>
+            <th>Operating System Version</th>
+            <th>Required Updates</th>
+            <th>Post Check</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>node2</td>
+            <td>RedHat</td>
+            <td>8.8</td>
+            <td>
+              <ul>
+        <li> Installed: libsemanage-2.9-9.el8_6.x86_64 </li>
+        <li> Installed: libsolv-0.7.20-4.el8_7.x86_64 </li>
+        <li> Installed: openssh-8.0p1-17.el8_7.x86_64 </li>
+        <li> Installed: openssh-clients-8.0p1-17.el8_7.x86_64 </li>
+        <li> Installed: openssh-server-8.0p1-17.el8_7.x86_64 </li>
+        <li> Installed: python3-libsemanage-2.9-9.el8_6.x86_64 </li>
+        <li> Installed: redhat-cloud-client-configuration-1-10.el8_6.noarch </li>
+        <li> Removed: libsemanage-2.9-9.el8.x86_64 </li>
+        <li> Removed: libsolv-0.7.20-4.el8.x86_64 </li>
+        <li> Removed: openssh-8.0p1-17.el8.x86_64 </li>
+        <li> Removed: openssh-clients-8.0p1-17.el8.x86_64 </li>
+        <li> Removed: openssh-server-8.0p1-17.el8.x86_64 </li>
+        <li> Removed: python3-libsemanage-2.9-9.el8.x86_64 </li>
+        <li> Removed: redhat-cloud-client-configuration-1-10.el8.noarch </li>
+              </ul>
+            </td>
+            <td>
+                <pre><code class="language-diff">--- before
++++ after
+@@ -386,7 +386,7 @@
+     "man-db-cache-update.service": {
+         "name": "man-db-cache-update.service",
+         "source": "systemd",
+-        "state": "inactive",
++        "state": "stopped",
+         "status": "static"
+     },
+     "man-db-restart-cache-update.service": {
+@@ -533,6 +533,18 @@
+         "state": "running",
+         "status": "enabled"
+     },
++    "run-r581c6998262e4b83ae80ba28c6afef62.service": {
++        "name": "run-r581c6998262e4b83ae80ba28c6afef62.service",
++        "source": "systemd",
++        "state": "running",
++        "status": "transient"
++    },
++    "run-r62340cd3694944cb869b912726c8d8dc.service": {
++        "name": "run-r62340cd3694944cb869b912726c8d8dc.service",
++        "source": "systemd",
++        "state": "running",
++        "status": "transient"
++    },
+     "selinux-autorelabel-mark.service": {
+         "name": "selinux-autorelabel-mark.service",
+         "source": "systemd",
+
+</code></pre>
+            </td>
+        </tr>
+    </tbody>
+</table>
+<center><p>Created with Ansible on 2023-07-05T19:51:33Z</p></center>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+<script type="text/javascript">
+hljs.highlightAll();
+function tableToCSV() {
+
+    // Variable to store the final csv data
+    var csv_data = [];
+
+    // Get each row data
+    var rows = document.getElementsByTagName('tr');
+    for (var i = 0; i < rows.length; i++) {
+
+        // Get each column data
+        var cols = rows[i].querySelectorAll('td,th');
+
+        // Stores each csv row data
+        var csvrow = [];
+        for (var j = 0; j < (cols.length); j++) {
+
+            // Get the text data of each cell of
+            // a row and push it to csvrow
+            if ( j == cols.length-1 && i==0){}
+            else{
+            csvrow.push(cols[j].textContent.replace(/,/g, " "));
+            }
+
+       }
+       csv_data.push(csvrow.join(","));
+}
+
+    // combine each row data with new line character
+    csv_data = csv_data.join('\n');
+
+    // Call this function to download csv file
+    downloadCSVFile(csv_data);
+}
+function downloadCSVFile(csv_data) {
+
+    // Create CSV file object and feed our
+    // csv_data into it
+    CSVFile = new Blob([csv_data], { type: "text/csv" });
+
+    // Create to temporary link to initiate
+    // download process
+    var temp_link = document.createElement('a');
+    var todayDate = new Date().toISOString().slice(0, 10);
+
+    // Download csv file
+    temp_link.download = "linuxpatching-" + todayDate + ".csv";
+    var url = window.URL.createObjectURL(CSVFile);
+    temp_link.href = url;
+
+    // This link should not be displayed
+    temp_link.style.display = "none";
+    document.body.appendChild(temp_link);
+
+    // Automatically click the link to trigger download
+    temp_link.click();
+    document.body.removeChild(temp_link);
+}
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"51607d023ffd480b90357e900d3669dc","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

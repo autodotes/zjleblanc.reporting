@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- Reports gallery under `site/`, mirrored from [reports.autodotes.com](https://reports.autodotes.com), with `generate_index.py` for Red Hat-styled directory listings and a `site/README.md` for layout and contribution steps.
+- GitHub Pages workflow (`.github/workflows/pages.yml`) that builds indexes, minifies HTML/CSS/JS in the deploy artifact, and publishes on `site/**` or workflow changes.
+
 - pre-commit checks aligned with [zjleblanc.utils](https://github.com/autodotes/zjleblanc.utils/blob/main/.pre-commit-config.yaml), covering whitespace, yamllint, ruff, shellcheck, gitleaks, and ansible-lint.
 
 ### Changed
@@ -18,6 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - `requires_ansible` is `>=2.15.0`.
 - Collection README role links are relative paths and include `cve`, `dnf`, and `table_per_host`.
 - `galaxy.yml` `build_ignore` excludes repository tooling so it is not packaged in the collection artifact.
+- `site/` is excluded from the Galaxy artifact, ansible-lint, and rewriting pre-commit hooks; generated `index.html` files are gitignored.
 
 ## [1.5.1] and earlier
 

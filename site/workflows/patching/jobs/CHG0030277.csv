@@ -1,0 +1,5 @@
+Host,Group,Schedule,Workflow,DateTime,TimeZone,Status
+rhel8-dvm-1,rhel8_10,<a href='https://ansible.autodotes.com/execution/templates/workflow-job-template/186/schedules/46/details'>46</a>,<a href='https://ansible.autodotes.com/execution/jobs/workflow/13691/output'>13691</a>,2025-08-20 11:50:00,America/Chicago,Success
+rhel8-dvm-2,rhel8_10,<a href='https://ansible.autodotes.com/execution/templates/workflow-job-template/186/schedules/48/details'>48</a>,<a href='https://ansible.autodotes.com/execution/jobs/workflow/13705/output'>13705</a>,2025-08-20 11:55:00,America/Chicago,Success
+rhel9-dvm-1,rhel9_3,<a href='https://ansible.autodotes.com/execution/templates/workflow-job-template/187/schedules/45/details'>45</a>,<a href='https://ansible.autodotes.com/execution/jobs/workflow/13690/output'>13690</a>,2025-08-20 11:50:00,America/Chicago,Success
+rhel9-dvm-2,rhel9_3,<a href='https://ansible.autodotes.com/execution/templates/workflow-job-template/187/schedules/47/details'>47</a>,<a href='https://ansible.autodotes.com/execution/jobs/workflow/13704/output'>13704</a>,2025-08-20 11:55:00,America/Chicago,Success

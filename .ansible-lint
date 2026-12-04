@@ -4,6 +4,7 @@ exclude_paths:
   - .github/
   - .pre-commit-config.yaml
   - .yamllint
+  - site/
 
 skip_list:
   - galaxy[version]

@@ -1,0 +1,3983 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Network Automation Report</title>
+  <link rel="stylesheet" type="text/css" href="//fonts.googleapis.com/css?family=Open+Sans" />
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+  <link rel="stylesheet" href="css/nleiva_report.css">
+  <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+<script>
+$(function() {
+$( "#accordion > div" ).accordion({
+    header: "h3",
+    active: false,
+collapsible: true
+});
+});
+</script>
+</head>
+<body>
+    <div class="wrapper">
+    <header>
+      <div class="header-container">
+        <a href="https://ansible.com">
+          <img
+            class="header-logo"
+            src="assets/redhat-ansible-logo.svg"
+            title="Red Hat Ansible"
+            alt="Red Hat Ansible"
+          />
+        </a>
+      </div>
+    </header><section>
+<center>
+<h1>Ansible Network Automation Example Report</h1>
+</center>
+<table class="main_net_table">
+    <thead>
+        <tr>
+            <th>Network Device</th>
+            <th>Layer 1</th>
+            <th>Layer 2</th>
+            <th>Layer 3</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="summary_info">
+              <div id="hostname">
+              <p class="hostname"><img class="router_image" src="assets/router.png" alt="picture of network device">Cat8000V</p>
+            </div>
+              <div id="net_info_div">
+              <table class="net_info">
+              <tbody>
+                <tr>
+                  <td>Platform</td>
+                  <td class="sub_net_info">Cisco ios</td>
+                </tr>
+                <tr>
+                  <td>Code Version</td>
+                  <td class="sub_net_info">17.09.02a</td>
+                </tr>
+                <tr>
+                  <td>Model</td>
+                  <td class="sub_net_info">C8000V</td>
+                </tr>
+                <tr>
+                  <td>Serial Number</td>
+                  <td class="sub_net_info">9UWS2FADP45</td>
+                </tr>
+              </tbody>
+              </table>
+
+
+            <!-- INTERNAL TABLE FOR Ansible -->
+<div id="accordion">
+<div>
+<h3>Ansible Automation Info</h3>
+<div class="net_content">
+<table class="net_info">
+<tbody>
+  <tr>
+    <td>Ansible user</td>
+    <td class="sub_net_info">admin</td>
+  </tr>
+  <tr>
+    <td>Transport</td>
+    <td class="sub_net_info">Network_CLI</td>
+  </tr>
+  <tr>
+    <td>Ansible Mgmt IP</td>
+    <td class="sub_net_info">N/A</td>
+  </tr>
+  <tr>
+    <td>Ansible groups</td>
+    <td class="sub_net_info">ios routers </td>
+  </tr>
+  <tr>
+    <td>Ansible core version</td>
+    <td class="sub_net_info">2 . 1 4 . 6 </td>
+  </tr>
+  <tr>
+    <td>Ansible Python</td>
+    <td class="sub_net_info">/usr/bin/python3.9 </td>
+  </tr>
+  <tr>
+    <td>Python version</td>
+    <td class="sub_net_info">3.9.16 </td>
+  </tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR Ansible -->          </div>
+
+
+
+            </td>
+
+            <td>
+            <!-- INTERNAL TABLE FOR INTERFACES -->
+<div id="accordion">
+<div>
+<h3>Interfaces - MTU/Duplex/Speed</h3>
+<div class="net_content">
+<table id="subtable">
+    <thead>
+        <tr>
+            <th>Interface Name</th>
+            <th>Description</th>
+            <th>Duplex</th>
+            <th>Enabled</th>
+            <th>MTU</th>
+            <th>Speed</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>GigabitEthernet1</td>
+            <td>MANAGEMENT INTERFACE - DON'T TOUCH ME</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet2</td>
+            <td>Network Interface</td>
+            <td>default</td>
+            <td>False</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet3</td>
+            <td>Network Interface</td>
+            <td>default</td>
+            <td>False</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Loopback0</td>
+            <td>none</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Loopback10</td>
+            <td>none</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Loopback109</td>
+            <td>Configured by RESTCONF ga jadi</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Loopback5689</td>
+            <td>Configured using RESTCONF</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>VirtualPortGroup0</td>
+            <td>none</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR INTERFACES -->            </td>
+            <td>
+            <!-- INTERNAL TABLE FOR VLANS -->
+<div id="accordion">
+<div>
+<h3>VLANs</h3>
+<div class="net_content">
+<table id="subtable">
+    <thead>
+        <tr>
+            <th>vlan_id</th>
+            <th>Name</th>
+            <th>state</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>default</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>1002</td>
+            <td>fddi-default</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>1003</td>
+            <td>token-ring-default</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>1004</td>
+            <td>fddinet-default</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>1005</td>
+            <td>trnet-default</td>
+            <td>active</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR VLANS -->            <!-- INTERNAL TABLE FOR lldp_interfaces -->
+<div id="accordion">
+<div>
+<h3>LLDP Interfaces</h3>
+<div class="net_content">
+No LLDP information available
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR lldp_interfaces -->            <!-- INTERNAL TABLE FOR l2_interfaces -->
+<div id="accordion">
+<div>
+<h3>L2 Interfaces - Trunk/Access Ports</h3>
+<div class="net_content">
+<table id="subtable">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Mode</th>
+            <th>Access VLAN</th>
+            <th>Trunk Native VLAN</th>
+            <th>Trunk Allowed VLANs</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Loopback0</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Loopback10</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Loopback109</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Loopback5689</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>VirtualPortGroup0</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet1</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet2</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet3</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR l2_interfaces -->            </td>
+            <td>
+            <!-- INTERNAL TABLE FOR L3_INTERFACES -->
+<div id="accordion">
+<div>
+<h3>L3 Interfaces - IP Addresses</h3>
+<div class="net_content">
+<table id="subtable">
+    <thead>
+        <tr>
+            <th>Interface Name</th>
+            <th>IPv4</th>
+            <th>IPv6</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>GigabitEthernet1</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+10.10.20.48/24
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>GigabitEthernet2</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>GigabitEthernet3</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Loopback0</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+10.0.0.1/24
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Loopback10</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Loopback109</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+10.255.255.9/24
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Loopback5689</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+10.56.89.1/32
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>VirtualPortGroup0</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+192.168.1.1/24
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+    </tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR L3_INTERFACES -->            <!-- INTERNAL TABLE FOR LACP -->
+<div id="accordion">
+<div>
+<h3>LACP</h3>
+<div class="net_content">
+<table id="subtable">
+    <thead>
+        <tr>
+            <th>System Priority</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>LACP not configured </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR LACP -->            <!-- INTERNAL TABLE FOR Static Routes -->
+<div id="accordion">
+<div>
+<h3>Static Routes</h3>
+<div class="net_content">
+<table id="subtable">
+    <thead>
+        <tr>
+            <th>VRF</th>
+            <th>Address-Family</th>
+            <th>Route</th>
+            <th>Interface</th>
+            <th>Next-Hop Address</th>
+            <th>Global</th>
+        </tr>
+    </thead>
+    <tbody>
+<tr>
+    <td>N/A</td>
+<td>ipv4</td>
+<td>0.0.0.0/0</td>
+<td>GigabitEthernet1</td>
+<td>10.10.20.254</td>
+<td>N/A</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR Static Routes -->            <!-- INTERNAL TABLE FOR BGP -->
+<div id="accordion">
+<div>
+<h3>BGP Global Info</h3>
+<div class="net_content">
+BGP is not configured on this device
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR BGP -->            <!-- INTERNAL TABLE FOR BGP -->
+<div id="accordion">
+<div>
+<h3>BGP Address Family</h3>
+<div class="net_content">
+No BGP information available
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR BGP -->            <!-- INTERNAL TABLE FOR OSPF -->
+<div id="accordion">
+<div>
+<h3>OSPF Global Info</h3>
+<div class="net_content">
+No OSPF information available
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR OSPF -->            </td>
+        </tr>
+        <tr>
+            <td class="summary_info">
+              <div id="hostname">
+              <p class="hostname"><img class="router_image" src="assets/router.png" alt="picture of network device">iosxr1</p>
+            </div>
+              <div id="net_info_div">
+              <table class="net_info">
+              <tbody>
+                <tr>
+                  <td>Platform</td>
+                  <td class="sub_net_info">Cisco iosxr</td>
+                </tr>
+                <tr>
+                  <td>Code Version</td>
+                  <td class="sub_net_info">7.3.2</td>
+                </tr>
+                <tr>
+                  <td>Model</td>
+                  <td class="sub_net_info">IOS-XRv 9000</td>
+                </tr>
+                <tr>
+                  <td>Serial Number</td>
+                  <td class="sub_net_info">86E4A261046</td>
+                </tr>
+              </tbody>
+              </table>
+
+
+            <!-- INTERNAL TABLE FOR Ansible -->
+<div id="accordion">
+<div>
+<h3>Ansible Automation Info</h3>
+<div class="net_content">
+<table class="net_info">
+<tbody>
+  <tr>
+    <td>Ansible user</td>
+    <td class="sub_net_info">admin</td>
+  </tr>
+  <tr>
+    <td>Transport</td>
+    <td class="sub_net_info">Network_CLI</td>
+  </tr>
+  <tr>
+    <td>Ansible Mgmt IP</td>
+    <td class="sub_net_info">N/A</td>
+  </tr>
+  <tr>
+    <td>Ansible groups</td>
+    <td class="sub_net_info">iosxr routers </td>
+  </tr>
+  <tr>
+    <td>Ansible core version</td>
+    <td class="sub_net_info">2 . 1 4 . 6 </td>
+  </tr>
+  <tr>
+    <td>Ansible Python</td>
+    <td class="sub_net_info">/usr/bin/python3.9 </td>
+  </tr>
+  <tr>
+    <td>Python version</td>
+    <td class="sub_net_info">3.9.16 </td>
+  </tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR Ansible -->          </div>
+
+
+
+            </td>
+
+            <td>
+            <!-- INTERNAL TABLE FOR INTERFACES -->
+<div id="accordion">
+<div>
+<h3>Interfaces - MTU/Duplex/Speed</h3>
+<div class="net_content">
+<table id="subtable">
+    <thead>
+        <tr>
+            <th>Interface Name</th>
+            <th>Description</th>
+            <th>Duplex</th>
+            <th>Enabled</th>
+            <th>MTU</th>
+            <th>Speed</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Loopback0</td>
+            <td>Ansible Loopback</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Loopback44</td>
+            <td>PUSHED-FROM-NORNIR-NETBOX-ROUTER-ID</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Loopback100</td>
+            <td>***TEST LOOPBACK****</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Loopback555</td>
+            <td>PRUEBA_KV</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/0</td>
+            <td>Ansible test "strict"</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/1</td>
+            <td>Ansible test</td>
+            <td>default</td>
+            <td>False</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/2</td>
+            <td>PUSH-DESCRIPTION-FROM-NORNIR-NETBOX</td>
+            <td>default</td>
+            <td>False</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/3</td>
+            <td>PUSH-DESCRIPTION-FROM-NORNIR-NETBOX</td>
+            <td>default</td>
+            <td>False</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/4</td>
+            <td>PUSH-DESCRIPTION-FROM-NORNIR-NETBOX</td>
+            <td>default</td>
+            <td>False</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/5</td>
+            <td>PUSH-DESCRIPTION-FROM-NORNIR-NETBOX</td>
+            <td>default</td>
+            <td>False</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/6</td>
+            <td>THE-DUDES-WITH-NETBOX-TEST</td>
+            <td>default</td>
+            <td>False</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/1/1</td>
+            <td>none</td>
+            <td>default</td>
+            <td>True</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/1/1/1</td>
+            <td>"sample if"</td>
+            <td>default</td>
+            <td>False</td>
+            <td>9000</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/1/1.321</td>
+            <td>"test subinterface"</td>
+            <td>default</td>
+            <td>True</td>
+            <td>8000</td>
+            <td>default</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR INTERFACES -->            </td>
+            <td>
+            <!-- INTERNAL TABLE FOR VLANS -->
+<div id="accordion">
+<div>
+<h3>VLANs</h3>
+<div class="net_content">
+No VLAN information available
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR VLANS -->            <!-- INTERNAL TABLE FOR lldp_interfaces -->
+<div id="accordion">
+<div>
+<h3>LLDP Interfaces</h3>
+<div class="net_content">
+<table id="subtable">
+    <thead>
+        <tr>
+            <th>vlan_id</th>
+            <th>Name</th>
+            <th>state</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Bundle-Ether11</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Bundle-Ether12</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Bundle-Ether13</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Bundle-Ether14</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Bundle-Ether14.23</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Bundle-Ether14.55</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Bundle-Ether15</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Bundle-Ether16</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Bundle-Ether17</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Bundle-Ether18</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Bundle-Ether19</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Bundle-Ether20</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Bundle-Ether444</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/0</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/1</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/2</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/3</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/4</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/5</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/6</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/1/1</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/1/1/1</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/1/1.321</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR lldp_interfaces -->            <!-- INTERNAL TABLE FOR l2_interfaces -->
+<div id="accordion">
+<div>
+<h3>L2 Interfaces - Trunk/Access Ports</h3>
+<div class="net_content">
+<table id="subtable">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Mode</th>
+            <th>Access VLAN</th>
+            <th>Trunk Native VLAN</th>
+            <th>Trunk Allowed VLANs</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>GigabitEthernet0/0/0/0</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/1</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/2</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/3</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/4</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/5</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/6</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/1/1</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/1/1/1</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/1/1.321</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR l2_interfaces -->            </td>
+            <td>
+            <!-- INTERNAL TABLE FOR L3_INTERFACES -->
+<div id="accordion">
+<div>
+<h3>L3 Interfaces - IP Addresses</h3>
+<div class="net_content">
+<table id="subtable">
+    <thead>
+        <tr>
+            <th>Interface Name</th>
+            <th>IPv4</th>
+            <th>IPv6</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Loopback0</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Loopback44</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+1.1.1.254/32
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+1111::31/128
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Loopback100</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+1.1.1.100/32
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Loopback555</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/0</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+10.10.19.1/24
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/1</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/2</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/3</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/4</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/5</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/0/6</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/1/1</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/1/1/1</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>GigabitEthernet0/0/1/1.321</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+    </tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR L3_INTERFACES -->            <!-- INTERNAL TABLE FOR LACP -->
+<div id="accordion">
+<div>
+<h3>LACP</h3>
+<div class="net_content">
+LACP is not configured on this device
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR LACP -->            <!-- INTERNAL TABLE FOR Static Routes -->
+<div id="accordion">
+<div>
+<h3>Static Routes</h3>
+<div class="net_content">
+<table id="subtable">
+    <thead>
+        <tr>
+            <th>VRF</th>
+            <th>Address-Family</th>
+            <th>Route</th>
+            <th>Interface</th>
+            <th>Next-Hop Address</th>
+            <th>Global</th>
+        </tr>
+    </thead>
+    <tbody>
+<tr>
+    <td>N/A</td>
+<td>ipv4</td>
+<td>0.0.0.0/0</td>
+<td>N/A</td>
+<td>10.10.20.254</td>
+<td>N/A</td>
+<td>MgmtEth0</td>
+<td>10.10.20.254</td>
+<td>N/A</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR Static Routes -->            <!-- INTERNAL TABLE FOR BGP -->
+<div id="accordion">
+<div>
+<h3>BGP Global Info</h3>
+<div class="net_content">
+<table id="subtable">
+    <thead>
+        <tr>
+            <th>ASN</th>
+            <th>Router ID</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>65000</td>
+            <td>Not Configured</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR BGP -->            <!-- INTERNAL TABLE FOR BGP -->
+<div id="accordion">
+<div>
+<h3>BGP Address Family</h3>
+<div class="net_content">
+
+<p class="internal_label">Address Family ipv4</p>
+<table id="subtable">
+    <thead>
+        <tr>
+            <th>Network</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        No BGP networks information available
+        </tbody>
+</table>
+<p class="internal_label">Address Family ipv6</p>
+<table id="subtable">
+    <thead>
+        <tr>
+            <th>Network</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        No BGP networks information available
+        </tbody>
+</table>
+
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR BGP -->            <!-- INTERNAL TABLE FOR OSPF -->
+<div id="accordion">
+<div>
+<h3>OSPF Global Info</h3>
+<div class="net_content">
+No OSPF information available
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR OSPF -->            </td>
+        </tr>
+        <tr>
+            <td class="summary_info">
+              <div id="hostname">
+              <p class="hostname"><img class="router_image" src="assets/router.png" alt="picture of network device">sbx-ao</p>
+            </div>
+              <div id="net_info_div">
+              <table class="net_info">
+              <tbody>
+                <tr>
+                  <td>Platform</td>
+                  <td class="sub_net_info">Cisco nxos</td>
+                </tr>
+                <tr>
+                  <td>Code Version</td>
+                  <td class="sub_net_info">9.3(3)</td>
+                </tr>
+                <tr>
+                  <td>Model</td>
+                  <td class="sub_net_info">Nexus9000 C9300v</td>
+                </tr>
+                <tr>
+                  <td>Serial Number</td>
+                  <td class="sub_net_info">9N3KD63KWT0</td>
+                </tr>
+              </tbody>
+              </table>
+
+
+            <!-- INTERNAL TABLE FOR Ansible -->
+<div id="accordion">
+<div>
+<h3>Ansible Automation Info</h3>
+<div class="net_content">
+<table class="net_info">
+<tbody>
+  <tr>
+    <td>Ansible user</td>
+    <td class="sub_net_info">admin</td>
+  </tr>
+  <tr>
+    <td>Transport</td>
+    <td class="sub_net_info">NX-API</td>
+  </tr>
+  <tr>
+    <td>Ansible Mgmt IP</td>
+    <td class="sub_net_info">N/A</td>
+  </tr>
+  <tr>
+    <td>Ansible groups</td>
+    <td class="sub_net_info">nxos routers </td>
+  </tr>
+  <tr>
+    <td>Ansible core version</td>
+    <td class="sub_net_info">2 . 1 4 . 6 </td>
+  </tr>
+  <tr>
+    <td>Ansible Python</td>
+    <td class="sub_net_info">/usr/bin/python3.9 </td>
+  </tr>
+  <tr>
+    <td>Python version</td>
+    <td class="sub_net_info">3.9.16 </td>
+  </tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR Ansible -->          </div>
+
+
+
+            </td>
+
+            <td>
+            <!-- INTERNAL TABLE FOR INTERFACES -->
+<div id="accordion">
+<div>
+<h3>Interfaces - MTU/Duplex/Speed</h3>
+<div class="net_content">
+<table id="subtable">
+    <thead>
+        <tr>
+            <th>Interface Name</th>
+            <th>Description</th>
+            <th>Duplex</th>
+            <th>Enabled</th>
+            <th>MTU</th>
+            <th>Speed</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Vlan1</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Vlan100</td>
+            <td>mgmt svi - DEMO PLEASE DON'T TOUCH</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Vlan101</td>
+            <td>prod svi - DEMO PLEASE DON'T TOUCH</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Vlan102</td>
+            <td>dev svi - DEMO PLEASE DON'T TOUCH</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Vlan103</td>
+            <td>test svi - DEMO PLEASE DON'T TOUCH</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Vlan104</td>
+            <td>security svi - DEMO PLEASE DON'T TOUCH</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Vlan105</td>
+            <td>iot svi - DEMO PLEASE DON'T TOUCH</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>port-channel11</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/1</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/2</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/3</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/4</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/5</td>
+            <td>L3 Link</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/6</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/7</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/8</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/9</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/10</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/11</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/12</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/13</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/14</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/15</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/16</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/17</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/18</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/19</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/20</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/21</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/22</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/23</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/24</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/25</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/26</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/27</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/28</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/29</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/30</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/31</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/32</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/33</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/34</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/35</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/36</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/37</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/38</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/39</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/40</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/41</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/42</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/43</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/44</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/45</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/46</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/47</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/48</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/49</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/50</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/51</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/52</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/53</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/54</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/55</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/56</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/57</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/58</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/59</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/60</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/61</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/62</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/63</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/64</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>mgmt0</td>
+            <td>DO NOT TOUCH CONFIG ON THIS INTERFACE</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>loopback1</td>
+            <td>none</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>loopback30</td>
+            <td>My Learning Lab Loopback</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>loopback98</td>
+            <td>Configured using OpenConfig Model</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+        <tr>
+            <td>loopback99</td>
+            <td>Full intf config via NETCONF</td>
+            <td>default</td>
+            <td>N/A</td>
+            <td>default</td>
+            <td>default</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR INTERFACES -->            </td>
+            <td>
+            <!-- INTERNAL TABLE FOR VLANS -->
+<div id="accordion">
+<div>
+<h3>VLANs</h3>
+<div class="net_content">
+<table id="subtable">
+    <thead>
+        <tr>
+            <th>vlan_id</th>
+            <th>Name</th>
+            <th>state</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>default</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>none</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>none</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>none</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>none</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>none</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>none</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td>none</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>9</td>
+            <td>none</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>100</td>
+            <td>mgmt</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>101</td>
+            <td>LL_VLAN_DEMO1</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>102</td>
+            <td>dev</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>103</td>
+            <td>test</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>104</td>
+            <td>security</td>
+            <td>active</td>
+        </tr>
+        <tr>
+            <td>105</td>
+            <td>iot</td>
+            <td>active</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR VLANS -->            <!-- INTERNAL TABLE FOR lldp_interfaces -->
+<div id="accordion">
+<div>
+<h3>LLDP Interfaces</h3>
+<div class="net_content">
+<table id="subtable">
+    <thead>
+        <tr>
+            <th>vlan_id</th>
+            <th>Name</th>
+            <th>state</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Ethernet1/1</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/2</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/3</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/4</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/5</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/6</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/7</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/8</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/9</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/10</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/11</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/12</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/13</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/14</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/15</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/16</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/17</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/18</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/19</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/20</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/21</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/22</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/23</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/24</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/25</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/26</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/27</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/28</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/29</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/30</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/31</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/32</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/33</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/34</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/35</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/36</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/37</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/38</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/39</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/40</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/41</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/42</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/43</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/44</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/45</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/46</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/47</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/48</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/49</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/50</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/51</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/52</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/53</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/54</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/55</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/56</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/57</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/58</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/59</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/60</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/61</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/62</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/63</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/64</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>mgmt0</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR lldp_interfaces -->            <!-- INTERNAL TABLE FOR l2_interfaces -->
+<div id="accordion">
+<div>
+<h3>L2 Interfaces - Trunk/Access Ports</h3>
+<div class="net_content">
+<table id="subtable">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Mode</th>
+            <th>Access VLAN</th>
+            <th>Trunk Native VLAN</th>
+            <th>Trunk Allowed VLANs</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Vlan1</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Vlan100</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Vlan101</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Vlan102</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Vlan103</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Vlan104</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Vlan105</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>port-channel11</td>
+            <td>trunk</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/1</td>
+            <td>trunk</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/2</td>
+            <td>trunk</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/3</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/4</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/5</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/6</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/7</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/8</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/9</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/10</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/11</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/12</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/13</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/14</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/15</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/16</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/17</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/18</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/19</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/20</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/21</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/22</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/23</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/24</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/25</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/26</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/27</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/28</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/29</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/30</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/31</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/32</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/33</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/34</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/35</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/36</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/37</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/38</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/39</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/40</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/41</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/42</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/43</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/44</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/45</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/46</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/47</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/48</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/49</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/50</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/51</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/52</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/53</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/54</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/55</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/56</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/57</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/58</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/59</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/60</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/61</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/62</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/63</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>Ethernet1/64</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>mgmt0</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>loopback1</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>loopback30</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>loopback98</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+        <tr>
+            <td>loopback99</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+            <td>Not Configured</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR l2_interfaces -->            </td>
+            <td>
+            <!-- INTERNAL TABLE FOR L3_INTERFACES -->
+<div id="accordion">
+<div>
+<h3>L3 Interfaces - IP Addresses</h3>
+<div class="net_content">
+<table id="subtable">
+    <thead>
+        <tr>
+            <th>Interface Name</th>
+            <th>IPv4</th>
+            <th>IPv6</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Vlan1</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Vlan100</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+172.16.100.1/24
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Vlan101</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+172.16.101.1/24
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Vlan102</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+172.16.102.1/24
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Vlan103</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+172.16.103.1/24
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Vlan104</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+172.16.104.1/24
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Vlan105</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+172.16.105.1/24
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>port-channel11</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/1</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/2</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/3</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/4</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/5</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+172.16.1.1/30
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/6</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/7</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/8</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/9</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/10</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/11</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/12</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/13</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/14</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/15</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/16</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/17</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/18</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/19</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/20</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/21</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/22</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/23</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/24</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/25</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/26</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/27</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/28</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/29</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/30</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/31</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/32</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/33</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/34</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/35</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/36</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/37</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/38</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/39</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/40</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/41</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/42</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/43</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/44</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/45</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/46</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/47</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/48</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/49</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/50</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/51</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/52</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/53</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/54</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/55</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/56</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/57</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/58</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/59</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/60</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/61</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/62</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/63</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>Ethernet1/64</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>mgmt0</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+10.10.20.95/24
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>loopback1</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+172.16.0.1/32
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>loopback30</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>loopback98</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+10.98.98.1/24
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+        <tr>
+            <td>loopback99</td>
+<!-- INTERNAL IPv4 LOOP FOR L3_INTERFACES -->
+            <td>
+10.99.99.1/24
+            </td>
+<!-- END IPv4 INTERNAL LOOP FOR L3_INTERFACES -->
+<!-- INTERNAL IPv6 LOOP FOR L3_INTERFACES -->
+            <td>
+            </td>
+<!-- END INTERNAL LOOP FOR L3_INTERFACES -->
+        </tr>
+    </tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR L3_INTERFACES -->            <!-- INTERNAL TABLE FOR LACP -->
+<div id="accordion">
+<div>
+<h3>LACP</h3>
+<div class="net_content">
+No LACP information available
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR LACP -->            <!-- INTERNAL TABLE FOR Static Routes -->
+<div id="accordion">
+<div>
+<h3>Static Routes</h3>
+<div class="net_content">
+<table id="subtable">
+    <thead>
+        <tr>
+            <th>VRF</th>
+            <th>Address-Family</th>
+            <th>Route</th>
+            <th>Interface</th>
+            <th>Next-Hop Address</th>
+            <th>Global</th>
+        </tr>
+    </thead>
+    <tbody>
+<tr>
+    <td>management</td>
+<td>ipv4</td>
+<td>0.0.0.0/0</td>
+<td>N/A</td>
+<td>10.10.20.254</td>
+<td>N/A</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR Static Routes -->            <!-- INTERNAL TABLE FOR BGP -->
+<div id="accordion">
+<div>
+<h3>BGP Global Info</h3>
+<div class="net_content">
+<table id="subtable">
+    <thead>
+        <tr>
+            <th>ASN</th>
+            <th>Router ID</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>65535</td>
+            <td>Not Configured</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR BGP -->            <!-- INTERNAL TABLE FOR BGP -->
+<div id="accordion">
+<div>
+<h3>BGP Address Family</h3>
+<div class="net_content">
+
+<p class="internal_label">Address Family ipv4</p>
+<table id="subtable">
+    <thead>
+        <tr>
+            <th>Network</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        No BGP networks information available
+        </tbody>
+</table>
+
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR BGP -->            <!-- INTERNAL TABLE FOR OSPF -->
+<div id="accordion">
+<div>
+<h3>OSPF Global Info</h3>
+<div class="net_content">
+<table id="subtable">
+    <thead>
+        <tr>
+            <th>Process ID</th>
+            <th>Router ID</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>1</td>
+            <td>172.16.0.1</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- END INTERNAL TABLE FOR OSPF -->            </td>
+        </tr>
+    </tbody>
+</table>
+<center><p>Created with</p><br><img src="assets/webpage_logo.png" width="300" alt="red hat ansible automation platform logo">
+<p>The source code to create this report can be found at <a href="https://github.com/network-automation/toolkit">https://github.com/network-automation/toolkit</a><br><br>
+If you are new to Ansible Automation check out the following links:<br>
+<a href="https://docs.ansible.com/ansible/latest/user_guide/intro_getting_started.html">Getting Started</a><br>
+<a target="_blank" href="https://ansible.com/workshops">Free hands-on workshops</a><br>
+<a href="https://youtube.com/ansibleautomation">Youtube Videos</a><br>
+</p>
+</center>
+</section>
+</div>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"51607d023ffd480b90357e900d3669dc","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
+

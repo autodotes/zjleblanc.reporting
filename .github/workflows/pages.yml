@@ -1,0 +1,78 @@
+name: Publish reports site
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - site/**
+      - .github/workflows/pages.yml
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Generate directory indexes
+        run: python3 site/generate_index.py
+
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p _site
+          cp -a site/. _site/
+          rm -f _site/generate_index.py _site/.DS_Store _site/README.md
+          find _site -type d -name __pycache__ -exec rm -rf {} +
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Minify HTML, CSS, and JS
+        run: |
+          npm install --global html-minifier-terser clean-css-cli terser
+
+          while IFS= read -r -d '' file; do
+            html-minifier-terser \
+              --collapse-whitespace \
+              --remove-comments \
+              --minify-css true \
+              --minify-js false \
+              -o "$file" \
+              "$file"
+          done < <(find _site -type f -name '*.html' -print0)
+
+          while IFS= read -r -d '' file; do
+            cleancss -o "$file" "$file"
+          done < <(find _site -type f -name '*.css' -print0)
+
+          while IFS= read -r -d '' file; do
+            terser "$file" -o "$file" --compress --mangle
+          done < <(find _site -type f -name '*.js' -print0)
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

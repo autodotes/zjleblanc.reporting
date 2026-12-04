@@ -13,24 +13,28 @@ repos:
     rev: v6.0.0
     hooks:
       - id: trailing-whitespace
+        exclude: ^site/
       - id: end-of-file-fixer
+        exclude: ^site/
       - id: mixed-line-ending
+        exclude: ^site/
       - id: fix-byte-order-marker
+        exclude: ^site/
       - id: check-merge-conflict
       - id: check-case-conflict
       - id: check-symlinks
       - id: check-added-large-files
         args: [--maxkb=1024]
+        exclude: ^site/
       - id: check-executables-have-shebangs
       - id: check-shebang-scripts-are-executable
-        # Filter, lookup, and callback plugins ship a Python shebang and are
-        # loaded by Ansible rather than executed directly.
-        exclude: ^(plugins|extensions)/
       - id: detect-private-key
       - id: debug-statements
       - id: check-yaml
         args: [--allow-multiple-documents]
+        exclude: ^site/
       - id: check-json
+        exclude: ^site/
       - id: check-toml
 
   - repo: https://github.com/gitleaks/gitleaks
@@ -44,6 +48,7 @@ repos:
       - id: yamllint
         args: [-c=.yamllint, --strict]
         files: \.(yaml|yml)$
+        exclude: ^site/
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.17.3
@@ -65,10 +70,7 @@ repos:
     rev: v26.11.0
     hooks:
       - id: ansible-lint
-        # Overrides the hook default, so the ansible-core pin has to stay.
-        # The ansible community package provides community.general and
-        # community.crypto inside the hook environment. .ansible-lint is
-        # offline and will not install those collections at runtime.
+        entry: bash .github/scripts/run-ansible-lint.sh
         additional_dependencies:
           - ansible-core>=2.19.0
           - ansible==14.2.0

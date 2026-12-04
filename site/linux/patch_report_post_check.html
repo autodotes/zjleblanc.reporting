@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title> Linux Patch Report </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/default.min.css">
+</head>
+<body>
+<center>
+<h1>Ansible Linux Patching Report</h1>
+<style>
+@media print {
+   .noprint {
+        display: none !important;
+    }
+}
+</style>
+<div class="noprint">
+<button type="button" onclick="tableToCSV()">Download CSV</button>
+<input type="button" value="Print" onClick="window.print()">
+</div>
+</center>
+<table border = "1" cellpadding = "5" cellspacing = "5">
+    <thead>
+        <tr>
+            <th>Hostname</th>
+            <th>Operating System</th>
+            <th>Operating System Version</th>
+            <th>Required Updates</th>
+            <th>Post Check</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>node3</td>
+            <td>RedHat</td>
+            <td>8.8</td>
+            <td>
+              <ul>
+        <li> Installed: c-ares-1.13.0-6.el8_8.2.x86_64 </li>
+        <li> Installed: kernel-4.18.0-477.13.1.el8_8.x86_64 </li>
+        <li> Installed: kernel-core-4.18.0-477.13.1.el8_8.x86_64 </li>
+        <li> Installed: kernel-modules-4.18.0-477.13.1.el8_8.x86_64 </li>
+        <li> Installed: kernel-tools-4.18.0-477.13.1.el8_8.x86_64 </li>
+        <li> Installed: kernel-tools-libs-4.18.0-477.13.1.el8_8.x86_64 </li>
+        <li> Installed: libsemanage-2.9-9.el8_6.x86_64 </li>
+        <li> Installed: libsolv-0.7.20-4.el8_7.x86_64 </li>
+        <li> Installed: libxml2-2.9.7-16.el8.x86_64 </li>
+        <li> Installed: openssh-8.0p1-17.el8_7.x86_64 </li>
+        <li> Installed: openssh-clients-8.0p1-17.el8_7.x86_64 </li>
+        <li> Installed: openssh-server-8.0p1-17.el8_7.x86_64 </li>
+        <li> Installed: platform-python-3.6.8-51.el8_8.1.x86_64 </li>
+        <li> Installed: python3-libs-3.6.8-51.el8_8.1.x86_64 </li>
+        <li> Installed: python3-libsemanage-2.9-9.el8_6.x86_64 </li>
+        <li> Installed: python3-libxml2-2.9.7-16.el8.x86_64 </li>
+        <li> Installed: python3-perf-4.18.0-477.13.1.el8_8.x86_64 </li>
+        <li> Installed: redhat-cloud-client-configuration-1-10.el8_6.noarch </li>
+        <li> Removed: c-ares-1.13.0-6.el8.x86_64 </li>
+        <li> Removed: kernel-tools-4.18.0-477.10.1.el8_8.x86_64 </li>
+        <li> Removed: kernel-tools-libs-4.18.0-477.10.1.el8_8.x86_64 </li>
+        <li> Removed: libsemanage-2.9-9.el8.x86_64 </li>
+        <li> Removed: libsolv-0.7.20-4.el8.x86_64 </li>
+        <li> Removed: libxml2-2.9.7-15.el8_7.1.x86_64 </li>
+        <li> Removed: openssh-8.0p1-17.el8.x86_64 </li>
+        <li> Removed: openssh-clients-8.0p1-17.el8.x86_64 </li>
+        <li> Removed: openssh-server-8.0p1-17.el8.x86_64 </li>
+        <li> Removed: platform-python-3.6.8-51.el8.x86_64 </li>
+        <li> Removed: python3-libs-3.6.8-51.el8.x86_64 </li>
+        <li> Removed: python3-libsemanage-2.9-9.el8.x86_64 </li>
+        <li> Removed: python3-libxml2-2.9.7-15.el8_7.1.x86_64 </li>
+        <li> Removed: python3-perf-4.18.0-477.10.1.el8_8.x86_64 </li>
+        <li> Removed: redhat-cloud-client-configuration-1-10.el8.noarch </li>
+              </ul>
+            </td>
+            <td>
+                <pre><code class="language-diff">--- before
++++ after
+@@ -2,7 +2,7 @@
+     "NetworkManager-dispatcher.service": {
+         "name": "NetworkManager-dispatcher.service",
+         "source": "systemd",
+-        "state": "inactive",
++        "state": "running",
+         "status": "enabled"
+     },
+     "NetworkManager-wait-online.service": {
+@@ -38,7 +38,7 @@
+     "choose_repo.service": {
+         "name": "choose_repo.service",
+         "source": "systemd",
+-        "state": "stopped",
++        "state": "inactive",
+         "status": "generated"
+     },
+     "<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="fe9d968c919087d39a908d8d8c88bed08d9b8c88979d9b">[email&#160;protected]</a>": {
+@@ -116,7 +116,7 @@
+     "dbus-org.freedesktop.hostname1.service": {
+         "name": "dbus-org.freedesktop.hostname1.service",
+         "source": "systemd",
+-        "state": "inactive",
++        "state": "active",
+         "status": "static"
+     },
+     "dbus-org.freedesktop.locale1.service": {
+@@ -134,7 +134,7 @@
+     "dbus-org.freedesktop.nm-dispatcher.service": {
+         "name": "dbus-org.freedesktop.nm-dispatcher.service",
+         "source": "systemd",
+-        "state": "inactive",
++        "state": "active",
+         "status": "enabled"
+     },
+     "dbus-org.freedesktop.portable1.service": {
+@@ -494,7 +494,7 @@
+     "rh-cloud-firstboot.service": {
+         "name": "rh-cloud-firstboot.service",
+         "source": "systemd",
+-        "state": "stopped",
++        "state": "inactive",
+         "status": "generated"
+     },
+     "rhcd-stop.service": {
+@@ -746,7 +746,7 @@
+     "systemd-hostnamed.service": {
+         "name": "systemd-hostnamed.service",
+         "source": "systemd",
+-        "state": "inactive",
++        "state": "running",
+         "status": "static"
+     },
+     "systemd-hwdb-update.service": {
+
+</code></pre>
+            </td>
+        </tr>
+    </tbody>
+</table>
+<center><p>Created with Ansible on 2023-06-22T14:40:53Z</p></center>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+<script type="text/javascript">
+hljs.highlightAll();
+function tableToCSV() {
+
+    // Variable to store the final csv data
+    var csv_data = [];
+
+    // Get each row data
+    var rows = document.getElementsByTagName('tr');
+    for (var i = 0; i < rows.length; i++) {
+
+        // Get each column data
+        var cols = rows[i].querySelectorAll('td,th');
+
+        // Stores each csv row data
+        var csvrow = [];
+        for (var j = 0; j < (cols.length); j++) {
+
+            // Get the text data of each cell of
+            // a row and push it to csvrow
+            if ( j == cols.length-1 && i==0){}
+            else{
+            csvrow.push(cols[j].textContent.replace(/,/g, " "));
+            }
+
+       }
+       csv_data.push(csvrow.join(","));
+}
+
+    // combine each row data with new line character
+    csv_data = csv_data.join('\n');
+
+    // Call this function to download csv file
+    downloadCSVFile(csv_data);
+}
+function downloadCSVFile(csv_data) {
+
+    // Create CSV file object and feed our
+    // csv_data into it
+    CSVFile = new Blob([csv_data], { type: "text/csv" });
+
+    // Create to temporary link to initiate
+    // download process
+    var temp_link = document.createElement('a');
+    var todayDate = new Date().toISOString().slice(0, 10);
+
+    // Download csv file
+    temp_link.download = "linuxpatching-" + todayDate + ".csv";
+    var url = window.URL.createObjectURL(CSVFile);
+    temp_link.href = url;
+
+    // This link should not be displayed
+    temp_link.style.display = "none";
+    document.body.appendChild(temp_link);
+
+    // Automatically click the link to trigger download
+    temp_link.click();
+    document.body.removeChild(temp_link);
+}
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"51607d023ffd480b90357e900d3669dc","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
